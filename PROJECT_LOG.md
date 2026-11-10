@@ -99,3 +99,22 @@ Reading:
   fine-tuned fault head (not a frozen linear probe) and longer context.
 - Caveats: simulated data has no sensor noise, no unmodelled disturbances, and the what-if truth uses v0 physics
   (the "cold is best" artefact). v1 results replace these numbers; noise/drift and real data are the next realism steps.
+
+## 2026-11-10 (night): BAS-FM v1 results (v1 physics; replaces the v0 what-if numbers)
+
+`runs/basfm_v1/best.pt`, same recipe as v0. Outputs in `runs/eval_v1/`.
+
+| Task | Best baseline | BAS-FM v1 |
+|---|---|---|
+| Next-day forecast nMAE | local ridge 0.067 | **0.012** |
+| What-if energy: Spearman / top-1 / regret | LightGBM 0.30 / 24 % / 106 kWh/day | **0.83 / 66 % / 14 kWh/day** |
+| What-if water: Spearman / top-1 / regret | LightGBM 0.32 / 35 % / 0.83 m3/day | **0.73 / 70 % / 0.06 m3/day** |
+| Virtual meters (5 scenarios) | 0.027 / 0.125 / 0.034 / 0.075 / 0.089 | 0.028 / 0.120 / 0.033 / 0.063 / 0.101 |
+| Fault diagnosis F1 / bal. acc / AUROC | 0.66 / 0.60 / 0.86 | 0.64 / 0.67 / 0.88 |
+
+- v1 what-if is harder and more realistic: the best setting now varies by data center (warm_air 386, warm_loose
+  334, warm_both 283, design 94 ... of 1,440 queries), and the energy spread between settings halved (376 vs 739
+  kWh/day). The local ridge ranks worse than chance (-0.29).
+- Regret 14 kWh/day = 0.3 % of daily cooling+fan energy, vs 2.2 % for LightGBM.
+- Virtual sensing and FDD still tie; minimal-BAS virtual sensing is worse than LightGBM. These need task
+  fine-tuning or a design change (they are not the core claim).

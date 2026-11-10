@@ -144,3 +144,16 @@ class Schedule:
                     self.cur_end, self.cur_name = e, name
                     break
         return self.cur.act(obs), self.cur_name
+
+
+class ConstSchedule:
+    """Hold one action for the whole episode (what-if / counterfactual test sets).
+    action = (chw_sp, sat_sp, cw_approach or None)."""
+
+    def __init__(self, b, action):
+        self.b, self.a = b, action
+        self.segments = [(0, 10 ** 9, "const")]
+
+    def act(self, k, obs):
+        chw, sat, appr = self.a
+        return self.b.clip(chw, sat, None if appr is None else obs["oa_twb"] + appr), "fixed"

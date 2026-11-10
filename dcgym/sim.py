@@ -113,7 +113,7 @@ def run_episode(seed, outdir, climates=None, fault_rate=0.7, design=None, retrie
     return m
 
 
-def _run_once(seed, outdir, d, keep_eplus=False, policy_weights=None, trace_family=None, tag=None):
+def _run_once(seed, outdir, d, keep_eplus=False, policy_weights=None, trace_family=None, tag=None, const_action=None):
     t0 = time.time()
     rng = np.random.default_rng(seed + 7919)
     os.makedirs(outdir, exist_ok=True)
@@ -127,7 +127,7 @@ def _run_once(seed, outdir, d, keep_eplus=False, policy_weights=None, trace_fami
     rho = rng.uniform(0.3, 0.95)              # hall 2 shares the site trend, with its own variation
     util2 = np.clip(rho * util + (1 - rho) * T.make_trace(fam, n, spd, rng), 0.05, 1.0)
     bounds = P.Bounds(d.plant, d.t_chw, d.t_supply)
-    sched = P.Schedule(bounds, rng, spd, n, policy_weights)
+    sched = P.ConstSchedule(bounds, const_action) if const_action else P.Schedule(bounds, rng, spd, n, policy_weights)
 
     api = EnergyPlusAPI()
     x, rt = api.exchange, api.runtime

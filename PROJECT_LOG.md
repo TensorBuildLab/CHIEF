@@ -75,3 +75,27 @@ tests for now. Rationale: `RESEARCH_DIRECTION.md`.
   `tasks_eval.py fdd` (frozen-encoder probe vs LightGBM on window stats). Smoke results show the LightGBM
   baselines are strong wherever a physical identity links visible points to the target; water meters and the
   minimal BAS are the hard cases.
+
+## 2026-11-10 (evening): BAS-FM v0 results (v0 physics, 31 held-out test climates)
+
+Checkpoint `runs/basfm_v0/best.pt` (19M params, 60k steps, 3.8 h on a shared H100). Outputs in `runs/eval_v0/`.
+
+| Task | Best baseline | BAS-FM v0 |
+|---|---|---|
+| Next-day forecast, all 47 plant states (nMAE) | local ridge on own 3-day history 0.065 (LightGBM+offset 0.097) | **0.012** |
+| ... chiller 1 power MAE | 3.75 kW (local ridge) | **0.98 kW** |
+| What-if: rank 8 settings by next-day energy (Spearman / top-1 / regret) | 0.42 / 46 % / 169 kWh/day (LightGBM) | **0.89 / 88 % / 6 kWh/day** |
+| What-if: rank by tower make-up water | 0.24 / 30 % / 0.92 m3/day | **0.85 / 88 % / 0.04 m3/day** |
+| Virtual meters, no water meters (nMAE) | 0.124 | 0.120 |
+| Virtual meters, no flow/BTU meters | 0.034 | **0.021** |
+| Virtual meters, no rack sensors | 0.078 | **0.063** |
+| Virtual meters, minimal 20-point BAS | 0.089 | 0.082 |
+| Fault diagnosis, 10 classes (macro-F1 / balanced acc / detect AUROC) | 0.66 / 0.60 / 0.84 | 0.65 / 0.68 / 0.87 (frozen probe) |
+
+Reading:
+- Forecast and what-if are the clear wins. The local ridge cannot rank settings (0.26) because the history holds only
+  one setting: the counterfactual must come from the prior learned across 20k plants. That is the point of the FM.
+- Virtual sensing and fault diagnosis are roughly tied with LightGBM: zero-shot recovery is not yet better. Next: a
+  fine-tuned fault head (not a frozen linear probe) and longer context.
+- Caveats: simulated data has no sensor noise, no unmodelled disturbances, and the what-if truth uses v0 physics
+  (the "cold is best" artefact). v1 results replace these numbers; noise/drift and real data are the next realism steps.

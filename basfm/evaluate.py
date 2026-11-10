@@ -70,6 +70,29 @@ def gbdt_predict(models, w, t0):
     return np.stack([m.predict(f) for m in models], 1)
 
 
+def local_feats(w, t0):
+    d = np.nan_to_num(w[:, DRIVERS])
+    return np.concatenate([d, d ** 2, cal_feats(t0 + np.arange(w.shape[0])), np.ones((w.shape[0], 1))], 1)
+
+
+def local_predict(w, t0, ctx, alpha=1.0):
+    """Per-window ridge regression of every state on drivers (+ squares, calendar), fitted on this
+    building's own context only: what an engineer would do with 3 days of trend data."""
+    F = local_feats(w, t0)
+    Y = w[:ctx, STATE]
+    out = np.zeros((w.shape[0], len(STATE)), np.float32)
+    A = F[:ctx]
+    for j in range(len(STATE)):
+        ok = np.isfinite(Y[:, j])
+        if ok.sum() < 10:
+            out[:, j] = np.nanmean(Y[:, j]) if ok.any() else 0.0
+            continue
+        Aj = A[ok]
+        beta = np.linalg.solve(Aj.T @ Aj + alpha * np.eye(A.shape[1]), Aj.T @ Y[ok, j])
+        out[:, j] = F @ beta
+    return out
+
+
 def basfm_predict(ckpt, wins, ctx, hor, dev="cuda", batch=32):
     import torch
     from .model import BASFM
@@ -105,7 +128,7 @@ def main():
     ctx, hor = a.ctx, a.hor
     print("fitting gbdt ...", flush=True)
     models = fit_gbdt(a.data)
-    P = {k: [] for k in ("persistence", "yesterday", "gbdt_now", "gbdt_offset")}
+    P = {k: [] for k in ("persistence", "yesterday", "gbdt_now", "gbdt_offset", "local_ridge")}
     Y = []
     for w, lab, t0, e in wins:
         y = w[ctx:, STATE]; Y.append(y)
@@ -114,6 +137,7 @@ def main():
         g = gbdt_predict(models, w, t0)
         P["gbdt_now"].append(g[ctx:])
         P["gbdt_offset"].append(g[ctx:] + np.nanmean(w[ctx - 6:ctx, STATE] - g[ctx - 6:ctx], 0))
+        P["local_ridge"].append(local_predict(w, t0, ctx)[ctx:])
     P = {k: np.stack(v) for k, v in P.items()}
     if a.ckpt:
         P["basfm"] = basfm_predict(a.ckpt, wins, ctx, hor)[:, ctx:, :][:, :, STATE]

@@ -22,7 +22,7 @@ import re
 import numpy as np
 
 from .data import CHANNELS, WindowSampler
-from .evaluate import STATE, basfm_predict, fit_gbdt, cal_feats, DRIVERS
+from .evaluate import STATE, basfm_predict, fit_gbdt, cal_feats, DRIVERS, local_predict
 
 ENERGY = ["ch1_power", "ch2_power", "ch3_power", "chw_pump_power", "cw_pump_power", "tower_fan_power",
           "h1_fan_power", "h2_fan_power"]
@@ -88,6 +88,7 @@ def main():
         P["gbdt_now"] = G[:, ctx:]
         H = np.stack([w[ctx - 6:ctx, STATE] for w, *_ in wins])
         P["gbdt_offset"] = G[:, ctx:] + np.nanmean(H - G[:, ctx - 6:ctx], 1, keepdims=True)
+    P["local_ridge"] = np.stack([local_predict(w, t0, ctx)[ctx:] for w, _, t0, _ in wins])
     for ck in a.ckpt:
         P[os.path.basename(os.path.dirname(ck)) or ck] = basfm_predict(ck, wins, ctx, hor)[:, ctx:, :][:, :, STATE]
     E_true, W_true = totals(Y, s)

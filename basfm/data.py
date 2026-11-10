@@ -73,7 +73,7 @@ def _pack_one(args):
 def pack(src, dst, workers=32):
     from multiprocessing import Pool
     os.makedirs(dst, exist_ok=True)
-    files = sorted(glob.glob(os.path.join(src, "ep_*.json")))
+    files = sorted(f for f in glob.glob(os.path.join(src, "*.json")) if os.path.basename(f) != "summary.json")
     with Pool(workers) as p:
         index = [r for r in p.imap(_pack_one, [(f, dst) for f in files], chunksize=8) if r]
     json.dump(dict(channels=CHANNELS, role=ROLE.tolist(), fault_types=FAULT_TYPES, episodes=index,

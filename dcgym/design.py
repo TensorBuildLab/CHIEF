@@ -68,6 +68,13 @@ class Design:
     tower_design_wb: float = 25.6
     cw_reset: list = field(default_factory=list)
     faults: list = field(default_factory=list)   # list of fault dicts, see FAULTS
+    # v1 physics (version >= 1): return setpoint tracks supply air (fixed rack dT), server airflow and
+    # CPU leakage rise with inlet temperature: f += b (T - T0)^2 for T > T0
+    version: int = 0
+    server_t0: float = 22.0
+    ite_fan_frac: float = 0.10
+    itfan_temp_b: float = 0.0
+    cpu_temp_b: float = 0.0
 
     def to_json(self):
         return asdict(self)
@@ -104,7 +111,7 @@ def sample_fault(rng, name, n_days=365):
                 end_day=round(min(start + dur, n_days), 3), target=target)
 
 
-def sample_design(seed, climates=None, fault_rate=0.7):
+def sample_design(seed, climates=None, fault_rate=0.7, version=0):
     rng = random.Random(seed)
     climates = climates or list_climates()
     site, epw, ddy = climates[rng.randrange(len(climates))]
@@ -128,7 +135,25 @@ def sample_design(seed, climates=None, fault_rate=0.7):
     if rng.random() < fault_rate:
         names = rng.sample(sorted(FAULTS), k=rng.choice([1, 1, 1, 2]))
         d.faults = [sample_fault(rng, n) for n in names]
+    if version >= 1:                      # separate stream, so v0 draws are unchanged
+        r1 = random.Random(seed * 7 + 1)
+        d.version = version
+        d.server_t0 = round(r1.uniform(20.0, 25.0), 2)          # inlet temp where server fans start ramping
+        span2 = (32.0 - d.server_t0) ** 2
+        d.itfan_temp_b = round(r1.uniform(0.2, 0.6) / span2, 6)  # +20-60 % server airflow at 32 C inlet
+        d.cpu_temp_b = round(r1.uniform(0.02, 0.06) / span2, 6)  # +2-6 % CPU power at 32 C (leakage)
+        d.ite_fan_frac = round(r1.uniform(0.04, 0.10), 3)        # server fan share of ITE design power
     return d
+
+
+def _v1_curves(d):
+    """Biquadratic f(u, T) = a + c*u + b (T-T0)^2, with T clamped at >= T0 by the curve limits."""
+    out, t0 = [], d.server_t0
+    for name, a, c, b, mx in (("ITE Airflow fLT1", 0.60, 0.40, d.itfan_temp_b, 1.8),
+                              ("ITE CPU Power fLT1", 0.30, 0.70, d.cpu_temp_b, 1.3)):
+        out.append(f"  Curve:Biquadratic, {name}, {a + b * t0 * t0:.6f}, {c}, 0, {-2 * b * t0:.6f}, {b:.6f}, 0, "
+                   f"0, 1.0, {t0}, 45, 0.0, {mx}, Dimensionless, Temperature, Dimensionless;\n")
+    return "".join(out)
 
 
 def _fault_objects(d: Design):
@@ -174,6 +199,8 @@ def write_idf(d: Design, out_path: str):
     g.CRAH_DP = d.crah_dp
     g.UPS_EFF = d.ups_eff
     g.RECIRC = d.recirc
+    if d.version >= 1:
+        g.ITE_FAN_FRAC = d.ite_fan_frac
     g.CHW_PUMP_HEAD = d.chw_pump_head
     g.CW_PUMP_HEAD = d.cw_pump_head
     g.CW_MIN = min(g.CW_MIN, 15.5) if d.plant == "modern" else g.CW_MIN
@@ -203,6 +230,14 @@ def write_idf(d: Design, out_path: str):
         raise RuntimeError("CW reset SPM not found")
     text = text[:m.start()] + ("  SetpointManager:Scheduled, CW WB Reset SPM, Temperature, CW Supply Setpoint, CW Supply Outlet Node;\n"
                                f"  Schedule:Compact, CW Supply Setpoint, Temperature, Through: 12/31, For: AllDays, Until: 24:00, {d.cw_reset[2]};\n") + text[m.end():]
+    if d.version >= 1:
+        n_air = len(re.findall(r"ITE Airflow fLoadTemp,(\s*!- Air Flow Function)", text))
+        n_cpu = len(re.findall(r"ITE CPU Power fLoadTemp,(\s*!- CPU Power Input Function)", text))
+        if n_air != 2 or n_cpu != 2:
+            raise RuntimeError(f"ITE curve references not found ({n_air}, {n_cpu})")
+        text = re.sub(r"ITE Airflow fLoadTemp,(\s*!- Air Flow Function)", r"ITE Airflow fLT1,\1", text)
+        text = re.sub(r"ITE CPU Power fLoadTemp,(\s*!- CPU Power Input Function)", r"ITE CPU Power fLT1,\1", text)
+        text += "\n! ---- DC-Gym v1 server temperature response\n" + _v1_curves(d)
     text += "\n! ---- DC-Gym fault objects\n" + _fault_objects(d) + "\n"
     with open(out_path, "w", encoding="latin-1") as f:
         f.write(text)

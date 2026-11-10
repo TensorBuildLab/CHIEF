@@ -9,9 +9,9 @@ ACTIONS = [  # (CHW supply, CRAH supply air, CW approach to wet-bulb; None = des
     ("warm_loose", (2.5, 3.5, 6.0))]
 
 def job(args):
-    i, name, delta, out = args
+    i, name, delta, out, version = args
     from dcgym import sim, design as D, climates
-    d = D.sample_design(30_000_000 + i, climates.load("test"), fault_rate=0.0)
+    d = D.sample_design(30_000_000 + i, climates.load("test"), fault_rate=0.0, version=version)
     act = None if delta is None else (d.t_chw + delta[0], d.t_supply + delta[1], delta[2])
     if act is None:
         act = (d.t_chw, d.t_supply, None)
@@ -21,8 +21,10 @@ def job(args):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--n_designs", type=int, default=60)
     ap.add_argument("--out", default="data/dcgym_v0/whatif"); ap.add_argument("--workers", type=int, default=90)
+    ap.add_argument("--version", type=int, default=0); ap.add_argument("--designs", type=str, default=None)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    jobs = [(i, n, dlt, a.out) for i in range(a.n_designs) for n, dlt in ACTIONS]
+    ids = [int(v) for v in a.designs.split(',')] if a.designs else range(a.n_designs)
+    jobs = [(i, n, dlt, a.out, a.version) for i in ids for n, dlt in ACTIONS]
     with ProcessPoolExecutor(a.workers) as ex:
         res = list(ex.map(job, jobs))
     json.dump(res, open(os.path.join(a.out, "summary.json"), "w"), indent=0)

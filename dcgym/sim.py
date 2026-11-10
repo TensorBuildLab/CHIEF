@@ -100,9 +100,9 @@ OFFSET_POINT = {"chw_sensor_offset": lambda t: f"ch{t.split()[-1]}_chw_out_t", "
                 "sat_sensor_offset": lambda t: f"h{t[-1]}_sat"}
 
 
-def run_episode(seed, outdir, climates=None, fault_rate=0.7, design=None, retries=3, **kw):
+def run_episode(seed, outdir, climates=None, fault_rate=0.7, design=None, retries=3, version=0, **kw):
     """Run one episode; if tower UA autosizing fails (small approach in mild climates), widen the approach."""
-    d = design or D.sample_design(seed, climates, fault_rate=fault_rate)
+    d = design or D.sample_design(seed, climates, fault_rate=fault_rate, version=version)
     for attempt in range(retries + 1):
         m = _run_once(seed, outdir, d, **kw)
         if m["steps"] > 0 or not m.get("tower_ua_failed"):
@@ -151,6 +151,7 @@ def _run_once(seed, outdir, d, keep_eplus=False, policy_weights=None, trace_fami
              "util": ("Schedule:Compact", "Schedule Value", "ITE CPU Utilization"),
              "util2": ("Schedule:Compact", "Schedule Value", "ITE CPU Utilization 2"),
              "cw": ("Schedule:Compact", "Schedule Value", "CW Supply Setpoint"),
+             "zsp": ("Schedule:Compact", "Schedule Value", "Zone Cooling Setpoint"),
              "recirc": ("Curve", "Curve Result", "ITE Recirc fLoadTemp"),
              "pump": ("Pump", "Pump Mass Flow Rate", "CHW Primary Pump")}
         for k in (1, 2, 3):   # branch on/off works at begin-timestep; component on/off does not (tested)
@@ -200,6 +201,8 @@ def _run_once(seed, outdir, d, keep_eplus=False, policy_weights=None, trace_fami
                 cw_t -= f["severity"]
         x.set_actuator_value(s, h["A_cw"], cw_t)
         x.set_actuator_value(s, h["A_sat"], sat)
+        if d.version >= 1:              # return/hot-aisle setpoint keeps the design rack dT
+            x.set_actuator_value(s, h["A_zsp"], sat + (d.t_return_sp - d.t_supply))
         x.set_actuator_value(s, h["A_util"], float(util[k]))
         x.set_actuator_value(s, h["A_util2"], float(util2[k]))
         af = active_faults(k)

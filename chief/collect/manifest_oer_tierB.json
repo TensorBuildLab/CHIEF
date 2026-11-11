@@ -1,0 +1,155 @@
+{
+ "group": "oer",
+ "tier": "B",
+ "generated": "2026-11-11",
+ "note": "Research-only (NC/ND/unverified) OER. No text was downloaded by the CHIEF collector. MIT OCW 2.005/2.006 course URLs could not be resolved and are omitted.",
+ "items": [
+  {
+   "id": "mit_ocw_4401_2018",
+   "name": "MIT OCW 4.401 Environmental Technologies in Buildings (Fall 2018)",
+   "url": "https://ocw.mit.edu/courses/4-401-environmental-technologies-in-buildings-fall-2018/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0",
+    "by/2.0"
+   ],
+   "inventory_evidence": "Course pages' suggested citation: 'License: Creative Commons BY-NC-SA.'",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "mit_ocw_4401_2006",
+   "name": "MIT OCW 4.401 Introduction to Building Technology (Spring 2006)",
+   "url": "https://ocw.mit.edu/courses/4-401-introduction-to-building-technology-spring-2006/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0"
+   ],
+   "inventory_evidence": "Course pages' suggested citation: 'License: Creative Commons BY-NC-SA.'",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "mit_ocw_442j_2010",
+   "name": "MIT OCW 4.42J Fundamentals of Energy in Buildings (Fall 2010)",
+   "url": "https://ocw.mit.edu/courses/4-42j-fundamentals-of-energy-in-buildings-fall-2010/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0"
+   ],
+   "inventory_evidence": "Course pages' suggested citation: 'License: Creative Commons BY-NC-SA.'",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "mit_ocw_251_2008",
+   "name": "MIT OCW 2.51 Intermediate Heat and Mass Transfer (Fall 2008)",
+   "url": "https://ocw.mit.edu/courses/2-51-intermediate-heat-and-mass-transfer-fall-2008/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0"
+   ],
+   "inventory_evidence": "Course pages' suggested citation: 'License: Creative Commons BY-NC-SA.'",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "mit_ocw_4430_2012",
+   "name": "MIT OCW 4.430 Daylighting (Spring 2012)",
+   "url": "https://ocw.mit.edu/courses/4-430-daylighting-spring-2012/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0"
+   ],
+   "inventory_evidence": "Course pages' suggested citation: 'License: Creative Commons BY-NC-SA.'",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "libretexts_yan_thermo",
+   "name": "Introduction to Engineering Thermodynamics (Yan), LibreTexts",
+   "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Introduction_to_Engineering_Thermodynamics_(Yan)",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0"
+   ],
+   "inventory_evidence": "Page: 'shared under a CC BY-NC-SA 4.0 license'.",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "libretexts_coalinga_hvac",
+   "name": "Introduction to Residential HVAC Level 1 (Coalinga College), LibreTexts Workforce",
+   "url": "https://workforce.libretexts.org/Bookshelves/HVAC_and_Power_Plant_Operations",
+   "license": "CC-BY-NC-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [],
+   "inventory_evidence": "Basic HVAC listed CC BY on BCcampus/Sask Polytech OER directory; Coalinga chapter page 'licensed under a CC BY-NC 4.0 license' (search snippet). Bookshelf root 'not declared'.",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "tru_bc_plumbing",
+   "name": "BC Plumbing Apprenticeship (TRU Open Press), Block D Piping Components",
+   "url": "https://d-pipingcomponents-bcplumbingapprl1.pressbooks.tru.ca/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [
+    "by-nc-sa/4.0"
+   ],
+   "inventory_evidence": "Block D page links licenses/by-nc-sa/4.0 (curl); Plumbing Level 4 PDF shows both by-nc-sa and by links.",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "ecampus_ontario_hrac",
+   "name": "Heating, Refrigeration and Air Conditioning (eCampusOntario)",
+   "url": "https://ecampusontario.pressbooks.pub/hrac/",
+   "license": "CC-BY-NC-SA-4.0",
+   "tier": "B",
+   "http_status": 403,
+   "cc_links_on_page": [],
+   "inventory_evidence": "Page HTML links creativecommons.org/licenses/by-nc-sa/4.0 (curl).",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "nptel_rac",
+   "name": "NPTEL Refrigeration and Air Conditioning (IIT Kharagpur)",
+   "url": "https://nptel.ac.in/courses/112105129",
+   "license": "unverified (treat as NC)",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [],
+   "inventory_evidence": "Search found no explicit license on course page/PDFs (lecture PDFs marked only 'Version 1 ME, IIT Kharagpur'). Treat as restricted until NPTEL terms confirmed.",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "lienhard_aht",
+   "name": "A Heat Transfer Textbook, 6th ed. (Lienhard IV & V)",
+   "url": "https://ahtt.mit.edu/",
+   "license": "copyright; personal / non-profit instructional use only",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [],
+   "inventory_evidence": "Site: 'The authors grant you the right to download and print it for your personal use or for non-profit instructional use.'",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  },
+  {
+   "id": "powers_nd_thermo",
+   "name": "Lecture Notes on Thermodynamics (J. M. Powers)",
+   "url": "https://www3.nd.edu/~powers/ame.20231/notes.pdf",
+   "license": "CC-BY-NC-ND-3.0",
+   "tier": "B",
+   "http_status": 200,
+   "cc_links_on_page": [],
+   "inventory_evidence": "PDF front matter references creativecommons.org/licenses/by-nc-nd/3.0.",
+   "use": "research-only; do NOT redistribute text; rebuild locally from URL"
+  }
+ ]
+}

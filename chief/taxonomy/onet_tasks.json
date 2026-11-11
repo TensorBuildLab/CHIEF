@@ -1,0 +1,2698 @@
+{
+ "source": "O*NET 31.0 Database (USDOL/ETA), CC BY 4.0",
+ "attribution": "This record includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. The CHIEF project has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.",
+ "taxonomy": {
+  "T1": "building systems",
+  "T2": "controls & BAS",
+  "T3": "daily operations & rounds",
+  "T4": "maintenance management",
+  "T5": "troubleshooting & FDD",
+  "T6": "IEQ & comfort",
+  "T7": "energy management, utility analysis & M&V",
+  "T8": "safety & compliance",
+  "T9": "emergency & resilience",
+  "T10": "commissioning & retro-commissioning",
+  "T11": "planning, budgeting & capital renewal",
+  "T12": "people, communication & tenant relations",
+  "T13": "sustainability & decarbonisation",
+  "T14": "data & digital tools"
+ },
+ "method": "rule-based keyword first pass (chief/collect/oer.py:map_task); 'uncertain' = no keyword hit (occupation default used), >3 codes matched, or >=3 codes tied at one hit; to be reviewed by a domain expert",
+ "generated": "2026-11-11",
+ "occupations": [
+  {
+   "onet_code": "11-3013.00",
+   "occupation": "Facilities Managers",
+   "default_codes": [
+    "T11",
+    "T4"
+   ],
+   "tasks": [
+    {
+     "task_id": "21276",
+     "task": "Monitor the facility to ensure that it remains safe, secure, and well-maintained.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor facilities or operational systems."
+     ],
+     "chief_codes": [
+      "T8",
+      "T4",
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T8x2, T4x1, T3x1"
+    },
+    {
+     "task_id": "21278",
+     "task": "Oversee the maintenance and repair of machinery, equipment, and electrical and mechanical systems.",
+     "task_type": "Core",
+     "dwas": [
+      "Direct facility maintenance or repair activities."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x4, T4x2"
+    },
+    {
+     "task_id": "21277",
+     "task": "Oversee construction and renovation projects to improve efficiency and to ensure that facilities meet environmental, health, and security standards, and comply with government regulations.",
+     "task_type": "Core",
+     "dwas": [
+      "Manage construction activities."
+     ],
+     "chief_codes": [
+      "T8",
+      "T11",
+      "T7"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T8x4, T11x1, T7x1, T12x1, T13x1"
+    },
+    {
+     "task_id": "21280",
+     "task": "Plan, administer, and control budgets for contracts, equipment, and supplies.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare operational budgets."
+     ],
+     "chief_codes": [
+      "T11",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x3, T1x1"
+    },
+    {
+     "task_id": "21279",
+     "task": "Participate in architectural and engineering planning and design, including space and installation management.",
+     "task_type": "Core",
+     "dwas": [
+      "Plan facility layouts or designs."
+     ],
+     "chief_codes": [
+      "T11",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x1, T1x1"
+    },
+    {
+     "task_id": "21282",
+     "task": "Set goals and deadlines for the department.",
+     "task_type": "Core",
+     "dwas": [
+      "Develop organizational goals or objectives."
+     ],
+     "chief_codes": [
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x1"
+    },
+    {
+     "task_id": "21273",
+     "task": "Conduct classes to teach procedures to staff.",
+     "task_type": "Core",
+     "dwas": [
+      "Conduct employee training programs."
+     ],
+     "chief_codes": [
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2"
+    },
+    {
+     "task_id": "21281",
+     "task": "Prepare and review operational reports and schedules to ensure accuracy and efficiency.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare operational progress or status reports."
+     ],
+     "chief_codes": [
+      "T11",
+      "T3",
+      "T7"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T11x1, T3x1, T7x1, T14x1"
+    },
+    {
+     "task_id": "21272",
+     "task": "Acquire, distribute and store supplies.",
+     "task_type": "Core",
+     "dwas": [
+      "Manage inventories of products or organizational resources.",
+      "Purchase materials, equipment, or other resources."
+     ],
+     "chief_codes": [
+      "T11"
+     ],
+     "uncertain": true,
+     "rule": "no keyword hit; occupation default"
+    },
+    {
+     "task_id": "21274",
+     "task": "Dispose of, or oversee the disposal of, surplus or unclaimed property.",
+     "task_type": "Core",
+     "dwas": [
+      "Allocate physical resources within organizations."
+     ],
+     "chief_codes": [
+      "T11"
+     ],
+     "uncertain": true,
+     "rule": "no keyword hit; occupation default"
+    },
+    {
+     "task_id": "21275",
+     "task": "Manage leasing of facility space.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Purchase materials, equipment, or other resources."
+     ],
+     "chief_codes": [
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x1"
+    },
+    {
+     "task_id": "emerging:21280",
+     "task": "Plan, create, and manage budgets for contracts, equipment, and supplies.",
+     "task_type": "Emerging/Revision",
+     "dwas": [],
+     "chief_codes": [
+      "T11",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x3, T1x1"
+    },
+    {
+     "task_id": "emerging:",
+     "task": "Review and approve payroll for employees.",
+     "task_type": "Emerging/New",
+     "dwas": [],
+     "chief_codes": [
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "51-8021.00",
+   "occupation": "Stationary Engineers and Boiler Operators",
+   "default_codes": [
+    "T3",
+    "T1"
+   ],
+   "tasks": [
+    {
+     "task_id": "10468",
+     "task": "Operate or tend stationary engines, boilers, and auxiliary equipment, such as pumps, compressors, or air-conditioning equipment, to supply and maintain steam or heat for buildings, marine vessels, or pneumatic tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Operate pumping systems or equipment.",
+      "Operate energy production equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x6, T3x2, T4x1"
+    },
+    {
+     "task_id": "10471",
+     "task": "Activate valves to maintain required amounts of water in boilers, to adjust supplies of combustion air, and to control the flow of fuel into burners.",
+     "task_type": "Core",
+     "dwas": [
+      "Adjust equipment controls to regulate gas flow.",
+      "Adjust equipment controls to regulate flow of water, cleaning solutions, or other liquids."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T2"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x1, T3x1, T2x1, T4x1"
+    },
+    {
+     "task_id": "10472",
+     "task": "Monitor boiler water, chemical, and fuel levels, and make adjustments to maintain required levels.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor equipment fluid levels."
+     ],
+     "chief_codes": [
+      "T3",
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T3x2, T1x1, T4x1"
+    },
+    {
+     "task_id": "10475",
+     "task": "Analyze problems and take appropriate action to ensure continuous and reliable operation of equipment and systems.",
+     "task_type": "Core",
+     "dwas": [
+      "Troubleshoot equipment or systems operation problems."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T5"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x1, T3x1, T5x1, T14x1"
+    },
+    {
+     "task_id": "10469",
+     "task": "Observe and interpret readings on gauges, meters, and charts registering various aspects of boiler operation to ensure that boilers are operating properly.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor equipment operation to ensure proper functioning."
+     ],
+     "chief_codes": [
+      "T3",
+      "T1",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T3x4, T1x2, T2x2"
+    },
+    {
+     "task_id": "10476",
+     "task": "Maintain daily logs of operation, maintenance, and safety activities, including test results, instrument readings, and details of equipment malfunctions and maintenance work.",
+     "task_type": "Core",
+     "dwas": [
+      "Record operational or production data."
+     ],
+     "chief_codes": [
+      "T3",
+      "T4",
+      "T5"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T3x3, T4x3, T5x2, T1x1, T2x1, T8x1"
+    },
+    {
+     "task_id": "10470",
+     "task": "Test boiler water quality or arrange for testing and take necessary corrective action, such as adding chemicals to prevent corrosion and harmful deposits.",
+     "task_type": "Core",
+     "dwas": [
+      "Test chemical or physical characteristics of materials or products."
+     ],
+     "chief_codes": [
+      "T5",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T5x2, T1x1"
+    },
+    {
+     "task_id": "10474",
+     "task": "Monitor and inspect equipment, computer terminals, switches, valves, gauges, alarms, safety devices, and meters to detect leaks or malfunctions and to ensure that equipment is operating efficiently and safely.",
+     "task_type": "Core",
+     "dwas": [
+      "Watch operating equipment to detect malfunctions.",
+      "Inspect production equipment."
+     ],
+     "chief_codes": [
+      "T2",
+      "T1",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T2x3, T1x2, T3x2, T5x2, T8x2, T4x1, T7x1, T14x1"
+    },
+    {
+     "task_id": "10478",
+     "task": "Switch from automatic to manual controls and isolate equipment mechanically and electrically to allow for safe inspection and repair work.",
+     "task_type": "Core",
+     "dwas": [
+      "Operate energy distribution equipment."
+     ],
+     "chief_codes": [
+      "T2",
+      "T4",
+      "T1"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T2x2, T4x2, T1x1, T8x1"
+    },
+    {
+     "task_id": "10481",
+     "task": "Perform or arrange for repairs, such as complete overhauls, replacement of defective valves, gaskets, or bearings, or fabrication of new parts.",
+     "task_type": "Core",
+     "dwas": [
+      "Repair production equipment or tools."
+     ],
+     "chief_codes": [
+      "T4",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x3, T2x1"
+    },
+    {
+     "task_id": "10477",
+     "task": "Adjust controls and/or valves on equipment to provide power, and to regulate and set operations of system or industrial processes.",
+     "task_type": "Core",
+     "dwas": [
+      "Adjust flow of electricity to tools or production equipment.",
+      "Operate energy distribution equipment."
+     ],
+     "chief_codes": [
+      "T2",
+      "T1",
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T2x2, T1x1, T3x1"
+    },
+    {
+     "task_id": "10479",
+     "task": "Clean and lubricate boilers and auxiliary equipment and make minor adjustments as needed, using hand tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Clean production equipment.",
+      "Lubricate production equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T4x2"
+    },
+    {
+     "task_id": "10483",
+     "task": "Develop operation, safety, and maintenance procedures or assist in their development.",
+     "task_type": "Core",
+     "dwas": [
+      "Plan production or operational procedures or sequences."
+     ],
+     "chief_codes": [
+      "T3",
+      "T4",
+      "T8"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T3x1, T4x1, T8x1"
+    },
+    {
+     "task_id": "10486",
+     "task": "Test electrical systems to determine voltages, using voltage meters.",
+     "task_type": "Core",
+     "dwas": [
+      "Test electrical equipment or systems to ensure proper functioning."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2",
+      "T5"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x1, T2x1, T5x1"
+    },
+    {
+     "task_id": "10485",
+     "task": "Contact equipment manufacturers or appropriate specialists when necessary to resolve equipment problems.",
+     "task_type": "Core",
+     "dwas": [
+      "Confer with others to resolve production problems or equipment malfunctions."
+     ],
+     "chief_codes": [
+      "T1",
+      "T5"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T5x1"
+    },
+    {
+     "task_id": "10482",
+     "task": "Weigh, measure, and record fuel used.",
+     "task_type": "Core",
+     "dwas": [
+      "Measure ingredients or substances to be used in production processes.",
+      "Record operational or production data."
+     ],
+     "chief_codes": [
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T3x1"
+    },
+    {
+     "task_id": "10489",
+     "task": "Receive instructions from steam engineers regarding steam plant and air compressor operations.",
+     "task_type": "Core",
+     "dwas": [
+      "Exchange information with colleagues."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T11"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x1, T3x1, T11x1, T12x1"
+    },
+    {
+     "task_id": "10484",
+     "task": "Install burners and auxiliary equipment, using hand tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Assemble electromechanical or hydraulic systems."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2"
+    },
+    {
+     "task_id": "10480",
+     "task": "Check the air quality of ventilation systems and make adjustments to ensure compliance with mandated safety codes.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor equipment operation to ensure proper functioning."
+     ],
+     "chief_codes": [
+      "T8",
+      "T6",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T8x3, T6x2, T1x1"
+    },
+    {
+     "task_id": "10487",
+     "task": "Provide assistance to plumbers in repairing or replacing water, sewer, or waste lines, and in daily maintenance activities.",
+     "task_type": "Core",
+     "dwas": [
+      "Repair production equipment or tools.",
+      "Maintain production or processing equipment."
+     ],
+     "chief_codes": [
+      "T4",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x3, T13x1"
+    },
+    {
+     "task_id": "10473",
+     "task": "Fire coal furnaces by hand or with stokers and gas- or oil-fed boilers, using automatic gas feeds or oil pumps.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Ignite fuel to activate heating equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2",
+      "T8"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x3, T2x1, T8x1"
+    },
+    {
+     "task_id": "10488",
+     "task": "Supervise the work of assistant stationary engineers, turbine operators, boiler tenders, or air conditioning and refrigeration operators and mechanics.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Direct operational or production activities."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x4, T3x2, T12x1"
+    },
+    {
+     "task_id": "10491",
+     "task": "Investigate and report on accidents.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Investigate accidents to determine causes.",
+      "Notify others of emergencies, problems, or hazards."
+     ],
+     "chief_codes": [
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T14x1"
+    },
+    {
+     "task_id": "10492",
+     "task": "Operate mechanical hoppers and provide assistance in their adjustment and repair.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Adjust equipment to ensure optimal performance.",
+      "Operate industrial equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x1, T3x1, T4x1"
+    },
+    {
+     "task_id": "10490",
+     "task": "Ignite fuel in burners, using torches or flames.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Ignite fuel to activate heating equipment."
+     ],
+     "chief_codes": [
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T3x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "49-9021.00",
+   "occupation": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+   "default_codes": [
+    "T1",
+    "T5"
+   ],
+   "tasks": [
+    {
+     "task_id": "23554",
+     "task": "Discuss heating or cooling system malfunctions with users to isolate problems or to verify that repairs corrected malfunctions.",
+     "task_type": "Core",
+     "dwas": [
+      "Confer with customers or users to assess problems."
+     ],
+     "chief_codes": [
+      "T5",
+      "T1",
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T5x3, T1x2, T4x1, T10x1"
+    },
+    {
+     "task_id": "23552",
+     "task": "Test electrical circuits or components for continuity, using electrical test equipment.",
+     "task_type": "Core",
+     "dwas": [
+      "Test electrical circuits or components for proper functioning."
+     ],
+     "chief_codes": [
+      "T1",
+      "T5"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x3, T5x2"
+    },
+    {
+     "task_id": "23553",
+     "task": "Repair or replace defective equipment, components, or wiring.",
+     "task_type": "Core",
+     "dwas": [
+      "Service heating, ventilation or air-conditioning (HVAC) systems or components.",
+      "Replace worn, damaged, or defective mechanical parts.",
+      "Repair worn, damaged, or defective mechanical parts."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T4x2"
+    },
+    {
+     "task_id": "23561",
+     "task": "Lay out and connect electrical wiring between controls and equipment, according to wiring diagrams, using electrician's hand tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Connect electrical components or equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x4, T2x1"
+    },
+    {
+     "task_id": "23575",
+     "task": "Schedule work with customers and initiate work orders, house requisitions, and orders from stock.",
+     "task_type": "Core",
+     "dwas": [
+      "Schedule repair, installation or maintenance activities."
+     ],
+     "chief_codes": [
+      "T4",
+      "T11",
+      "T12"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T4x1, T11x1, T12x1"
+    },
+    {
+     "task_id": "23574",
+     "task": "Estimate, order, pick up, deliver, and install materials and supplies needed to maintain equipment in good working condition.",
+     "task_type": "Core",
+     "dwas": [
+      "Install home appliances.",
+      "Travel to work sites to perform installation, repair or maintenance work.",
+      "Order materials, supplies, or equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T4x1, T11x1"
+    },
+    {
+     "task_id": "23556",
+     "task": "Install, connect, or adjust thermostats, humidistats, or timers.",
+     "task_type": "Core",
+     "dwas": [
+      "Adjust equipment to ensure optimal performance.",
+      "Install heating, ventilation, or air conditioning (HVAC) equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T2x1"
+    },
+    {
+     "task_id": "23557",
+     "task": "Comply with all applicable standards, policies, or procedures, such as safety procedures or the maintenance of a clean work area.",
+     "task_type": "Core",
+     "dwas": [
+      "Determine operational compliance with regulations or standards."
+     ],
+     "chief_codes": [
+      "T4",
+      "T8",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T8x2, T11x1"
+    },
+    {
+     "task_id": "23580",
+     "task": "Repair or service heating, ventilating, and air conditioning (HVAC) systems to improve efficiency, such as by changing filters, cleaning ducts, and refilling non-toxic refrigerants.",
+     "task_type": "Core",
+     "dwas": [
+      "Service heating, ventilation or air-conditioning (HVAC) systems or components.",
+      "Repair worn, damaged, or defective mechanical parts."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x4, T4x3, T7x1"
+    },
+    {
+     "task_id": "23581",
+     "task": "Test pipes, lines, components, and connections for leaks.",
+     "task_type": "Core",
+     "dwas": [
+      "Test mechanical systems to ensure proper functioning."
+     ],
+     "chief_codes": [
+      "T5",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T5x2, T1x1"
+    },
+    {
+     "task_id": "23560",
+     "task": "Braze or solder parts to repair defective joints and leaks.",
+     "task_type": "Core",
+     "dwas": [
+      "Braze metal parts or components."
+     ],
+     "chief_codes": [
+      "T4",
+      "T5"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T5x1"
+    },
+    {
+     "task_id": "23568",
+     "task": "Recommend, develop, or perform preventive or general maintenance procedures, such as cleaning, power-washing, or vacuuming equipment, oiling parts, or changing filters.",
+     "task_type": "Core",
+     "dwas": [
+      "Advise others on issues related to repairs, installation, or equipment design."
+     ],
+     "chief_codes": [
+      "T4",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x4, T1x1"
+    },
+    {
+     "task_id": "23572",
+     "task": "Keep records of repairs and replacements made and causes of malfunctions.",
+     "task_type": "Core",
+     "dwas": [
+      "Maintain repair or maintenance records."
+     ],
+     "chief_codes": [
+      "T4",
+      "T5",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T4x2, T5x1, T3x1, T14x1"
+    },
+    {
+     "task_id": "23563",
+     "task": "Record and report time, materials, faults, deficiencies, or other unusual occurrences on work orders.",
+     "task_type": "Core",
+     "dwas": [
+      "Document operational activities."
+     ],
+     "chief_codes": [
+      "T5",
+      "T4",
+      "T14"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T5x1, T4x1, T14x1"
+    },
+    {
+     "task_id": "23565",
+     "task": "Adjust system controls to settings recommended by manufacturer to balance system.",
+     "task_type": "Core",
+     "dwas": [
+      "Adjust equipment to ensure optimal performance."
+     ],
+     "chief_codes": [
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T2x1"
+    },
+    {
+     "task_id": "23564",
+     "task": "Perform mechanical overhauls and refrigerant reclaiming.",
+     "task_type": "Core",
+     "dwas": [
+      "Repair worn, damaged, or defective mechanical parts."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1"
+    },
+    {
+     "task_id": "23566",
+     "task": "Install expansion and control valves, using acetylene torches and wrenches.",
+     "task_type": "Core",
+     "dwas": [
+      "Install machine or equipment replacement parts."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T2x1"
+    },
+    {
+     "task_id": "23562",
+     "task": "Inspect and test systems to verify system compliance with plans and specifications or to detect and locate malfunctions.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect systems to determine if they are operating properly."
+     ],
+     "chief_codes": [
+      "T5",
+      "T4",
+      "T8"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T5x2, T4x1, T8x1, T10x1, T11x1"
+    },
+    {
+     "task_id": "23555",
+     "task": "Connect heating or air conditioning equipment to fuel, water, or refrigerant source to form complete circuit.",
+     "task_type": "Core",
+     "dwas": [
+      "Install heating, ventilation, or air conditioning (HVAC) equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x3, T3x1"
+    },
+    {
+     "task_id": "23570",
+     "task": "Mount compressor, condenser, and other components in specified locations on frames, using hand tools and acetylene welding equipment.",
+     "task_type": "Core",
+     "dwas": [
+      "Install heating, ventilation, or air conditioning (HVAC) equipment."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2"
+    },
+    {
+     "task_id": "23558",
+     "task": "Study blueprints, design specifications, or manufacturers' recommendations to ascertain the configuration of heating or cooling equipment components and to ensure the proper installation of components.",
+     "task_type": "Core",
+     "dwas": [
+      "Interpret blueprints, specifications, or diagrams to inform installation, development or operation activities."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x4"
+    },
+    {
+     "task_id": "23559",
+     "task": "Install auxiliary components to heating or cooling equipment, such as expansion or discharge valves, air ducts, pipes, blowers, dampers, flues, or stokers.",
+     "task_type": "Core",
+     "dwas": [
+      "Install heating, ventilation, or air conditioning (HVAC) equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x6, T2x1"
+    },
+    {
+     "task_id": "23579",
+     "task": "Install or repair self-contained ground source heat pumps or hybrid ground or air source heat pumps to minimize carbon-based energy consumption and reduce carbon emissions.",
+     "task_type": "Core",
+     "dwas": [
+      "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment.",
+      "Service heating, ventilation or air-conditioning (HVAC) systems or components."
+     ],
+     "chief_codes": [
+      "T1",
+      "T13",
+      "T7"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x3, T13x3, T7x2, T4x1"
+    },
+    {
+     "task_id": "23573",
+     "task": "Install or repair air purification systems, such as specialized filters or ultraviolet (UV) light purification systems.",
+     "task_type": "Core",
+     "dwas": [
+      "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment.",
+      "Service heating, ventilation or air-conditioning (HVAC) systems or components."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T4x1"
+    },
+    {
+     "task_id": "23576",
+     "task": "Supervise and instruct assistants.",
+     "task_type": "Core",
+     "dwas": [
+      "Train others in operational procedures.",
+      "Supervise employees."
+     ],
+     "chief_codes": [
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2"
+    },
+    {
+     "task_id": "23577",
+     "task": "Lay out reference points for installation of structural and functional components, using measuring instruments.",
+     "task_type": "Core",
+     "dwas": [
+      "Lay out work according to specifications."
+     ],
+     "chief_codes": [
+      "T1",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T2x1"
+    },
+    {
+     "task_id": "23571",
+     "task": "Measure, cut, thread, or bend pipe or tubing, using pipe fitter's tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Measure distances or dimensions.",
+      "Cut materials according to specifications or needs."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2"
+    },
+    {
+     "task_id": "23567",
+     "task": "Install dehumidifiers or related equipment for spaces that require cool, dry air to operate efficiently, such as computer rooms.",
+     "task_type": "Core",
+     "dwas": [
+      "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T3",
+      "T7"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x2, T3x1, T7x1, T14x1"
+    },
+    {
+     "task_id": "23578",
+     "task": "Lift and align components into position, using hoist or block and tackle.",
+     "task_type": "Core",
+     "dwas": [
+      "Operate cranes, hoists, or other moving or lifting equipment."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": true,
+     "rule": "no keyword hit; occupation default"
+    },
+    {
+     "task_id": "23569",
+     "task": "Cut or drill holes in floors, walls, or roof to install equipment, using power saws or drills.",
+     "task_type": "Core",
+     "dwas": [
+      "Drill holes in parts, equipment, or materials."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2"
+    },
+    {
+     "task_id": "emerging:",
+     "task": "Contact vendors to order and arrange delivery of parts for customers.",
+     "task_type": "Emerging/New",
+     "dwas": [],
+     "chief_codes": [
+      "T4",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x1, T12x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "49-9071.00",
+   "occupation": "Maintenance and Repair Workers, General",
+   "default_codes": [
+    "T4",
+    "T1"
+   ],
+   "tasks": [
+    {
+     "task_id": "20671",
+     "task": "Perform routine maintenance, such as inspecting drives, motors, or belts, checking fluid levels, replacing filters, or doing other preventive maintenance actions.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect mechanical components of vehicles to identify problems.",
+      "Replace worn, damaged, or defective mechanical parts."
+     ],
+     "chief_codes": [
+      "T4",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x5, T1x1"
+    },
+    {
+     "task_id": "3024",
+     "task": "Inspect, operate, or test machinery or equipment to diagnose machine malfunctions.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect mechanical equipment to locate damage, defects, or wear.",
+      "Test mechanical equipment to ensure proper functioning."
+     ],
+     "chief_codes": [
+      "T5",
+      "T1",
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T5x3, T1x2, T4x1, T3x1"
+    },
+    {
+     "task_id": "3030",
+     "task": "Adjust functional parts of devices or control instruments, using hand tools, levels, plumb bobs, or straightedges.",
+     "task_type": "Core",
+     "dwas": [
+      "Adjust equipment to ensure optimal performance."
+     ],
+     "chief_codes": [
+      "T4",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x1, T2x1"
+    },
+    {
+     "task_id": "20672",
+     "task": "Repair machines, equipment, or structures, using tools such as hammers, hoists, saws, drills, wrenches, or equipment such as precision measuring instruments or electrical or electronic testing devices.",
+     "task_type": "Core",
+     "dwas": [
+      "Perform basic equipment maintenance.",
+      "Repair structural components."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4",
+      "T2"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x3, T4x1, T2x1, T5x1"
+    },
+    {
+     "task_id": "20674",
+     "task": "Order parts, supplies, or equipment from catalogs or suppliers.",
+     "task_type": "Core",
+     "dwas": [
+      "Order materials, supplies, or equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T4x1"
+    },
+    {
+     "task_id": "3023",
+     "task": "Diagnose mechanical problems and determine how to correct them, checking blueprints, repair manuals, or parts catalogs, as necessary.",
+     "task_type": "Core",
+     "dwas": [
+      "Read technical information needed to perform maintenance or repairs.",
+      "Troubleshoot equipment or systems operation problems."
+     ],
+     "chief_codes": [
+      "T4",
+      "T5",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T5x2, T1x1"
+    },
+    {
+     "task_id": "20679",
+     "task": "Design new equipment to aid in the repair or maintenance of machines, mechanical equipment, or building structures.",
+     "task_type": "Core",
+     "dwas": [
+      "Develop equipment or component configurations."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x3, T4x2"
+    },
+    {
+     "task_id": "3022",
+     "task": "Assemble, install, or repair wiring, electrical or electronic components, pipe systems, plumbing, machinery, or equipment.",
+     "task_type": "Core",
+     "dwas": [
+      "Assemble electrical components, subsystems, or systems.",
+      "Install electrical components, equipment, or systems.",
+      "Repair electrical circuits or wiring."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x7, T4x1"
+    },
+    {
+     "task_id": "3026",
+     "task": "Clean or lubricate shafts, bearings, gears, or other parts of machinery.",
+     "task_type": "Core",
+     "dwas": [
+      "Clean equipment, parts, or tools to repair or maintain them in good working order.",
+      "Lubricate equipment to allow proper functioning."
+     ],
+     "chief_codes": [
+      "T4",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x3, T1x1"
+    },
+    {
+     "task_id": "20678",
+     "task": "Estimate costs to repair machinery, equipment, or building structures.",
+     "task_type": "Core",
+     "dwas": [
+      "Estimate costs for labor or materials."
+     ],
+     "chief_codes": [
+      "T1",
+      "T11",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T11x2, T4x1"
+    },
+    {
+     "task_id": "3033",
+     "task": "Align and balance new equipment after installation.",
+     "task_type": "Core",
+     "dwas": [
+      "Align equipment or machinery."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2"
+    },
+    {
+     "task_id": "3025",
+     "task": "Record type and cost of maintenance or repair work.",
+     "task_type": "Core",
+     "dwas": [
+      "Record information about parts, materials or repair procedures."
+     ],
+     "chief_codes": [
+      "T4",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T11x1"
+    },
+    {
+     "task_id": "20673",
+     "task": "Maintain or repair specialized equipment or machinery located in cafeterias, laundries, hospitals, stores, offices, or factories.",
+     "task_type": "Core",
+     "dwas": [
+      "Maintain work equipment or machinery."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T4x2"
+    },
+    {
+     "task_id": "20670",
+     "task": "Dismantle machines, equipment, or devices to access and remove defective parts, using hoists, cranes, hand tools, or power tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Disassemble equipment for maintenance or repair.",
+      "Operate cranes, hoists, or other moving or lifting equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T4x1"
+    },
+    {
+     "task_id": "3028",
+     "task": "Plan and lay out repair work, using diagrams, drawings, blueprints, maintenance manuals, or schematic diagrams.",
+     "task_type": "Core",
+     "dwas": [
+      "Plan work procedures.",
+      "Lay out work according to specifications."
+     ],
+     "chief_codes": [
+      "T4",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T11x1"
+    },
+    {
+     "task_id": "19898",
+     "task": "Install equipment to improve the energy or operational efficiency of residential or commercial buildings.",
+     "task_type": "Core",
+     "dwas": [
+      "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T7",
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T7x2, T3x1"
+    },
+    {
+     "task_id": "3035",
+     "task": "Set up and operate machine tools to repair or fabricate machine parts, jigs, fixtures, or tools.",
+     "task_type": "Core",
+     "dwas": [
+      "Fabricate parts or components."
+     ],
+     "chief_codes": [
+      "T4",
+      "T1",
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T1x1, T3x1"
+    },
+    {
+     "task_id": "20675",
+     "task": "Perform general cleaning of buildings or properties.",
+     "task_type": "Core",
+     "dwas": [
+      "Clean work areas."
+     ],
+     "chief_codes": [
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x1"
+    },
+    {
+     "task_id": "20676",
+     "task": "Train or manage maintenance personnel or subcontractors.",
+     "task_type": "Core",
+     "dwas": [
+      "Train others in operational procedures.",
+      "Supervise employees."
+     ],
+     "chief_codes": [
+      "T12",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2, T4x1"
+    },
+    {
+     "task_id": "3037",
+     "task": "Fabricate or repair counters, benches, partitions, or other wooden structures, such as sheds or outbuildings.",
+     "task_type": "Core",
+     "dwas": [
+      "Assemble structural components."
+     ],
+     "chief_codes": [
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x1"
+    },
+    {
+     "task_id": "3031",
+     "task": "Paint or repair roofs, windows, doors, floors, woodwork, plaster, drywall, or other parts of building structures.",
+     "task_type": "Core",
+     "dwas": [
+      "Paint surfaces or equipment."
+     ],
+     "chief_codes": [
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x3"
+    },
+    {
+     "task_id": "19899",
+     "task": "Perform routine maintenance on boilers, such as replacing burners or hoses, installing replacement parts, or reinforcing structural weaknesses to ensure optimal boiler efficiency.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Install machine or equipment replacement parts.",
+      "Maintain work equipment or machinery."
+     ],
+     "chief_codes": [
+      "T4",
+      "T1",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x4, T1x3, T7x1"
+    },
+    {
+     "task_id": "20677",
+     "task": "Provide groundskeeping services, such as landscaping or snow removal.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Remove snow.",
+      "Perform manual agricultural, aquacultural, or horticultural tasks."
+     ],
+     "chief_codes": [
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "no keyword hit; occupation default"
+    },
+    {
+     "task_id": "3032",
+     "task": "Operate cutting torches or welding equipment to cut or join metal parts.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Operate welding equipment."
+     ],
+     "chief_codes": [
+      "T1",
+      "T4",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T1x1, T4x1, T3x1"
+    },
+    {
+     "task_id": "3034",
+     "task": "Inspect used parts to determine changes in dimensional requirements, using rules, calipers, micrometers, or other measuring instruments.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Measure distances or dimensions."
+     ],
+     "chief_codes": [
+      "T4",
+      "T2"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T2x1"
+    },
+    {
+     "task_id": "19897",
+     "task": "Assemble boilers at installation sites, using tools such as levels, plumb bobs, hammers, torches, or other hand tools.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Assemble mechanical components or machine parts."
+     ],
+     "chief_codes": [
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2"
+    },
+    {
+     "task_id": "19900",
+     "task": "Position, attach, or blow insulating materials to prevent energy losses from buildings, pipes, or other structures or objects.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Install insulation in equipment or structures."
+     ],
+     "chief_codes": [
+      "T1",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x1, T7x1"
+    },
+    {
+     "task_id": "emerging:",
+     "task": "Use drones for inspecting roofs, gutters, and other hard-to-reach areas of buildings.",
+     "task_type": "Emerging/New",
+     "dwas": [],
+     "chief_codes": [
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "17-2199.03",
+   "occupation": "Energy Engineers, Except Wind and Solar",
+   "default_codes": [
+    "T7"
+   ],
+   "tasks": [
+    {
+     "task_id": "20854",
+     "task": "Identify and recommend energy savings strategies to achieve more energy-efficient operation.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data.",
+      "Advise others regarding green practices or environmental concerns."
+     ],
+     "chief_codes": [
+      "T7",
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x4, T3x1"
+    },
+    {
+     "task_id": "20859",
+     "task": "Collect data for energy conservation analyses, using jobsite observation, field inspections, or sub-metering.",
+     "task_type": "Core",
+     "dwas": [
+      "Research energy production, use, or conservation."
+     ],
+     "chief_codes": [
+      "T7",
+      "T14",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x3, T14x2, T4x1"
+    },
+    {
+     "task_id": "18156",
+     "task": "Monitor and analyze energy consumption.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor industrial energy consumption or management."
+     ],
+     "chief_codes": [
+      "T7",
+      "T3",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T3x1, T14x1"
+    },
+    {
+     "task_id": "20861",
+     "task": "Prepare energy-related project reports or related documentation.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare technical or operational reports."
+     ],
+     "chief_codes": [
+      "T14",
+      "T7",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T14x2, T7x1, T11x1"
+    },
+    {
+     "task_id": "20856",
+     "task": "Monitor energy related design or construction issues, such as energy engineering, energy management, or sustainable design.",
+     "task_type": "Core",
+     "dwas": [
+      "Direct energy production or management activities."
+     ],
+     "chief_codes": [
+      "T7",
+      "T3",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x3, T3x1, T13x1"
+    },
+    {
+     "task_id": "20855",
+     "task": "Conduct energy audits to evaluate energy use and to identify conservation and cost reduction measures.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor industrial energy consumption or management."
+     ],
+     "chief_codes": [
+      "T7",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x4, T11x1"
+    },
+    {
+     "task_id": "18159",
+     "task": "Analyze, interpret, or create graphical representations of energy data, using engineering software.",
+     "task_type": "Core",
+     "dwas": [
+      "Create models of engineering designs or methods."
+     ],
+     "chief_codes": [
+      "T14",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T14x3, T7x1"
+    },
+    {
+     "task_id": "18166",
+     "task": "Train personnel or clients on topics such as energy management.",
+     "task_type": "Core",
+     "dwas": [
+      "Train personnel on proper operational procedures."
+     ],
+     "chief_codes": [
+      "T12",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x3, T7x1"
+    },
+    {
+     "task_id": "20857",
+     "task": "Advise clients or colleagues on topics such as climate control systems, energy modeling, data logging, sustainable design, or energy auditing.",
+     "task_type": "Core",
+     "dwas": [
+      "Advise others regarding green practices or environmental concerns."
+     ],
+     "chief_codes": [
+      "T7",
+      "T13",
+      "T2"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x3, T13x2, T2x1, T12x1, T14x1"
+    },
+    {
+     "task_id": "18148",
+     "task": "Perform energy modeling, measurement, verification, commissioning, or retro-commissioning.",
+     "task_type": "Core",
+     "dwas": [
+      "Create models of engineering designs or methods."
+     ],
+     "chief_codes": [
+      "T10",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T10x3, T7x1"
+    },
+    {
+     "task_id": "20858",
+     "task": "Verify energy bills and meter readings.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T7",
+      "T2",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x1, T2x1, T3x1, T10x1"
+    },
+    {
+     "task_id": "20860",
+     "task": "Review architectural, mechanical, or electrical plans or specifications to evaluate energy efficiency.",
+     "task_type": "Core",
+     "dwas": [
+      "Evaluate plans or specifications to determine technological or environmental implications."
+     ],
+     "chief_codes": [
+      "T7",
+      "T1",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T1x2, T11x1"
+    },
+    {
+     "task_id": "18150",
+     "task": "Inspect or monitor energy systems, including heating, ventilating, and air conditioning (HVAC) or daylighting systems to determine energy use or potential energy savings.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect equipment or systems."
+     ],
+     "chief_codes": [
+      "T7",
+      "T1",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x4, T1x3, T3x1, T4x1"
+    },
+    {
+     "task_id": "18151",
+     "task": "Manage the development, design, or construction of energy conservation projects to ensure acceptability of budgets and time lines, conformance to federal and state laws, or adherence to approved specifications.",
+     "task_type": "Core",
+     "dwas": [
+      "Direct energy production or management activities."
+     ],
+     "chief_codes": [
+      "T7",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T11x2"
+    },
+    {
+     "task_id": "20862",
+     "task": "Direct the implementation of energy management projects.",
+     "task_type": "Core",
+     "dwas": [
+      "Direct energy production or management activities."
+     ],
+     "chief_codes": [
+      "T7",
+      "T11",
+      "T12"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x1, T11x1, T12x1"
+    },
+    {
+     "task_id": "18157",
+     "task": "Promote awareness or use of alternative or renewable energy sources.",
+     "task_type": "Core",
+     "dwas": [
+      "Perform marketing activities."
+     ],
+     "chief_codes": [
+      "T7",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x1, T13x1"
+    },
+    {
+     "task_id": "20864",
+     "task": "Recommend best fuel for specific sites or circumstances.",
+     "task_type": "Core",
+     "dwas": [
+      "Recommend technical design or process changes to improve efficiency, quality, or performance."
+     ],
+     "chief_codes": [
+      "T3"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T3x1"
+    },
+    {
+     "task_id": "19648",
+     "task": "Write or install energy management routines for building automation systems.",
+     "task_type": "Core",
+     "dwas": [
+      "Operate computer systems."
+     ],
+     "chief_codes": [
+      "T7",
+      "T1",
+      "T2"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x1, T1x1, T2x1"
+    },
+    {
+     "task_id": "20863",
+     "task": "Research renewable or alternative energy systems or technologies, such as solar thermal or photovoltaic energy.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Research design or application of green technologies."
+     ],
+     "chief_codes": [
+      "T7",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T13x2"
+    },
+    {
+     "task_id": "18165",
+     "task": "Review or negotiate energy purchase agreements.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Purchase materials, equipment, or other resources."
+     ],
+     "chief_codes": [
+      "T7",
+      "T11",
+      "T12"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x1, T11x1, T12x1"
+    },
+    {
+     "task_id": "18149",
+     "task": "Consult with construction or renovation clients or other engineers on topics such as Leadership in Energy and Environmental Design (LEED) or Green Buildings.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Advise others regarding green practices or environmental concerns."
+     ],
+     "chief_codes": [
+      "T13",
+      "T7",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x3, T7x1, T12x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "47-4011.01",
+   "occupation": "Energy Auditors",
+   "default_codes": [
+    "T7"
+   ],
+   "tasks": [
+    {
+     "task_id": "18082",
+     "task": "Identify and prioritize energy-saving measures.",
+     "task_type": "Core",
+     "dwas": [
+      "Identify opportunities to improve operational efficiency."
+     ],
+     "chief_codes": [
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x1"
+    },
+    {
+     "task_id": "18074",
+     "task": "Prepare audit reports containing energy analysis results or recommendations for energy cost savings.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare financial documents, reports, or budgets."
+     ],
+     "chief_codes": [
+      "T7",
+      "T14",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x4, T14x2, T11x1"
+    },
+    {
+     "task_id": "19561",
+     "task": "Identify any health or safety issues related to planned weatherization projects.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze risks related to investments in green technology."
+     ],
+     "chief_codes": [
+      "T11",
+      "T8"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2, T8x1"
+    },
+    {
+     "task_id": "18083",
+     "task": "Identify opportunities to improve the operation, maintenance, or energy efficiency of building or process systems.",
+     "task_type": "Core",
+     "dwas": [
+      "Identify opportunities to improve operational efficiency."
+     ],
+     "chief_codes": [
+      "T7",
+      "T3",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T3x1, T4x1"
+    },
+    {
+     "task_id": "18077",
+     "task": "Calculate potential for energy savings.",
+     "task_type": "Core",
+     "dwas": [
+      "Calculate data to inform organizational operations.",
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2"
+    },
+    {
+     "task_id": "18073",
+     "task": "Inspect or evaluate building envelopes, mechanical systems, electrical systems, or process systems to determine the energy consumption of each system.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect facilities or equipment to ensure specifications are met."
+     ],
+     "chief_codes": [
+      "T7",
+      "T1",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T1x2, T4x1"
+    },
+    {
+     "task_id": "18076",
+     "task": "Analyze technical feasibility of energy-saving measures, using knowledge of engineering, energy production, energy use, construction, maintenance, system operation, or process systems.",
+     "task_type": "Core",
+     "dwas": [
+      "Assess the cost effectiveness of products, projects, or services."
+     ],
+     "chief_codes": [
+      "T7",
+      "T3",
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T7x3, T3x1, T4x1, T14x1"
+    },
+    {
+     "task_id": "19560",
+     "task": "Examine commercial sites to determine the feasibility of installing equipment that allows building management systems to reduce electricity consumption during peak demand periods.",
+     "task_type": "Core",
+     "dwas": [
+      "Evaluate condition of properties."
+     ],
+     "chief_codes": [
+      "T7",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T1x2"
+    },
+    {
+     "task_id": "18087",
+     "task": "Recommend energy-efficient technologies or alternate energy sources.",
+     "task_type": "Core",
+     "dwas": [
+      "Advise others on business or operational matters."
+     ],
+     "chief_codes": [
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x3"
+    },
+    {
+     "task_id": "18078",
+     "task": "Collect and analyze field data related to energy usage.",
+     "task_type": "Core",
+     "dwas": [
+      "Research issues related to the environment or sustainable business practices.",
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T14",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T14x2, T7x1"
+    },
+    {
+     "task_id": "18071",
+     "task": "Measure energy usage with devices such as data loggers, universal data recorders, light meters, sling psychrometers, psychrometric charts, flue gas analyzers, amp probes, watt meters, volt meters, thermometers, or utility meters.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T2",
+      "T14",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T2x4, T14x3, T7x2"
+    },
+    {
+     "task_id": "18081",
+     "task": "Educate customers on energy efficiency or answer questions on topics such as the costs of running household appliances or the selection of energy-efficient appliances.",
+     "task_type": "Core",
+     "dwas": [
+      "Correspond with customers to answer questions or resolve complaints."
+     ],
+     "chief_codes": [
+      "T7",
+      "T12",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x4, T12x2, T11x1"
+    },
+    {
+     "task_id": "18072",
+     "task": "Perform tests such as blower-door tests to locate air leaks.",
+     "task_type": "Core",
+     "dwas": [
+      "Test characteristics of materials or structures."
+     ],
+     "chief_codes": [
+      "T5"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T5x3"
+    },
+    {
+     "task_id": "18086",
+     "task": "Prepare job specification sheets for home energy improvements, such as attic insulation, window retrofits, or heating system upgrades.",
+     "task_type": "Core",
+     "dwas": [
+      "Develop technical specifications for systems or equipment."
+     ],
+     "chief_codes": [
+      "T7",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x1, T1x1"
+    },
+    {
+     "task_id": "19562",
+     "task": "Inspect newly installed energy-efficient equipment to ensure that it was installed properly and is performing according to specifications.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect facilities or equipment to ensure specifications are met."
+     ],
+     "chief_codes": [
+      "T1",
+      "T7",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x3, T7x2, T4x1"
+    },
+    {
+     "task_id": "18075",
+     "task": "Analyze energy bills, including utility rates or tariffs, to gather historical energy usage data.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T7",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x3, T14x2"
+    },
+    {
+     "task_id": "18084",
+     "task": "Quantify energy consumption to establish baselines for energy use or need.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x3"
+    },
+    {
+     "task_id": "18080",
+     "task": "Determine patterns of building use to show annual or monthly needs for heating, cooling, lighting, or other energy needs.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T1",
+      "T7",
+      "T6"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x2, T7x1, T6x1"
+    },
+    {
+     "task_id": "18079",
+     "task": "Compare existing energy consumption levels to normative data.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze energy usage data."
+     ],
+     "chief_codes": [
+      "T7",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x2, T14x1"
+    },
+    {
+     "task_id": "18085",
+     "task": "Oversee installation of equipment such as water heater wraps, pipe insulation, weatherstripping, door sweeps, or low-flow showerheads to improve energy efficiency.",
+     "task_type": "Core",
+     "dwas": [
+      "Oversee business processes."
+     ],
+     "chief_codes": [
+      "T1",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T1x3, T7x2"
+    },
+    {
+     "task_id": "19563",
+     "task": "Verify income eligibility of participants in publicly financed weatherization programs.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Verify application data to determine program eligibility."
+     ],
+     "chief_codes": [
+      "T10",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T10x1, T11x1"
+    },
+    {
+     "task_id": "emerging:",
+     "task": "Evaluate the energy performance of buildings using modeling software.",
+     "task_type": "Emerging/New",
+     "dwas": [],
+     "chief_codes": [
+      "T7",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T7x1, T14x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "13-1199.05",
+   "occupation": "Sustainability Specialists",
+   "default_codes": [
+    "T13"
+   ],
+   "tasks": [
+    {
+     "task_id": "15981",
+     "task": "Develop sustainability project goals, objectives, initiatives, or strategies in collaboration with other sustainability professionals.",
+     "task_type": "Core",
+     "dwas": [
+      "Develop sustainable business strategies or practices."
+     ],
+     "chief_codes": [
+      "T13",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x2, T11x2"
+    },
+    {
+     "task_id": "15980",
+     "task": "Monitor or track sustainability indicators, such as energy usage, natural resource usage, waste generation, and recycling.",
+     "task_type": "Core",
+     "dwas": [
+      "Monitor business indicators."
+     ],
+     "chief_codes": [
+      "T13",
+      "T3",
+      "T7"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x3, T3x1, T7x1"
+    },
+    {
+     "task_id": "15979",
+     "task": "Assess or propose sustainability initiatives, considering factors such as cost effectiveness, technical feasibility, and acceptance.",
+     "task_type": "Core",
+     "dwas": [
+      "Assess the cost effectiveness of products, projects, or services.",
+      "Develop sustainable business strategies or practices."
+     ],
+     "chief_codes": [
+      "T13",
+      "T10",
+      "T11"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T13x1, T10x1, T11x1"
+    },
+    {
+     "task_id": "15973",
+     "task": "Provide technical or administrative support for sustainability programs or issues.",
+     "task_type": "Core",
+     "dwas": [
+      "Advise others on business or operational matters."
+     ],
+     "chief_codes": [
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x1"
+    },
+    {
+     "task_id": "15968",
+     "task": "Review and revise sustainability proposals or policies.",
+     "task_type": "Core",
+     "dwas": [
+      "Establish organizational guidelines or policies."
+     ],
+     "chief_codes": [
+      "T13",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x1, T11x1"
+    },
+    {
+     "task_id": "15976",
+     "task": "Develop reports or presentations to communicate the effectiveness of sustainability initiatives.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare operational reports."
+     ],
+     "chief_codes": [
+      "T12",
+      "T13",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2, T13x1, T14x1"
+    },
+    {
+     "task_id": "15975",
+     "task": "Create or maintain plans or other documents related to sustainability projects.",
+     "task_type": "Core",
+     "dwas": [
+      "Develop sustainable business strategies or practices.",
+      "Prepare financial documents."
+     ],
+     "chief_codes": [
+      "T11",
+      "T13",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2, T13x1, T4x1"
+    },
+    {
+     "task_id": "15978",
+     "task": "Collect information about waste stream management or green building practices to inform decision makers.",
+     "task_type": "Core",
+     "dwas": [
+      "Research issues related to the environment or sustainable business practices."
+     ],
+     "chief_codes": [
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x2"
+    },
+    {
+     "task_id": "15969",
+     "task": "Research or review regulatory, technical, or market issues related to sustainability.",
+     "task_type": "Core",
+     "dwas": [
+      "Research issues related to the environment or sustainable business practices."
+     ],
+     "chief_codes": [
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x1"
+    },
+    {
+     "task_id": "15970",
+     "task": "Identify or investigate violations of natural resources, waste management, recycling, or other environmental policies.",
+     "task_type": "Core",
+     "dwas": [
+      "Investigate legal issues."
+     ],
+     "chief_codes": [
+      "T13",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x3, T11x1"
+    },
+    {
+     "task_id": "15971",
+     "task": "Identify or create new sustainability indicators.",
+     "task_type": "Core",
+     "dwas": [
+      "Research issues related to the environment or sustainable business practices."
+     ],
+     "chief_codes": [
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x1"
+    },
+    {
+     "task_id": "15977",
+     "task": "Create marketing or outreach media, such as brochures or Web sites, to communicate sustainability issues, procedures, or objectives.",
+     "task_type": "Core",
+     "dwas": [
+      "Create marketing materials."
+     ],
+     "chief_codes": [
+      "T13",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T13x1, T12x1"
+    },
+    {
+     "task_id": "15974",
+     "task": "Identify or procure needed resources to implement sustainability programs or projects.",
+     "task_type": "Core",
+     "dwas": [
+      "Obtain information about goods or services.",
+      "Purchase products or services."
+     ],
+     "chief_codes": [
+      "T11",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2, T13x1"
+    },
+    {
+     "task_id": "15972",
+     "task": "Write grant applications, rebate applications, or project proposals to secure funding for sustainability projects.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare proposal documents."
+     ],
+     "chief_codes": [
+      "T11",
+      "T13",
+      "T8"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2, T13x1, T8x1"
+    },
+    {
+     "task_id": "emerging:",
+     "task": "Deliver sustainability training to employees.",
+     "task_type": "Emerging/New",
+     "dwas": [],
+     "chief_codes": [
+      "T12",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2, T13x1"
+    }
+   ]
+  },
+  {
+   "onet_code": "11-9141.00",
+   "occupation": "Property, Real Estate, and Community Association Managers",
+   "default_codes": [
+    "T12",
+    "T11"
+   ],
+   "tasks": [
+    {
+     "task_id": "7224",
+     "task": "Manage and oversee operations, maintenance, administration, and improvement of commercial, industrial, or residential properties.",
+     "task_type": "Core",
+     "dwas": [
+      "Direct facility maintenance or repair activities.",
+      "Direct organizational operations, projects, or services."
+     ],
+     "chief_codes": [
+      "T3",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T3x1, T4x1"
+    },
+    {
+     "task_id": "7220",
+     "task": "Direct collection of monthly assessments, rental fees, and deposits and payment of insurance premiums, mortgage, taxes, and incurred operating expenses.",
+     "task_type": "Core",
+     "dwas": [
+      "Direct financial operations."
+     ],
+     "chief_codes": [
+      "T11",
+      "T12",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T11x1, T12x1, T3x1"
+    },
+    {
+     "task_id": "7223",
+     "task": "Plan, schedule, and coordinate general maintenance, major repairs, and remodeling or construction projects for commercial or residential properties.",
+     "task_type": "Core",
+     "dwas": [
+      "Manage construction activities.",
+      "Direct facility maintenance or repair activities."
+     ],
+     "chief_codes": [
+      "T11",
+      "T4",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x3, T4x2, T12x1"
+    },
+    {
+     "task_id": "7228",
+     "task": "Prepare detailed budgets and financial reports for properties.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare financial documents, reports, or budgets.",
+      "Prepare operational budgets."
+     ],
+     "chief_codes": [
+      "T11",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2, T14x1"
+    },
+    {
+     "task_id": "7236",
+     "task": "Act as liaisons between on-site managers or tenants and owners.",
+     "task_type": "Core",
+     "dwas": [
+      "Liaise between departments or other groups to improve function or communication."
+     ],
+     "chief_codes": [
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x1"
+    },
+    {
+     "task_id": "7232",
+     "task": "Solicit and analyze bids from contractors for repairs, renovations, and maintenance.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze financial records to improve budgeting or planning."
+     ],
+     "chief_codes": [
+      "T11",
+      "T4",
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2, T4x2, T14x1"
+    },
+    {
+     "task_id": "7241",
+     "task": "Meet with clients to negotiate management and service contracts, determine priorities, and discuss the financial and operational status of properties.",
+     "task_type": "Core",
+     "dwas": [
+      "Negotiate sales or lease agreements for products or services."
+     ],
+     "chief_codes": [
+      "T12",
+      "T11",
+      "T3"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T12x3, T11x2, T3x1, T4x1"
+    },
+    {
+     "task_id": "7240",
+     "task": "Clean common areas, change light bulbs, and make minor property repairs.",
+     "task_type": "Core",
+     "dwas": [
+      "Perform manual service or maintenance tasks."
+     ],
+     "chief_codes": [
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2"
+    },
+    {
+     "task_id": "7221",
+     "task": "Inspect grounds, facilities, and equipment routinely to determine necessity of repairs or maintenance.",
+     "task_type": "Core",
+     "dwas": [
+      "Inspect condition or functioning of facilities or equipment."
+     ],
+     "chief_codes": [
+      "T4",
+      "T1"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x3, T1x1"
+    },
+    {
+     "task_id": "7229",
+     "task": "Direct and coordinate the activities of staff and contract personnel and evaluate their performance.",
+     "task_type": "Core",
+     "dwas": [
+      "Evaluate employee performance.",
+      "Supervise employees."
+     ],
+     "chief_codes": [
+      "T12",
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x4, T11x1"
+    },
+    {
+     "task_id": "7238",
+     "task": "Meet with boards of directors and committees to discuss and resolve legal and environmental issues or disputes between neighbors.",
+     "task_type": "Core",
+     "dwas": [
+      "Confer with organizational members to accomplish work activities."
+     ],
+     "chief_codes": [
+      "T12",
+      "T13"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2, T13x1"
+    },
+    {
+     "task_id": "7222",
+     "task": "Investigate complaints, disturbances, and violations and resolve problems, following management rules and regulations.",
+     "task_type": "Core",
+     "dwas": [
+      "Resolve customer complaints or problems."
+     ],
+     "chief_codes": [
+      "T12",
+      "T5",
+      "T8"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T12x1, T5x1, T8x1"
+    },
+    {
+     "task_id": "7234",
+     "task": "Prepare and administer contracts for provision of property services, such as cleaning, maintenance, and security services.",
+     "task_type": "Core",
+     "dwas": [
+      "Prepare forms or applications."
+     ],
+     "chief_codes": [
+      "T4",
+      "T11",
+      "T8"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T4x2, T11x1, T8x1"
+    },
+    {
+     "task_id": "7219",
+     "task": "Meet with prospective tenants to show properties, explain terms of occupancy, and provide information about local areas.",
+     "task_type": "Core",
+     "dwas": [
+      "Promote products, services, or programs."
+     ],
+     "chief_codes": [
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x2"
+    },
+    {
+     "task_id": "7231",
+     "task": "Market vacant space to prospective tenants through leasing agents, advertising, or other methods.",
+     "task_type": "Core",
+     "dwas": [
+      "Promote products, services, or programs."
+     ],
+     "chief_codes": [
+      "T11",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x1, T12x1"
+    },
+    {
+     "task_id": "7233",
+     "task": "Review rents to ensure that they are in line with rental markets.",
+     "task_type": "Core",
+     "dwas": [
+      "Analyze financial records or reports to determine state of operations."
+     ],
+     "chief_codes": [
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2"
+    },
+    {
+     "task_id": "7230",
+     "task": "Maintain contact with insurance carriers, fire and police departments, and other agencies to ensure protection and compliance with codes and regulations.",
+     "task_type": "Core",
+     "dwas": [
+      "Communicate with government agencies.",
+      "Coordinate operational activities with external stakeholders."
+     ],
+     "chief_codes": [
+      "T8",
+      "T4"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T8x4, T4x1"
+    },
+    {
+     "task_id": "7237",
+     "task": "Confer regularly with community association members to ensure their needs are being met.",
+     "task_type": "Core",
+     "dwas": [
+      "Communicate organizational information to customers or other stakeholders."
+     ],
+     "chief_codes": [
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x1"
+    },
+    {
+     "task_id": "7235",
+     "task": "Purchase building and maintenance supplies, equipment, or furniture.",
+     "task_type": "Core",
+     "dwas": [
+      "Purchase materials, equipment, or other resources."
+     ],
+     "chief_codes": [
+      "T11",
+      "T1",
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T11x1, T1x1, T4x1"
+    },
+    {
+     "task_id": "7226",
+     "task": "Maintain records of sales, rental or usage activity, special permits issued, maintenance and operating costs, or property availability.",
+     "task_type": "Core",
+     "dwas": [
+      "Maintain operational records."
+     ],
+     "chief_codes": [
+      "T11",
+      "T3",
+      "T4"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T11x2, T3x2, T4x2, T8x1, T14x1"
+    },
+    {
+     "task_id": "7239",
+     "task": "Confer with legal authorities to ensure that renting and advertising practices are not discriminatory and that properties comply with state and federal regulations.",
+     "task_type": "Core",
+     "dwas": [
+      "Communicate with government agencies."
+     ],
+     "chief_codes": [
+      "T11",
+      "T12",
+      "T8"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T11x1, T12x1, T8x1"
+    },
+    {
+     "task_id": "7225",
+     "task": "Negotiate the sale, lease, or development of property and complete or review appropriate documents and forms.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Prepare financial documents, reports, or budgets.",
+      "Prepare forms or applications.",
+      "Negotiate sales or lease agreements for products or services."
+     ],
+     "chief_codes": [
+      "T11",
+      "T12"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x1, T12x1"
+    },
+    {
+     "task_id": "7243",
+     "task": "Contract with architectural firms to draw up detailed plans for new structures.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Coordinate operational activities with external stakeholders."
+     ],
+     "chief_codes": [
+      "T11"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T11x2"
+    },
+    {
+     "task_id": "7227",
+     "task": "Determine and certify the eligibility of prospective tenants, following government regulations.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Evaluate characteristics of individuals to determine needs or eligibility."
+     ],
+     "chief_codes": [
+      "T12",
+      "T8"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T12x1, T8x1"
+    },
+    {
+     "task_id": "7244",
+     "task": "Negotiate with government leaders, businesses, special interest representatives, and utility companies to gain support for new projects and to eliminate potential obstacles.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Negotiate project specifications."
+     ],
+     "chief_codes": [
+      "T11",
+      "T12",
+      "T7"
+     ],
+     "uncertain": true,
+     "rule": "keywords: T11x1, T12x1, T7x1"
+    },
+    {
+     "task_id": "7245",
+     "task": "Analyze information on property values, taxes, zoning, population growth, and traffic volume and patterns to determine if properties should be acquired.",
+     "task_type": "Supplemental",
+     "dwas": [
+      "Analyze forecasting data to improve business decisions."
+     ],
+     "chief_codes": [
+      "T14"
+     ],
+     "uncertain": false,
+     "rule": "keywords: T14x1"
+    }
+   ]
+  }
+ ]
+}

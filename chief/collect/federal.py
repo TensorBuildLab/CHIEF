@@ -240,12 +240,13 @@ def items_navfac():
     for title, date, url in legacy_table("/navy/mo-manuals"):
         stem = url.rsplit("/", 1)[-1][:-4].lower()
         if stem in MO_KEEP:
+            url = url.replace("https://www.wbdg.org/NAVFAC/", "https://legacy.wbdg.org/NAVFAC/")   # www is a JS app shell
             out.append(Item(f"{GROUP}/navfac_{stem}", "navfac_mo_manuals", "NAVFAC " + title, url,
                             "U.S. Navy, Naval Facilities Engineering Command", date=date, topics=[title]))
     for stem, title in (("mo209", "NAVFAC MO-209 Maintenance of Steam, Hot Water and Compressed Air Distribution Systems"),
                         ("mo322_1", "NAVFAC MO-322 Inspection of Shore Facilities, Vol. 1"),
                         ("mo322_2", "NAVFAC MO-322 Inspection of Shore Facilities, Vol. 2")):
-        u = f"{WBDG}/NAVFAC/OPER/ARCHIVES/{stem}.pdf"
+        u = f"https://legacy.wbdg.org/NAVFAC/OPER/ARCHIVES/{stem}.pdf"
         if probe(u):
             out.append(Item(f"{GROUP}/navfac_{stem}", "navfac_mo_manuals", title, u,
                             "U.S. Navy, Naval Facilities Engineering Command", topics=[title]))
@@ -843,6 +844,13 @@ def main():
             log_status(it.rid, "http_error", it.url)
             print(f"[fail] {it.rid}", flush=True)
             continue
+        if it.kind == "pdf":
+            with open(local_path(it), "rb") as fh:
+                if fh.read(5) != b"%PDF-":                 # an HTML shell saved under a .pdf name
+                    os.remove(local_path(it))
+                    log_status(it.rid, "not_pdf", it.url)
+                    print(f"[not-pdf] {it.rid}", flush=True)
+                    continue
         print(f"[dl] {it.rid} {res['bytes']/1e6:.1f} MB", flush=True)
         ok_items.append(it)
 

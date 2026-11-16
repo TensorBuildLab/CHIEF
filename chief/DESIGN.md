@@ -44,7 +44,9 @@ Deliverables: (1) the corpus (main contribution, reusable with any model), (2) a
 - [x] L3 calculations: 26 families, 50k problems (chief/gen/calc.py)
 - [~] L2 grounded Q&A: DeepSeek-V4-Flash teacher (chief/serve/teacher.sh), 83.5k passages running from 2026-11-16
       (~28 h, ~3.6 items/passage, evidence-quote check + relevance >= 2)
-- [ ] L2 faithfulness judge (sample audit, error rate for the paper)
+- [x] L2 faithfulness judge (chief/gen/judge.py). Pilot audit, 720 items: supported 87.8 %, minor correct
+      addition 9.9 %, unsupported 1.1 %, wrong 1.1 % (mostly misread PDF tables); 11 % of questions not fully
+      self-contained. Plan: judge all items after generation, keep supported + minor_addition.
 - [ ] Generators for L4-L5
 - [ ] Benchmark v0
 - [ ] Baselines: small open models (1.5-8B) vs frontier, CPU inference cost

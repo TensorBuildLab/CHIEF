@@ -39,7 +39,12 @@ Deliverables: (1) the corpus (main contribution, reusable with any model), (2) a
 ## Status
 - [x] Source inventory: 245 sources (sources/01-06), synthesis and licence tiers in SOURCES.md
 - [x] Competency taxonomy T1-T14 (draft, SOURCES.md)
-- [ ] Download + extraction pipeline (PDF/HTML -> clean text, dedup, license tags)
-- [ ] Generators for L2-L5
+- [x] Download + extraction pipeline: 6 collectors, cleaning (relevance filter, exact + MinHash dedup):
+      217.2 M tokens (papers 154 M, Stack Exchange 35 M, Wikipedia 12 M, federal 7.5 M, software docs 6.4 M, OER 2.2 M)
+- [x] L3 calculations: 26 families, 50k problems (chief/gen/calc.py)
+- [~] L2 grounded Q&A: DeepSeek-V4-Flash teacher (chief/serve/teacher.sh), 83.5k passages running from 2026-11-16
+      (~28 h, ~3.6 items/passage, evidence-quote check + relevance >= 2)
+- [ ] L2 faithfulness judge (sample audit, error rate for the paper)
+- [ ] Generators for L4-L5
 - [ ] Benchmark v0
 - [ ] Baselines: small open models (1.5-8B) vs frontier, CPU inference cost

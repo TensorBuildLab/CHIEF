@@ -269,9 +269,184 @@ async def generality(a):
         print(f, len(rs), "->", len(keep), {k: f"{gk[k]}/{g[k]}" for k in g})
 
 
+REBAL = """You edit multiple-choice exam questions so that the options give no surface clues.
+
+QUESTION: {question}
+CORRECT: {correct}
+WRONG 1: {w1}
+WRONG 2: {w2}
+WRONG 3: {w3}
+
+Rewrite the four options so that:
+- all four have nearly the same length (within 4 words of each other) and the same grammatical form and level of
+  detail; the correct option must NOT be the most detailed or most hedged one;
+- no option uses absolute words (only, always, never, all, entirely, solely, completely) unless the correct one does too;
+- the correct option keeps exactly its technical meaning; each wrong option stays clearly wrong for a competent
+  operator (a specific wrong mechanism, component, direction or number), but sounds just as plausible.
+Return only JSON: {{"correct": "...", "wrong": ["...", "...", "..."]}}"""
+
+TELL = re.compile(r"\b(only|always|never|all|entirely|solely|completely)\b", re.I)
+
+
+def tells(opts, k):
+    """True if the option set still gives a surface clue to the key k (index)."""
+    n = [len(o.split()) for o in opts]
+    longest_unique = n[k] == max(n) and sorted(n)[-2] < n[k] - 2
+    spread = max(n) / max(1, min(n)) > 1.35
+    abs_wrong = any(TELL.search(o) for i, o in enumerate(opts) if i != k) and not TELL.search(opts[k])
+    return longest_unique or spread or abs_wrong
+
+
+async def rebalance(a):
+    from openai import AsyncOpenAI
+    client = AsyncOpenAI(base_url=a.url, api_key="local", timeout=900)
+    sem = asyncio.Semaphore(a.concurrency)
+    rows = [json.loads(l) for l in open(f"{B}/knowledge_mcq_general.jsonl")]
+    passages = {}
+    need = {r["source"]["pid"] for r in rows}
+    for l in open(f"{ROOT}/gen/passages.jsonl"):
+        p = json.loads(l)
+        if p["pid"] in need:
+            passages[p["pid"]] = p["text"]
+    rng = random.Random(23)
+    L = "ABCD"
+    out = open(f"{B}/knowledge_mcq_rebal.jsonl", "w")
+    st = collections.Counter()
+
+    async def one(r):
+        k = L.index(r["answer"]); wrong = [o for i, o in enumerate(r["options"]) if i != k]
+        prompt = REBAL.format(question=r["question"], correct=r["options"][k], w1=wrong[0], w2=wrong[1], w3=wrong[2])
+        msgs = [{"role": "user", "content": prompt}]
+        new = None
+        for attempt in range(4):
+            async with sem:
+                try:
+                    resp = await client.chat.completions.create(
+                        model="deepseek-v4-flash", temperature=0.3, max_tokens=1500, messages=msgs,
+                        extra_body={"chat_template_kwargs": {"thinking": False}})
+                    raw = resp.choices[0].message.content or ""
+                    m = re.search(r"\{.*\}", raw, re.S); v = json.loads(m.group(0)) if m else None
+                except Exception:                    # noqa: BLE001
+                    v = None
+            if not v or not v.get("correct") or not isinstance(v.get("wrong"), list) or len(v["wrong"]) != 3:
+                continue
+            opts = [v["correct"]] + v["wrong"]
+            n = [len(o.split()) for o in opts]; c = [len(o) for o in opts]
+            ok_len = max(c) - min(c) <= 0.2 * max(c) and c[0] < max(c[1:]) + 8 and max(n) - min(n) <= 4
+            ok_abs = not (any(TELL.search(o) for o in opts[1:]) and not TELL.search(opts[0]))
+            if ok_len and ok_abs:
+                new = opts; break
+            st[f"retry{attempt}"] += 1
+            target = n[0]
+            msgs += [{"role": "assistant", "content": raw},
+                     {"role": "user", "content": (f"Not yet balanced. Word counts: correct {n[0]}, wrong {n[1:]}; "
+                                                  f"characters: correct {c[0]}, wrong {c[1:]}. Make every option "
+                                                  f"{max(8, target - 2)}-{target + 2} words, the correct one no longer "
+                                                  "than the longest wrong one"
+                                                  + ("" if ok_abs else ", and remove absolute words from wrong options")
+                                                  + ". Return the JSON again.")}]
+        if not new:
+            st["still_tells"] += 1; return
+        order = list(range(4)); rng.shuffle(order)
+        shuffled = [new[j] for j in order]; key = order.index(0)
+        chk = await call(client, sem, CHECK.format(passage=passages[r["source"]["pid"]], question=r["question"],
+                                                   options="\n".join(f"{L[i]}. {o}" for i, o in enumerate(shuffled))),
+                         True, 6000)
+        if not chk or chk.get("answer") != L[key] or chk.get("ambiguous"):
+            st["verify_failed"] += 1; return
+        st["kept"] += 1
+        out.write(json.dumps(dict(r, options=shuffled, answer=L[key], options_v1=r["options"], answer_v1=r["answer"]),
+                             ensure_ascii=False) + "\n"); out.flush()
+
+    await asyncio.gather(*(one(r) for r in rows))
+    out.close()
+    print(dict(st))
+
+
+DISTRACT = """You write wrong options (distractors) for a multiple-choice exam for building operators.
+Source passage:
+<source>
+{passage}
+</source>
+QUESTION: {question}
+CORRECT ANSWER ({n} words): {correct}
+
+Write 8 wrong options. Each must be clearly wrong according to the source and sound engineering practice (a
+specific wrong mechanism, component, direction, value or step), yet plausible to a novice, in the same grammatical
+form and register as the correct answer. Vary the length: about half shorter than the correct answer
+({lo}-{n} words) and half longer ({n}-{hi} words), with the same level of technical detail. No absolute words
+(only, always, never, all, entirely, solely, completely) unless the correct answer uses one. Do not paraphrase the
+correct answer. Return only JSON: {{"wrong": ["...", "...", "...", "...", "...", "...", "...", "..."]}}"""
+
+
+def pick(correct, cands, rank, rng):
+    """Choose 3 distractors so that exactly `rank` of them are shorter (chars) than the correct option.
+    Prefer candidates close in length; reject anything > 1.6x or < 0.6x the correct length."""
+    c = len(correct)
+    ok = [w for w in dict.fromkeys(cands) if 0.6 * c <= len(w) <= 1.6 * c and w.strip().lower() != correct.strip().lower()]
+    if TELL.search(correct) is None:
+        ok = [w for w in ok if not TELL.search(w)]
+    shorter = sorted([w for w in ok if len(w) < c], key=lambda w: c - len(w))
+    longer = sorted([w for w in ok if len(w) > c], key=lambda w: len(w) - c)
+    if len(shorter) < rank or len(longer) < 3 - rank:
+        return None
+    return shorter[:rank] + longer[:3 - rank]
+
+
+async def distract(a):
+    """Length-balanced MCQ: overgenerate distractors, select in code so the key's length rank is uniform, re-verify."""
+    from openai import AsyncOpenAI
+    client = AsyncOpenAI(base_url=a.url, api_key="local", timeout=1800)
+    sem = asyncio.Semaphore(a.concurrency)
+    rows = [json.loads(l) for l in open(f"{B}/knowledge_mcq_general.jsonl")]
+    need = {r["source"]["pid"] for r in rows}
+    passages = {}
+    for l in open(f"{ROOT}/gen/passages.jsonl"):
+        p = json.loads(l)
+        if p["pid"] in need:
+            passages[p["pid"]] = p["text"]
+    rng = random.Random(29)
+    L = "ABCD"
+    fill = collections.Counter()               # how many kept items per key length rank
+    out = open(f"{B}/knowledge_mcq_bal.jsonl", "w")
+    st = collections.Counter()
+
+    async def one(idx, r):
+        k = L.index(r["answer"]); correct = r["options"][k]
+        orig = [o for i, o in enumerate(r["options"]) if i != k]
+        n = len(correct.split())
+        v = await call(client, sem, DISTRACT.format(passage=passages[r["source"]["pid"]], question=r["question"],
+                                                    correct=correct, n=n, lo=max(3, round(0.65 * n)),
+                                                    hi=round(1.45 * n) + 1), False, 2500)
+        cands = [w.strip() for w in (v or {}).get("wrong", []) if isinstance(w, str) and w.strip()] + orig
+        ranks = sorted(range(4), key=lambda q: (fill[q], (q - idx) % 4))   # least-filled rank first
+        chosen = None
+        for q in ranks:
+            chosen = pick(correct, cands, q, rng)
+            if chosen:
+                break
+        if not chosen:
+            st["no_fit"] += 1; return
+        opts = [correct] + chosen
+        order = list(range(4)); rng.shuffle(order)
+        shuffled = [opts[j] for j in order]; key = order.index(0)
+        chk = await call(client, sem, CHECK.format(passage=passages[r["source"]["pid"]], question=r["question"],
+                                                   options="\n".join(f"{L[i]}. {o}" for i, o in enumerate(shuffled))),
+                         True, 6000)
+        if not chk or chk.get("answer") != L[key] or chk.get("ambiguous"):
+            st["verify_failed"] += 1; return
+        fill[q] += 1; st["kept"] += 1
+        out.write(json.dumps(dict(r, options=shuffled, answer=L[key], key_len_rank=q, options_v1=r["options"],
+                                  answer_v1=r["answer"]), ensure_ascii=False) + "\n"); out.flush()
+
+    await asyncio.gather(*(one(i, r) for i, r in enumerate(rows)))
+    out.close()
+    print(dict(st), dict(fill))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["overlap", "convert", "verify", "finalize", "generality"])
+    ap.add_argument("cmd", choices=["overlap", "convert", "verify", "finalize", "generality", "rebalance", "distract"])
     ap.add_argument("--concurrency", type=int, default=24)
     ap.add_argument("--url", default="http://127.0.0.1:8011/v1")
     a = ap.parse_args()
@@ -279,6 +454,10 @@ def main():
         overlap(a)
     elif a.cmd == "finalize":
         finalize(a)
+    elif a.cmd == "distract":
+        asyncio.run(distract(a))
+    elif a.cmd == "rebalance":
+        asyncio.run(rebalance(a))
     elif a.cmd == "generality":
         asyncio.run(generality(a))
     else:

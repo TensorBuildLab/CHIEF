@@ -54,7 +54,7 @@ def check(task, r, text):
 
 async def run(a):
     from openai import AsyncOpenAI
-    client = AsyncOpenAI(base_url=a.url, api_key="local", timeout=1800)
+    client = AsyncOpenAI(base_url=a.url, api_key="local", timeout=7200, max_retries=0)
     rows = load(a.task, a.n, a.seed)
     out_p = a.out or f"{ROOT}/gen/traces_{a.task}.jsonl"
     done = set()
@@ -68,6 +68,7 @@ async def run(a):
 
     async def sample(prompt):
         async with sem:
+          for _try in range(2):
             try:
                 resp = await client.chat.completions.create(
                     model="deepseek-v4-flash", temperature=0.6, max_tokens=12000,
@@ -76,25 +77,31 @@ async def run(a):
                 extra = getattr(msg, "model_extra", None) or {}
                 reasoning = getattr(msg, "reasoning_content", None) or extra.get("reasoning_content") \
                     or extra.get("reasoning") or ""
-                return reasoning, msg.content or "", resp.usage.completion_tokens
+                return reasoning, msg.content or "", resp.usage.completion_tokens, resp.choices[0].finish_reason
             except Exception:                        # noqa: BLE001
-                return None
+                st["errors"] = st.get("errors", 0) + 1
+          return None
 
     async def one(r):
         prompt = (r["question"] + CALC_SUFFIX) if a.task == "calc" else (r["prompt"] + FDD_SUFFIX)
         res = await asyncio.gather(*(sample(prompt) for _ in range(a.k)))
-        samples = []
+        samples = []; n_trunc = sum(1 for x in res if x and x[3] == "length")
+        if all(x is None for x in res):           # server errors only: leave for a resumed run
+            return
         for x in res:
             if not x:
                 continue
-            reasoning, content, ntok = x
+            reasoning, content, ntok, fin = x
+            if fin == "length":                     # ran out of tokens: not an answer, not counted
+                st["truncated"] = st.get("truncated", 0) + 1
+                continue
             samples.append(dict(reasoning=reasoning, answer=content, tokens=ntok,
                                 correct=check(a.task, r, content)))
         ok = [s for s in samples if s["correct"]]
         st["problems"] += 1; st["samples"] += len(samples); st["correct"] += len(ok); st["solved"] += bool(ok)
         out.write(json.dumps(dict(id=r["id"], task=a.task, prompt=prompt, pass_rate=len(ok) / max(1, len(samples)),
                                   kept=min(ok, key=lambda s: s["tokens"]) if ok else None,
-                                  n_samples=len(samples)), ensure_ascii=False) + "\n")
+                                  n_samples=len(samples), n_truncated=n_trunc), ensure_ascii=False) + "\n")
         out.flush()
         if st["problems"] % 200 == 0:
             print(f"{st} {st['problems'] / (time.time() - t0) * 3600:.0f} problems/h", flush=True)

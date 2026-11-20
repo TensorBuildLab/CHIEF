@@ -9,5 +9,5 @@ export CUDA_HOME=$B/envs/cuda129_home PATH=$B/envs/cuda129_home/bin:$B/envs/vllm
 exec vllm serve $B/models/DeepSeek-V4-Flash-0731 --served-model-name deepseek-v4-flash \
   --trust-remote-code --pipeline-parallel-size 3 --kv-cache-dtype fp8 --block-size 256 \
   --max-model-len 32768 --gpu-memory-utilization 0.92 --max-num-seqs 256 \
-  --tokenizer-mode deepseek_v4 --reasoning-parser deepseek_v4 \
+  --tokenizer-mode deepseek_v4 --reasoning-parser deepseek_v4 --enable-auto-tool-choice --tool-call-parser deepseek_v4 \
   --host 127.0.0.1 --port 8011

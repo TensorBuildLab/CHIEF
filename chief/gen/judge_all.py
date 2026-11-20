@@ -89,7 +89,8 @@ async def run(a):
                 try:
                     resp = await client.chat.completions.create(
                         model="deepseek-v4-flash", temperature=0.0, max_tokens=8000,
-                        messages=[{"role": "user", "content": prompt}])
+                        messages=[{"role": "user", "content": prompt}],
+                        **({"extra_body": {"chat_template_kwargs": {"thinking": False}}} if a.no_think else {}))
                     v = parse(resp.choices[0].message.content or "", len(r["items"]))
                 except Exception:                    # noqa: BLE001
                     v = None
@@ -118,6 +119,7 @@ def main():
     ap.add_argument("--n", type=int, default=10 ** 9)
     ap.add_argument("--concurrency", type=int, default=48)
     ap.add_argument("--url", default="http://127.0.0.1:8011/v1")
+    ap.add_argument("--no-think", action="store_true", help="judge without reasoning (cheaper; agreement measured)")
     asyncio.run(run(ap.parse_args()))
 
 

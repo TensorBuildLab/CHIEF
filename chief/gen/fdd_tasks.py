@@ -1428,6 +1428,15 @@ def main():
     with ProcessPoolExecutor(a.workers) as ex:
         for job, recs in zip(jobs, ex.map(gen_system, jobs)):
             res[job[3]] += recs
+    # Faulted conditions that reach the test split (time-split files) are removed from train entirely: a model
+    # must not see other windows of the same fault run. Fault-free time-split runs stay in both (the normal
+    # class needs training data); test items carry `condition_seen_in_train` so both subsets can be reported.
+    test_conds = {r["condition_id"] for r in res.get("test", [])}
+    res["train"] = [r for r in res.get("train", [])
+                    if not (r["condition_id"] in test_conds and r["fault"].get("is_fault"))]
+    train_conds = {r["condition_id"] for r in res["train"]}
+    for r in res.get("test", []):
+        r["condition_seen_in_train"] = r["condition_id"] in train_conds
     for split, recs in res.items():
         recs.sort(key=lambda r: r["id"])
         path = os.path.join(a.out, f"fdd_{split}.jsonl")

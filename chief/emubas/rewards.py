@@ -84,6 +84,31 @@ def wo_matches(wo: dict, label: dict, spec: dict) -> bool:
     return CLASS_FAMILY.get(wo.get("problem")) == label.get("family") or wo.get("problem") == label.get("class")
 
 
+MAX_SECONDARY_CREDIT = 2
+SECONDARY_CREDIT = 0.1
+
+
+def secondary_match(wo: dict, findings: list) -> bool:
+    """A non-primary work order is a correct secondary finding if it names the equipment (or point) of a genuine
+    background condition, its problem is in the same family, and - when the finding has evidence points - the work
+    order cites one of them."""
+    for f in findings or []:
+        if wo.get("equipment") not in (f.get("equipment"), f.get("point")):
+            continue
+        if not (wo.get("problem") == f["class"] or wo.get("problem") == "inspection"
+                or CLASS_FAMILY.get(wo.get("problem")) == CLASS_FAMILY.get(f["class"])):
+            continue
+        ev = set(wo.get("evidence") or [])
+        if f.get("evidence") and not set(f["evidence"]) & ev:
+            continue
+        if f.get("evidence_equip") and not any(e.startswith(f["evidence_equip"] + "/") for e in ev):
+            continue
+        if not ev:                    # evidence is always required for secondary credit
+            continue
+        return True
+    return False
+
+
 def _discomfort(m):
     return m["comfort_dh"] + 0.5 * m["co2_zone_h"] + 0.5 * m["pm25_zone_h"]
 
@@ -182,7 +207,10 @@ def compute_reward(spec, lab, rec, m_a, m_0, m_o, weights=None) -> dict:
     # ---- work order
     wos = rec["work_orders"]
     ok = [wo_matches(x, label, spec) for x in wos]
-    n_ok, n_bad = sum(ok), len(ok) - sum(ok)
+    sec = [(not o) and secondary_match(x, lab.get("secondary")) for o, x in zip(ok, wos)]
+    n_sec = sum(sec)
+    n_ok, n_bad = sum(ok), len(ok) - sum(ok) - n_sec
+    sec_bonus = SECONDARY_CREDIT * min(n_sec, MAX_SECONDARY_CREDIT)
     exact = any(o and x.get("problem") != "inspection" for o, x in zip(ok, wos))
     pol = label.get("wo_policy", "not_needed")
     observable = label.get("observable", True)
@@ -193,8 +221,11 @@ def compute_reward(spec, lab, rec, m_a, m_0, m_o, weights=None) -> dict:
     elif pol == "optional":
         r["work_order"] = (0.5 if n_ok else 0.0) - 0.5 * n_bad
     else:
-        r["work_order"] = -0.5 * len(wos)
+        r["work_order"] = -0.5 * (len(wos) - n_sec)
+    r["work_order"] += sec_bonus
     r["wo_correct"], r["wo_wrong"], r["wo_policy"] = n_ok, n_bad, pol
+    r["wo_secondary_correct"] = n_sec
+    r["n_secondary_findings"] = len(lab.get("secondary") or [])
     # ---- overrides left in place
     dang = sum(1 for x in rec["writes"] if not x.get("duration_s"))
     r["n_dangling_overrides"] = dang

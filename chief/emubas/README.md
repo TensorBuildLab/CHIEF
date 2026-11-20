@@ -256,3 +256,24 @@ historian outage - their value is in diagnosis/work order, not outcome.
 the same command to continue). Measured so far: 81 % of fault specs observable in their point tier, 61 % of events.
 After the first 600 generated specs: 421 kept (317 train / 104 test; 18 held-out-combo specs in test), 40 types,
 3 inspection episodes; 64 % of the kept fault episodes have an informative outcome gap.
+
+**Secondary findings** (after the first real LLM episodes). In pool_v2 index 1 (AHU-1 cooling valve stuck closed)
+a rollout also reported "AHU-1 filter loaded: FLT-DP 92 Pa vs 11-14 Pa on the other AHUs". In EmuBAS the filter
+pressure drop is a surrogate `(100 Pa + loading) * (V/V_design)^2`; AHU-1 ran at 99.6 % of design flow (VAVs wide
+open because the zones were hot), the others at 10-38 %, so 92 Pa is a *clean* filter (100 Pa at design flow) -
+a flow side effect of the primary fault, not a real secondary issue; the -0.5 was correct. To reward genuine
+secondary issues the worker now computes truth-based findings at t_d (`labels()["secondary"]`): filters whose
+pressure drop normalised to design flow exceeds 250 Pa, installed sensor errors (bias + drift + gain x value)
+beyond an engineering tolerance (`env.SENSOR_TOL`, e.g. 1 K air temperature, 0.7 K water, 6 %RH, 100 ppm/8 % CO2,
+12 % air flow), and any other active injected fault (`spec["background_faults"]`, optional). A non-primary work
+order earns +0.1 (max 2 credited) if it names that equipment/point, has a problem in the same family and cites a
+deviating point in the new optional `evidence` field of `create_work_order`; otherwise -0.5 as before. Checked with
+a background filter fouling on AHU-3: matching WO with evidence +0.1, same WO without evidence -0.5, the AHU-1
+filter WO still -0.5. With the sensor-class data-sheet spreads in EmuBAS, installed errors beyond these tolerances
+are rare, so in the current pool secondary findings are almost always empty.
+
+**Baselines on 60 pool_v2 specs** (`results/baselines_pool_v2_60ep.jsonl`, current rewards incl. secondary findings):
+oracle 3.56 (median 3.50), rule_based 0.45, always_no_fault -0.52, guess_majority -0.97, do_nothing -1.05,
+wo_spam -2.02, shotgun_priority1 -3.10, override_all_zones -3.98. Oracle beats every other policy in 93-100 % of
+episodes, rule_based beats do-nothing in 98 % and the adversarial strategies in 80-100 %. No NaN, no EnergyPlus
+crash; 0 secondary findings in these 60 episodes; 487 episodes/h with 10 x 2 forks.

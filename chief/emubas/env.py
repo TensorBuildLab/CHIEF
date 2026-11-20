@@ -38,6 +38,12 @@ sys.path.insert(0, str(HERE))
 from taxonomy import FAULT_CLASSES, WORK_ORDER_PROBLEMS  # noqa: E402
 
 COMFORT_LO, COMFORT_HI = 20.5, 24.5
+FILTER_REPLACE_PA = 250.0            # filter pressure drop at design flow that warrants replacement (= BAS alarm)
+SENSOR_TOL = {  # sensor class -> (absolute tolerance, relative tolerance or None): installed error beyond -> finding
+    "zone_temperature": (1.0, None), "air_temperature": (1.0, None), "outdoor_temperature": (1.5, None),
+    "water_temperature": (0.7, None), "humidity": (6.0, None), "outdoor_humidity": (8.0, None),
+    "co2": (100.0, 0.08), "pressure": (25.0, None), "air_flow": (0.0, 0.12), "water_flow": (0.0, 0.10),
+    "power": (0.0, 0.08)}
 SAFE_LO, SAFE_HI = 18.0, 28.0
 
 # ----------------------------------------------------------------------------- writable points
@@ -109,6 +115,8 @@ def _scenario(spec: dict) -> dict:
         f = dict(spec["fault"])
         f["source"] = "scenario"
         sc["injections"].append(f)
+    for bf in spec.get("background_faults") or []:     # optional extra (secondary) faults
+        sc["injections"].append(dict(bf, source="background"))
     return sc
 
 
@@ -327,8 +335,47 @@ class _Worker:
                 f"of the building, fix what you can from the BAS and dispatch technicians where needed."}
 
     # ------------------------------------------------------------------ serving
+    def _secondary_findings(self, v):
+        """Genuine background conditions at t_d other than the episode's fault (truth based), so a correct secondary
+        work order is not punished: loaded filters (pressure drop normalised to design flow), installed sensor
+        errors beyond an engineering tolerance, and any other active injection."""
+        out = []
+        tr = v.truth
+        for a in v.cat.equipment_of_type("AHU"):
+            vd = a.meta.get("design_flow_m3s") or 0.0
+            f, dp = tr.get(f"{a.id}/SA-F"), tr.get(f"{a.id}/FLT-DP")
+            if vd and f is not None and dp is not None and math.isfinite(f) and f / vd > 0.3:
+                norm = dp / (f / vd) ** 2
+                if norm > FILTER_REPLACE_PA:
+                    out.append({"equipment": a.id, "class": "filter_loaded", "evidence": [f"{a.id}/FLT-DP"],
+                                "value": round(norm, 1)})
+        sens = set(v.sensor_ids)
+        tgt = self.fault_inj.target if self.fault_inj else None
+        for pid, sn in v.sensors.items():
+            if pid not in sens or pid == tgt:
+                continue
+            p = v.cat.points[pid]
+            tol = SENSOR_TOL.get(p.sensor_class)
+            x = tr.get(pid)
+            if tol is None or x is None or not math.isfinite(x):
+                continue
+            err = (sn.bias + sn.state.drift) + sn.gain * x if v.realism > 0 else 0.0
+            lim = tol[0] if tol[1] is None else max(tol[0], tol[1] * abs(x))
+            if abs(err) > lim:
+                out.append({"equipment": p.equip, "point": pid, "class": "sensor_calibration_error",
+                            "evidence": [pid], "value": round(err, 3)})
+        for inj in v.inj.injections.values():
+            if inj is not self.fault_inj and inj.severity(v.t) > 0 and inj.kind.category == "fault":
+                from taxonomy import TYPE_TO_CLASS
+                eq = v.cat.points[inj.target].equip if inj.target in v.cat.points else inj.target
+                out.append({"equipment": eq, "point": inj.target if inj.target in v.cat.points else None,
+                            "class": TYPE_TO_CLASS.get(inj.type, "other"), "evidence": [],
+                            "evidence_equip": eq})
+        return out
+
     def _serve(self, v, t):
         self.affected = self._compute_affected(v)
+        self.secondary = self._secondary_findings(v)
         trig = self._trigger(v, t)
         writable = sorted(p for p in self.soft_kind if _check_write(p, WRITABLE.get(p.split("/", 1)[1], (0, 0))[0],
                                                                     self.soft_kind) is None)
@@ -348,7 +395,8 @@ class _Worker:
                     res = self._tool(v, msg[1], msg[2])
                 elif kind == "labels":
                     res = {"affected": self.affected, "label": self.spec.get("label"),
-                           "fault_id": self.fault_inj.id if self.fault_inj else None}
+                           "fault_id": self.fault_inj.id if self.fault_inj else None,
+                           "secondary": self.secondary}
                 elif kind == "evaluate":
                     res = self._evaluate(v, msg[1], msg[2], msg[3] if len(msg) > 3 else None)
                     if self.role == "branch":
@@ -686,7 +734,8 @@ TOOL_SCHEMAS = [
      "parameters": {"type": "object", "properties": {
          "equipment": {"type": "string", "description": "equipment id (or point id for a sensor problem)"},
          "problem": {"type": "string", "enum": WORK_ORDER_PROBLEMS},
-         "description": {"type": "string"}, "urgency": {"type": "string", "enum": ["low", "medium", "high", "emergency"]}},
+         "description": {"type": "string"}, "urgency": {"type": "string", "enum": ["low", "medium", "high", "emergency"]},
+         "evidence": {"type": "array", "items": {"type": "string"}, "description": "point ids that show the problem"}},
          "required": ["equipment", "problem", "description", "urgency"]}},
     {"name": "submit_diagnosis", "description": "State your diagnosis of the root cause (once; a later call replaces "
      "the earlier one). Use fault_type 'no_fault' if nothing is wrong.",
@@ -898,6 +947,7 @@ class Rollout:
             if a.get("problem") not in WORK_ORDER_PROBLEMS:
                 return {"error": f"problem must be one of {WORK_ORDER_PROBLEMS}"}
             wo = {k: a.get(k) for k in ("equipment", "problem", "description", "urgency")}
+            wo["evidence"] = [str(x) for x in (a.get("evidence") or [])][:10]
             wo["time"] = self.now
             self.work_orders.append(wo)
             return {"ok": True, "work_order": len(self.work_orders)}

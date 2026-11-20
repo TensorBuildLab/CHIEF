@@ -229,9 +229,49 @@ def finalize(a):
     print(dict(c), "taxonomy", dict(sorted(tax.items(), key=lambda x: int(x[0][1:]))))
 
 
+GENERAL = """You review exam questions for building operators and facility managers.
+
+QUESTION: {question}
+{extra}
+
+Answer two things:
+1. "general": can a knowledgeable building professional answer this from general domain knowledge (engineering,
+   codes and standards in principle, standard practice, physics), WITHOUT having read one specific report or paper?
+   Questions about the results, numbers or conclusions of one particular study, product, site or software version
+   are NOT general. Software how-to for widely used building tools (e.g. EnergyPlus, Modelica Buildings, Brick,
+   BACnet) counts as general.
+2. "useful": 0-3, how useful the knowledge is for operating, maintaining or managing buildings (3 = core).
+Return only JSON: {{"general": true, "useful": 3, "reason": "<short>"}}"""
+
+
+async def generality(a):
+    from openai import AsyncOpenAI
+    client = AsyncOpenAI(base_url=a.url, api_key="local", timeout=900)
+    sem = asyncio.Semaphore(a.concurrency)
+    res = {}
+
+    async def one(r):
+        extra = ("OPTIONS:\n" + "\n".join(r["options"])) if "options" in r else ("REFERENCE: " + r["reference"])
+        v = await call(client, sem, GENERAL.format(question=r["question"], extra=extra), True, 4000)
+        res[r["id"]] = v or {}
+
+    rows = [json.loads(l) for f in ("knowledge_mcq", "knowledge_open") for l in open(f"{B}/{f}.jsonl")]
+    await asyncio.gather(*(one(r) for r in rows))
+    json.dump(res, open(f"{B}/generality.json", "w"))
+    for f in ("knowledge_mcq", "knowledge_open"):
+        rs = [json.loads(l) for l in open(f"{B}/{f}.jsonl")]
+        keep = [r for r in rs if res.get(r["id"], {}).get("general") is True
+                and int(res.get(r["id"], {}).get("useful", 0) or 0) >= 2]
+        with open(f"{B}/{f}_general.jsonl", "w") as o:
+            for r in keep:
+                o.write(json.dumps(r, ensure_ascii=False) + "\n")
+        g = collections.Counter(r["group"] for r in rs); gk = collections.Counter(r["group"] for r in keep)
+        print(f, len(rs), "->", len(keep), {k: f"{gk[k]}/{g[k]}" for k in g})
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["overlap", "convert", "verify", "finalize"])
+    ap.add_argument("cmd", choices=["overlap", "convert", "verify", "finalize", "generality"])
     ap.add_argument("--concurrency", type=int, default=24)
     ap.add_argument("--url", default="http://127.0.0.1:8011/v1")
     a = ap.parse_args()
@@ -239,6 +279,8 @@ def main():
         overlap(a)
     elif a.cmd == "finalize":
         finalize(a)
+    elif a.cmd == "generality":
+        asyncio.run(generality(a))
     else:
         asyncio.run(convert(a) if a.cmd == "convert" else verify(a))
 

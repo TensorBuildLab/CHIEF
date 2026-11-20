@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -23,18 +24,55 @@ sys.path.insert(0, str(HERE))
 from env import Episode, evaluate_group  # noqa: E402
 
 
-def chat(base_url, model, messages, tools, temperature, api_key, timeout=600):
+def chat(base_url, model, messages, tools, temperature, api_key, timeout=1800):
     body = {"model": model, "messages": messages, "tools": tools, "tool_choice": "auto", "temperature": temperature}
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            raise RuntimeError(f"HTTP {e.code}: {e.read().decode()[:1000]}") from None
+        except (TimeoutError, OSError):
+            if attempt == 2:
+                raise
+            time.sleep(10)
+
+
+def compact(out):
+    """Shorter tool output: {"values": {p: {"value": v, "stale": false}}} -> {p: v}; drop default fields."""
+    try:
+        d = json.loads(out)
+    except (ValueError, TypeError):
+        return out
+    if isinstance(d, dict) and isinstance(d.get("values"), dict):
+        vals = {}
+        for p, v in d["values"].items():
+            if isinstance(v, dict) and set(v) <= {"value", "stale", "unit"}:
+                vals[p] = v.get("value") if not v.get("stale") else [v.get("value"), "stale"]
+            else:
+                vals[p] = v
+        d["values"] = vals
+    return json.dumps(d, separators=(",", ":"), ensure_ascii=False)
+
+
+def trim_history(msgs, budget_chars=60000, keep_last=6, short=300):
+    """Keep the context bounded: older tool results are cut to `short` chars once the transcript is too long."""
+    if sum(len(str(m.get("content", ""))) for m in msgs) <= budget_chars:
+        return
+    tool_idx = [i for i, m in enumerate(msgs) if m["role"] == "tool"]
+    for i in tool_idx[:-keep_last]:
+        c = msgs[i]["content"]
+        if len(c) > short:
+            msgs[i]["content"] = c[:short] + " ...(older result truncated; call the tool again if needed)"
 
 
 def run_rollout(ep, args, k):
     r = ep.new_rollout()
     msgs = [{"role": "system", "content": ep.system_prompt()}, {"role": "user", "content": ep.initial_message()}]
     for turn in range(args.max_turns):
+        trim_history(msgs)
         resp = chat(args.base_url, args.model, msgs, r.tools, args.temperature, args.api_key)
         m = resp["choices"][0]["message"]
         msg = {"role": "assistant", "content": m.get("content") or ""}
@@ -48,7 +86,7 @@ def run_rollout(ep, args, k):
             continue
         for tc in m["tool_calls"]:
             fn = tc["function"]
-            out = r.call(fn["name"], fn.get("arguments") or "{}")
+            out = compact(r.call(fn["name"], fn.get("arguments") or "{}"))
             if len(out) > args.max_tool_chars:
                 out = out[:args.max_tool_chars] + " ...(truncated)"
             msgs.append({"role": "tool", "tool_call_id": tc["id"], "content": out})

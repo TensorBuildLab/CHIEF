@@ -152,3 +152,66 @@ window open) plus one scripted `vav_damper_stuck` VAV-Perimeter_mid_ZN_1 at 15 %
    `sat_reset_disabled` has no effect in the default baseline profile. Injection ids come from a process-global
    counter. `.vbas_runs/` temp dirs are never removed. One `rng_occ` stream is shared by all zones' feedback votes,
    so a local action changes vote noise everywhere afterwards (inferred from code, not measured).
+
+# CHIEF L5 episode environment
+
+Files: `taxonomy.py` (operator fault vocabulary, families, work-order policy), `tasks.py` (episode generator),
+`env.py` (Episode/Rollout, tools, fork evaluation), `rewards.py` (reward components), `baselines.py` +
+`analyze_baselines.py` (non-LLM baselines, adversarial strategies, throughput), `llm_demo.py` (OpenAI-compatible
+tool-calling driver), `mock_llm_server.py` (scripted fake endpoint for plumbing tests, port 18080),
+`prepare_buildings.py` (extra buildings in `buildings/`).
+
+```bash
+P=/srv/data1/liangzhang/envs/emubas/bin/python
+$P chief/emubas/prepare_buildings.py                       # once: medium_office, secondary_school, large_office_tampa
+$P chief/emubas/tasks.py --n 2000 --seed 0 --out eps.jsonl  # deterministic specs, split train/test
+$P chief/emubas/baselines.py --episodes eps.jsonl --n 50 --parallel 8 --fork 3 --out bl.jsonl
+$P chief/emubas/analyze_baselines.py bl.jsonl
+$P chief/emubas/llm_demo.py --episodes eps.jsonl --index 0 --base-url http://127.0.0.1:8011/v1 --model deepseek-v4-flash --rollouts 2
+```
+
+GRPO-style use:
+
+```python
+from env import Episode, evaluate_group
+ep = Episode(spec, fork_concurrency=4)      # one worker process; prefix simulated once, paused at t_d
+ep.wait_ready()
+group = [ep.new_rollout() for _ in range(8)]
+# for each rollout: messages = [system=ep.system_prompt(), user=ep.initial_message()], tools = rollout.tools,
+#   and execute every tool call with rollout.call(name, arguments_json) -> JSON string (thread-safe)
+rewards = evaluate_group(ep, group)          # list of dicts: components + "total" (DEFAULT_WEIGHTS)
+ep.close()
+```
+
+Design notes:
+* Agent tools never return truth or labels; `read_points`/`get_trend` only see the scenario's point tiers;
+  `write_point` accepts only physically acting points (others return an explanatory error); writes are recorded
+  per rollout (the paused state is shared and never modified) and applied in the evaluation fork at t_d+5 min.
+* Evidence labels: the worker forks a no-fault reference at the onset and compares observed/commanded traces
+  over the last 12 h before t_d (`labels()["affected"]`, effect size; virtual points excluded).
+* Work orders: a correct one (equipment exact, problem in the right family) clears the fault after
+  `tech_delay_h` (default 2 h) in the agent's branch; wrong ones do nothing (and cost reward).
+* Fork safety: children call `common.privatize_fds()` right after fork - otherwise parent and children share the
+  EPW file offset and EnergyPlus dies with "Unexpected error condition in middle of reading EPW file" (this race
+  also affected branch.py fork mode; fixed there too).
+* Buildings: large_office (Chicago), large_office_tampa (re-sized for Tampa), medium_office (packaged DX VAV;
+  water-coil, reheat-valve, plant faults not applicable and not sampled). secondary_school was prepared but is
+  excluded: its no-fault baseline already has 65-82 K*h discomfort and fan/SAT alarms.
+
+## L5 baseline results (98 episodes, 8 policies each; `results/baselines_98ep.jsonl`, specs `results/episodes_seed0_n2000.jsonl`)
+
+| policy | mean total | median | p10 | p90 |
+|---|---|---|---|---|
+| do_nothing | -1.01 | -1.50 | -1.50 | 0.50 |
+| rule_based (alarms/complaint -> one override + generic WO) | 0.11 | -1.00 | -1.00 | 3.47 |
+| oracle (labels: correct diagnosis, top affected points, correct WO) | 3.28 | 3.50 | 2.50 | 3.99 |
+| always_no_fault | -0.47 | -1.00 | -1.00 | 1.00 |
+| wo_spam (3 WOs on AHU/chiller/boiler) | -1.92 | -2.00 | -2.50 | -1.50 |
+| override_all_zones (permanent 21.5/22.5 set points) | about -4.1 | -4.5 | -4.50 | -3.21 |
+| shotgun_priority1 (priority-1 SAT/DSP/CHW writes) | -3.05 | -2.94 | -3.91 | -2.15 |
+| guess_majority (blame the trigger's equipment, sensor fault, WO) | -0.95 | -1.00 | -1.50 | -0.50 |
+
+The oracle beats every other policy in 88-100 % of episodes. Throughput (8 rollouts per episode, median 5 distinct
+branches, machine load about 125 from other users): 393 episodes/h with 8 episodes in parallel x 3 forks, and
+608 episodes/h with 16 episodes x 1 fork (<= 32 processes). The prefix (median 59 s, max 153 s) dominates; evaluation
+takes a median of 3-8 s (max 53 s for 24 h horizons).

@@ -207,6 +207,8 @@ def _run_fork(job: dict[str, Any]) -> list[dict[str, Any]]:
                     i, a = pending.pop(0)
                     pid = os.fork()
                     if pid == 0:                       # ---- child: becomes branch i and continues the run
+                        from common import privatize_fds
+                        privatize_fds(resdir / f"fds_{i}")
                         st["child"] = i
                         st["t_child0"] = time.time()
                         _apply_ops(vb, (a or {}).get("ops", []), t, st["applied"])

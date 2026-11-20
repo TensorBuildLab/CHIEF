@@ -3,3 +3,5 @@ runs/
 __pycache__/
 *.pyc
 external/
+chief/emubas/buildings/
+chief/emubas/results/

@@ -46,7 +46,12 @@ data descriptor (Scientific Data) for the corpus alone.
 - L2: 83,542 passages -> 263,976 items (fact 146.7k, why 78.9k, judgement 15.8k, scenario 13.2k, procedure 9.3k);
   judge pilot 87.8 % supported, 9.9 % minor addition, 1.1 % unsupported, 1.1 % wrong
 - L3: 50k problems, 26 families; test 2,600 (2,200 iid, 400 from 4 held-out families)
-- L4: 12,354 train / 1,233 test FDD tasks, 14 systems (77 % of train simulated)
+- L4: 11,040 train / 1,233 test FDD tasks, 14 systems (77 % of train simulated). Faulted test runs never appear
+  in train (fixed a time-split leak that removed 1,314 train tasks; leak inflated a probe classifier 50 -> 62 %).
+  Field RTUs appear only in test.
+- L4 solvability: gradient-boosted classifier on prompt-visible window statistics, test MCQ accuracy 50.5 %
+  (chance ~16 %); +hidden fault-free-reference deviations 57.7 % -> labels are recoverable from the prompt.
+  Teacher (thinking) on completed samples ~41 % (probe running).
 - Held-out: 712 documents, 7,215 candidate items; 126/2,124 passages excluded (>=30 % 13-gram overlap)
 - EmuBAS: same-seed runs bit-identical; fork branch 1.4-2.7 s; replay 60-110 s
 

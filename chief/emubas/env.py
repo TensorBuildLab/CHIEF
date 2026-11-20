@@ -130,7 +130,7 @@ class _Worker:
         b = Building(_building_dir(spec))
         cat = b.catalog
         self.zones = list(cat.zone_of_equip)
-        keep = ["MTR/BLDG-ELEC-KW", "MTR/BLDG-GAS-KW", "GRID/PRICE"]
+        keep = ["MTR/BLDG-ELEC-KW", "MTR/BLDG-GAS-KW", "GRID/PRICE", "MTR/HVAC-ELEC-KW", "MTR/HTG-GAS-KW"]
         for z in self.zones:
             keep += [f"{z}/ZN-T", f"{z}/OCCUPANTS", f"{z}/ZN-CO2", f"{z}/ZN-PM25"]
         keep = [k for k in keep if k in cat.points]
@@ -154,26 +154,47 @@ class _Worker:
         self.paused = False
         self.branch = None           # dict in a branch child
         self.affected: dict[str, float] = {}
+        self.cached_affected = spec.get("affected")       # from the observability probe cache (tasks.py --probe)
+        self.lives: dict = {}                             # rollout id -> (pid, conn) of live (wait) children
+        self.live_conn = None
+        self.live_target = None
         self.soft_kind = {p: self.v.cat.points[p].kind for p in self.v.soft_ids}
 
     # ------------------------------------------------------------------ hooks
+    def _mk_branch(self, ops, repair_at, t_end, extra_h, out, ops_after):
+        t_run = max([t_end] + [self.t_d + dt.timedelta(hours=float(h)) for h in (extra_h or [])])
+        return {"ops": list(ops or []), "ops_after": ops_after, "repair_at": repair_at, "repaired": False,
+                "t_end": t_end, "t_run": t_run, "extra_h": list(extra_h or []), "out": out}
+
     def _pre(self, v, t):
-        if self.role != "branch" or v.warmup:
+        if self.role not in ("branch", "live") or v.warmup:
             return
         br = self.branch
-        if not br["applied"] and t > self.t_d:
-            br["applied"] = True
-            for w in br["ops"]:
+        if br["ops"] and t > br["ops_after"]:
+            ops, br["ops"] = br["ops"], []
+            for w in ops:
                 dur = w.get("duration_s")
-                v._write(w["point"], float(w["value"]), int(w.get("priority", 8)), "agent", dur if dur else None)
-        if br["repair_at"] is not None and not br["repaired"] and t >= br["repair_at"] and self.fault_inj:
+                val = w.get("value")
+                v._write(w["point"], None if val is None else float(val), int(w.get("priority", 8)), "agent",
+                         dur if dur else None)
+        ra = br["repair_at"]
+        if ra is not None and ra > self.t_d and not br["repaired"] and t >= ra and self.fault_inj:
             br["repaired"] = True
             v.inj.clear(self.fault_inj.id, t)
+
+    def _repair_now(self, v, t):
+        """Oracle repair at t_d (same instant in fork and replay mode: end of the t_d step)."""
+        br = self.branch
+        ra = br["repair_at"]
+        if ra is not None and ra <= self.t_d and not br["repaired"] and t >= self.t_d and self.fault_inj:
+            br["repaired"] = True
+            v.inj.clear(self.fault_inj.id, self.t_d)
 
     def _post(self, v, t):
         dts = 300.0
         if self.role == "main":
             if (self.onset is not None and self.ref_pid is None and self.onset < self.t_d
+                    and self.cached_affected is None
                     and t >= self.onset - dt.timedelta(seconds=dts) and t < self.t_d):
                 pid = os.fork()
                 if pid == 0:
@@ -190,13 +211,21 @@ class _Worker:
                 self._dump_ring(v)
                 os._exit(0)
         elif self.role == "branch":
-            if t >= self.branch["t_end"]:
+            self._repair_now(v, t)
+            br = self.branch
+            if t >= br["t_run"]:
                 try:
-                    r = self._metrics(v, self.t_d, self.branch["t_end"])
+                    r = self._metrics(v, self.t_d, br["t_end"])
+                    if br["extra_h"]:
+                        r["by_horizon"] = {str(h): self._metrics(v, self.t_d, self.t_d + dt.timedelta(hours=float(h)))
+                                           for h in br["extra_h"]}
                 except Exception as e:  # noqa: BLE001
                     r = {"error": repr(e)}
-                Path(self.branch["out"]).write_text(json.dumps(r, default=str))
+                Path(br["out"]).write_text(json.dumps(r, default=str))
                 os._exit(0)
+        elif self.role == "live":
+            if t >= self.live_target:
+                self._live_serve(v, t)
 
     # ------------------------------------------------------------------ affected points (evidence labels)
     def _ring(self, v, since):
@@ -215,6 +244,8 @@ class _Worker:
 
     def _compute_affected(self, v):
         import numpy as np
+        if self.cached_affected is not None:
+            return dict(self.cached_affected)
         if self.ref_pid is None:
             return {}
         os.waitpid(self.ref_pid, 0)
@@ -281,6 +312,8 @@ class _Worker:
                 return {"type": "energy", "text": f"{tstr}. Energy dashboard flag: 15-min building demand is "
                         f"{arr[-1]:.0f} kW, {pct:+.0f}% vs. the same time yesterday ({arr[0]:.0f} kW). Please check."}
             return {"type": "energy", "text": f"{tstr}. Energy dashboard flag: building demand looks unusual. Please check."}
+        if typ == "field_report":
+            return {"type": "field_report", "text": f"{tstr}. {trig.get('text', 'Field report from maintenance staff.')}"}
         if typ == "dr_notice" and self.fault_inj is not None:
             f = self.fault_inj
             return {"type": "dr_notice", "text": f"{tstr}. Utility demand-response event is ACTIVE until "
@@ -317,10 +350,27 @@ class _Worker:
                     res = {"affected": self.affected, "label": self.spec.get("label"),
                            "fault_id": self.fault_inj.id if self.fault_inj else None}
                 elif kind == "evaluate":
-                    res = self._evaluate(v, msg[1], msg[2])
+                    res = self._evaluate(v, msg[1], msg[2], msg[3] if len(msg) > 3 else None)
                     if self.role == "branch":
                         return                       # child: continue the simulation as a branch
+                elif kind == "live_start":
+                    res = self._live_start(v, t, msg[1], msg[2], msg[3], msg[4] if len(msg) > 4 else None)
+                    if self.role == "live":
+                        return                       # child: advance as this rollout's live branch
+                elif kind == "live_call":
+                    pid, c = self.lives[msg[1]]
+                    c.send(msg[2])
+                    k2, res = c.recv()
+                    if k2 == "error":
+                        raise RuntimeError(res)
                 elif kind == "close":
+                    for pid, c in self.lives.values():
+                        try:
+                            c.send(("close",))
+                            os.waitpid(pid, 0)
+                        except Exception:  # noqa: BLE001
+                            pass
+                    self.lives = {}
                     self.conn.send(("ok", None))
                     v.engine.stop()
                     return
@@ -332,7 +382,66 @@ class _Worker:
                     os._exit(1)
                 self.conn.send(("error", repr(e)))
 
-    def _evaluate(self, v, branches, horizon_h):
+    def _live_start(self, v, t, rid, ops, minutes, repair_at=None):
+        import multiprocessing as mp
+        a, b = mp.Pipe()
+        pid = os.fork()
+        if pid == 0:
+            privatize_fds(self.tmp / f"live_fds_{rid}")
+            try:
+                self.conn.close()
+            except Exception:  # noqa: BLE001
+                pass
+            for _, c in self.lives.values():
+                c.close()
+            self.lives = {}
+            a.close()
+            self.role, self.live_conn = "live", b
+            self.branch = self._mk_branch(ops, dt.datetime.fromisoformat(repair_at) if repair_at else None, t, [],
+                                          None, self.t_d)
+            self.live_target = self.t_d + dt.timedelta(minutes=float(minutes))
+            return None
+        b.close()
+        self.lives[rid] = (pid, a)
+        k2, res = a.recv()                 # child reports when it reached the target time
+        if k2 == "error":
+            raise RuntimeError(res)
+        return res
+
+    def _live_serve(self, v, t):
+        c = self.live_conn
+        c.send(("ok", {"time": t.isoformat()}))
+        while True:
+            try:
+                msg = c.recv()
+            except EOFError:
+                os._exit(0)
+            try:
+                if msg[0] == "tool":
+                    c.send(("ok", self._tool(v, msg[1], msg[2])))
+                elif msg[0] == "wait":
+                    self.branch["ops"] += list(msg[1])
+                    if len(msg) > 3 and msg[3] and self.branch["repair_at"] is None:
+                        self.branch["repair_at"] = dt.datetime.fromisoformat(msg[3])
+                    self.branch["ops_after"] = t
+                    self.live_target = t + dt.timedelta(minutes=float(msg[2]))
+                    return
+                elif msg[0] == "evaluate":
+                    _, ops, repair_at, t_end, extra_h, out = msg
+                    nb = self._mk_branch(ops, dt.datetime.fromisoformat(repair_at) if repair_at else None,
+                                         dt.datetime.fromisoformat(t_end), extra_h, out, t)
+                    nb["repaired"] = self.branch["repaired"]
+                    self.branch, self.role = nb, "branch"
+                    c.close()
+                    return
+                elif msg[0] == "close":
+                    os._exit(0)
+                else:
+                    c.send(("error", f"unknown live request {msg[0]}"))
+            except Exception as e:  # noqa: BLE001
+                c.send(("error", repr(e)))
+
+    def _evaluate(self, v, branches, horizon_h, extra_h=None):
         t_end = self.t_d + dt.timedelta(hours=float(horizon_h))
         outdir = Path(tempfile.mkdtemp(prefix="eval_", dir=self.tmp))
         conc = int(self.opts.get("fork_concurrency", 10))
@@ -342,6 +451,13 @@ class _Worker:
         while pending or running:
             while pending and len(running) < conc:
                 i, br = pending.pop(0)
+                if br.get("live") is not None:            # a rollout that used wait(): its live child finishes
+                    lpid, c = self.lives.pop(br["live"])
+                    c.send(("evaluate", br.get("ops", []), br.get("repair_at"), t_end.isoformat(), extra_h,
+                            str(outdir / f"{i}.json")))
+                    c.close()
+                    running[lpid] = i
+                    continue
                 pid = os.fork()
                 if pid == 0:
                     try:
@@ -349,14 +465,15 @@ class _Worker:
                     except Exception:  # noqa: BLE001
                         pass
                     privatize_fds(outdir / f"fds_{i}")
+                    for _, c in self.lives.values():
+                        c.close()
+                    self.lives = {}
                     self.role = "branch"
                     rd = br.get("repair_delay_s")
-                    self.branch = {"ops": br.get("ops", []), "applied": False, "t_end": t_end,
-                                   "repair_at": (self.t_d + dt.timedelta(seconds=float(rd))) if rd is not None else None,
-                                   "repaired": False, "out": str(outdir / f"{i}.json")}
-                    if rd is not None and float(rd) <= 0 and self.fault_inj:      # oracle: repaired right now
-                        self.branch["repaired"] = True
-                        v.inj.clear(self.fault_inj.id, self.t_d)
+                    ra = (self.t_d + dt.timedelta(seconds=float(rd))) if rd is not None else None
+                    self.branch = self._mk_branch(br.get("ops", []), ra, t_end, extra_h, str(outdir / f"{i}.json"),
+                                                  self.t_d)
+                    self._repair_now(v, self.t_d)
                     return None
                 running[pid] = i
             pid, _ = os.wait()
@@ -393,6 +510,8 @@ class _Worker:
         comfort = hot + cold
         elec = [tr["MTR/BLDG-ELEC-KW"][i] for i in idx]
         gas = [tr["MTR/BLDG-GAS-KW"][i] for i in idx]
+        hvac = sum((tr["MTR/HVAC-ELEC-KW"][i] if "MTR/HVAC-ELEC-KW" in tr else 0.0)
+                   + (tr["MTR/HTG-GAS-KW"][i] if "MTR/HTG-GAS-KW" in tr else 0.0) for i in idx) * h
         price = [tr["GRID/PRICE"][i] for i in idx] if "GRID/PRICE" in tr else [0.0] * len(idx)
         d15 = [sum(elec[max(0, k - 2):k + 1]) / len(elec[max(0, k - 2):k + 1]) for k in range(len(elec))]
         before = set(v.rec_alarms[idx[0] - 1]) if idx and idx[0] > 0 else set()
@@ -404,7 +523,7 @@ class _Worker:
         crit = {r.id for r in v.alarms.rules if r.severity == "critical"}
         fault_active = bool(self.fault_inj and self.fault_inj.severity(t1) > 0)
         return {"comfort_dh": comfort, "hot_dh": hot, "cold_dh": cold, "unsafe_dh": unsafe, "co2_zone_h": co2_h,
-                "pm25_zone_h": pm_h, "elec_kwh": sum(elec) * h, "gas_kwh": sum(gas) * h,
+                "pm25_zone_h": pm_h, "elec_kwh": sum(elec) * h, "gas_kwh": sum(gas) * h, "hvac_kwh": hvac,
                 "cost_usd": sum(e * p for e, p in zip(elec, price)) * h,
                 "peak_kw": max(d15) if d15 else 0.0, "alarms_raised": raised,
                 "critical_raised": [a for a in raised if a in crit],
@@ -482,6 +601,30 @@ class _Worker:
         raise ValueError(f"unknown tool {name}")
 
 
+def _replay_main(spec, br, horizon_h, extra_h, out, opts):
+    """Replay mode (verification): one fresh full simulation with the branch's actions applied at t_d."""
+    sys.path.insert(0, str(HERE))
+    w = _Worker(spec, None, opts)
+    t_d = w.t_d
+    rd = br.get("repair_delay_s")
+    w.role = "branch"
+    w.branch = w._mk_branch(br.get("ops", []), (t_d + dt.timedelta(seconds=float(rd))) if rd is not None else None,
+                            t_d + dt.timedelta(hours=float(horizon_h)), extra_h, out, t_d)
+    w.v.run()
+
+
+def replay_evaluate(spec, branch, horizon_h, extra_h=None, tmp_root=None) -> dict:
+    import multiprocessing as mp
+    out = Path(tempfile.mkdtemp(prefix="replay_", dir=tmp_root)) / "r.json"
+    p = mp.get_context("spawn").Process(target=_replay_main, args=(spec, branch, horizon_h, extra_h, str(out),
+                                                                     {"tmp_root": str(out.parent)}))
+    p.start()
+    p.join()
+    r = json.loads(out.read_text()) if out.exists() else {"error": f"replay produced no result (exit {p.exitcode})"}
+    shutil.rmtree(out.parent, ignore_errors=True)
+    return r
+
+
 def _worker_main(spec, conn, opts):
     sys.path.insert(0, str(HERE))
     w = None
@@ -556,6 +699,10 @@ TOOL_SCHEMAS = [
     {"name": "finish", "description": "End the episode (after diagnosis, overrides and work orders).",
      "parameters": {"type": "object", "properties": {"summary": {"type": "string"}}}},
 ]
+WAIT_SCHEMA = {"name": "wait", "description": "Let simulated time advance by `minutes` (5..120) with your current "
+               "overrides in effect, then continue investigating (read_points/get_trend/get_alarms show the new state). "
+               "Total waiting is limited to the evaluation horizon.",
+               "parameters": {"type": "object", "properties": {"minutes": {"type": "integer"}}, "required": ["minutes"]}}
 INVESTIGATION = {"list_equipment", "list_points", "read_points", "get_trend", "get_alarms", "weather_forecast"}
 
 SYSTEM_PROMPT = (
@@ -567,14 +714,17 @@ SYSTEM_PROMPT = (
     "unnecessary changes. Simulated time is paused while you investigate.")
 
 
-def openai_tools():
-    return [{"type": "function", "function": s} for s in TOOL_SCHEMAS]
+def openai_tools(allow_wait: bool = False):
+    return [{"type": "function", "function": s} for s in TOOL_SCHEMAS + ([WAIT_SCHEMA] if allow_wait else [])]
 
 
 class Episode:
-    def __init__(self, spec: dict, fork_concurrency: int = 10, tmp_root: str | None = None, start: bool = True):
+    def __init__(self, spec: dict, fork_concurrency: int = 10, tmp_root: str | None = None, start: bool = True,
+                 allow_wait: bool = False):
         import multiprocessing as mp
         self.spec = spec
+        self.allow_wait = allow_wait
+        self._rid = 0
         self.opts = {"fork_concurrency": fork_concurrency, "tmp_root": tmp_root}
         self._lock = threading.Lock()
         self.info = None
@@ -616,12 +766,15 @@ class Episode:
             self._labels = self._rpc("labels")
         return self._labels
 
-    def evaluate(self, branches: list[dict], horizon_h: float) -> dict:
-        return self._rpc("evaluate", branches, horizon_h)
+    def evaluate(self, branches: list[dict], horizon_h: float, extra_h: list | None = None) -> dict:
+        return self._rpc("evaluate", branches, horizon_h, extra_h)
 
     def new_rollout(self) -> "Rollout":
         self.wait_ready()
-        return Rollout(self)
+        with self._lock:
+            self._rid += 1
+            rid = self._rid
+        return Rollout(self, rid)
 
     def system_prompt(self) -> str:
         return SYSTEM_PROMPT
@@ -645,8 +798,13 @@ class Episode:
 class Rollout:
     MAX_WRITES, MAX_WO = 40, 3
 
-    def __init__(self, ep: Episode):
+    def __init__(self, ep: Episode, rid: int = 0):
         self.ep = ep
+        self.rid = rid
+        self.live = False                    # True after the first wait(): served by this rollout's own fork
+        self.now = ep.info["time"]
+        self.pending: list[dict] = []        # writes/releases since the last sync with the live fork
+        self.waited_min = 0.0
         self.writes: dict[tuple[str, int], dict] = {}
         self.write_log: list[dict] = []
         self.work_orders: list[dict] = []
@@ -654,7 +812,7 @@ class Rollout:
         self.finished = False
         self.calls: list[dict] = []
         self.n_errors = 0
-        self.tools = openai_tools()
+        self.tools = openai_tools(ep.allow_wait)
 
     def call(self, name: str, args: dict | str | None) -> str:
         if isinstance(args, str):
@@ -679,7 +837,28 @@ class Rollout:
     def _call(self, name, a):
         info = self.ep.info
         if name in INVESTIGATION:
+            if self.live:
+                return self.ep._rpc("live_call", self.rid, ("tool", name, a))
             return self.ep.tool(name, a)
+        if name == "wait":
+            if not self.ep.allow_wait:
+                return {"error": "unknown tool wait"}
+            m = int(a.get("minutes", 0))
+            m = 5 * round(m / 5)
+            if not 5 <= m <= 120:
+                return {"error": "minutes must be between 5 and 120"}
+            if self.waited_min + m > 60 * float(self.ep.spec.get("horizon_h", 4)):
+                return {"error": "waiting beyond the evaluation horizon is not possible"}
+            ra = self._repair_at()
+            if not self.live:
+                res = self.ep._rpc("live_start", self.rid, list(self.writes.values()), m, ra)
+                self.live = True
+            else:
+                res = self.ep._rpc("live_call", self.rid, ("wait", self.pending, m, ra))
+            self.pending = []
+            self.waited_min += m
+            self.now = res["time"]
+            return {"ok": True, "time": self.now, "note": "time advanced with your overrides in effect"}
         if name == "write_point":
             pt = str(a.get("point", ""))
             kinds = {p: "setpoint" for p in info["writable_points"]}
@@ -699,6 +878,8 @@ class Rollout:
             dur = float(a.get("duration_hours") or 0.0)
             w = {"point": pt, "value": float(a["value"]), "priority": pr, "duration_s": dur * 3600 if dur > 0 else None}
             self.writes[(pt, pr)] = w
+            if self.live:
+                self.pending.append(w)
             self.write_log.append(dict(w, action="write"))
             return {"ok": True, "note": "override accepted; it acts from now on"
                     + ("" if dur > 0 else " until released (no duration given)")}
@@ -708,6 +889,8 @@ class Rollout:
                 return {"error": f"no override of yours on {pt} at priority {pr}"}
             self.writes.pop((pt, pr))
             self.write_log.append({"point": pt, "priority": pr, "action": "release"})
+            if self.live:
+                self.pending.append({"point": pt, "value": None, "priority": pr})
             return {"ok": True}
         if name == "create_work_order":
             if len(self.work_orders) >= self.MAX_WO:
@@ -715,6 +898,7 @@ class Rollout:
             if a.get("problem") not in WORK_ORDER_PROBLEMS:
                 return {"error": f"problem must be one of {WORK_ORDER_PROBLEMS}"}
             wo = {k: a.get(k) for k in ("equipment", "problem", "description", "urgency")}
+            wo["time"] = self.now
             self.work_orders.append(wo)
             return {"ok": True, "work_order": len(self.work_orders)}
         if name == "submit_diagnosis":
@@ -729,14 +913,28 @@ class Rollout:
             return {"ok": True}
         return {"error": f"unknown tool {name}"}
 
+    def _repair_at(self):
+        """Technician arrival for the first correct work order (harness-side matching against the labels)."""
+        from rewards import wo_matches
+        spec = self.ep.spec
+        if not spec.get("fault") or not self.work_orders:
+            return None
+        lab = self.ep.labels()
+        ok = [dt.datetime.fromisoformat(w["time"]) for w in self.work_orders if wo_matches(w, lab["label"], spec)]
+        if not ok:
+            return None
+        return (min(ok) + dt.timedelta(hours=float(spec.get("tech_delay_h", 2.0)))).isoformat()
+
     def record(self) -> dict:
         return {"writes": list(self.writes.values()), "write_log": self.write_log, "work_orders": self.work_orders,
                 "diagnosis": self.diagnosis, "finished": self.finished, "n_calls": len(self.calls),
-                "n_errors": self.n_errors}
+                "n_errors": self.n_errors, "live": self.live, "rid": self.rid, "pending": list(self.pending),
+                "waited_min": self.waited_min,
+                "n_waits": sum(1 for c in self.calls if c["tool"] == "wait" and not c["error"])}
 
 
 def evaluate_group(ep: Episode, rollouts: list, horizon_h: float | None = None, tech_delay_h: float | None = None,
-                   weights: dict | None = None) -> list[dict]:
+                   weights: dict | None = None, extra_h: list | None = None) -> list[dict]:
     """Fork from t_d: no-action, oracle repair, and one branch per distinct rollout action set; return rewards."""
     from rewards import compute_reward, wo_matches
     spec = ep.spec
@@ -748,7 +946,15 @@ def evaluate_group(ep: Episode, rollouts: list, horizon_h: float | None = None, 
     if spec.get("fault"):
         branches["__oracle__"] = {"key": "__oracle__", "ops": [], "repair_delay_s": 0.0}
     keys = []
+    t_d = dt.datetime.fromisoformat(spec["t_decision"])
     for rec in recs:
+        if rec.get("live"):
+            ok = [dt.datetime.fromisoformat(wo["time"]) for wo in rec["work_orders"] if wo_matches(wo, lab["label"], spec)]
+            ra = (min(ok) + dt.timedelta(seconds=delay_s)).isoformat() if ok and spec.get("fault") else None
+            key = f"live:{rec['rid']}"
+            branches[key] = {"key": key, "live": rec["rid"], "ops": rec["pending"], "repair_at": ra}
+            keys.append(key)
+            continue
         fixed = any(wo_matches(wo, lab["label"], spec) for wo in rec["work_orders"]) and spec.get("fault")
         ops = sorted(rec["writes"], key=lambda w: (w["point"], w["priority"]))
         key = json.dumps([ops, delay_s if fixed else None], sort_keys=True)
@@ -757,7 +963,7 @@ def evaluate_group(ep: Episode, rollouts: list, horizon_h: float | None = None, 
         branches.setdefault(key, {"key": key, "ops": ops, "repair_delay_s": delay_s if fixed else None})
         keys.append(key)
     t0 = time.time()
-    res = ep.evaluate(list(branches.values()), horizon_h)
+    res = ep.evaluate(list(branches.values()), horizon_h, extra_h)
     m = res["branches"]
     out = []
     for rec, key in zip(recs, keys):

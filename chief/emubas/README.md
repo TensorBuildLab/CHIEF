@@ -215,3 +215,44 @@ The oracle beats every other policy in 88-100 % of episodes. Throughput (8 rollo
 branches, machine load about 125 from other users): 393 episodes/h with 8 episodes in parallel x 3 forks, and
 608 episodes/h with 16 episodes x 1 fork (<= 32 processes). The prefix (median 59 s, max 153 s) dominates; evaluation
 takes a median of 3-8 s (max 53 s for 24 h horizons).
+
+## L5 follow-ups (2026-11-20)
+
+**Verification.** `bench_branch.py verify` (branch.py, after the `privatize_fds` patch): replay and fork mode give
+identical per-step digests and metrics for 3/3 branches. `verify_env.py`: on 5 episodes (chiller fouling 24 h, filter
+fouling 24 h, VAV damper stuck, sensor bias, schedule error off on the medium office) fork evaluation equals a fresh
+replay simulation bit-for-bit for no action, oracle repair, overrides, and overrides + work-order repair after 2 h
+(20/20 branches), and a rollout that used `wait()` (live fork) equals the same overrides evaluated by fork (5/5).
+
+**wait tool** (`Episode(spec, allow_wait=True)`): on the first `wait(minutes)` the worker forks a *live* child for
+that rollout with its overrides applied; later investigation calls of that rollout are served by the live child at
+its advanced time, further writes/releases take effect from the current time, and work orders schedule the repair
+`tech_delay_h` after their creation. At evaluation the live child itself continues to t_d + horizon (no extra
+fork). Cost: 0.3-0.5 s per 60 simulated minutes, ~0 CPU while the LLM thinks; one extra (copy-on-write) process per
+waiting rollout. Total waiting is capped at the horizon; 5 <= minutes <= 120.
+
+**Observability probe and pool** (`tasks.py --pool`): each spec's prefix is simulated with the no-fault reference
+fork; points affected by t_d within the scenario's point tiers are stored in the spec (`spec["affected"]`; env.py
+then skips the reference fork), together with the no-action vs oracle-repair gap (`spec["outcome_gap"]`). Specs
+whose fault affects no visible point are dropped, except ~8 % kept as *inspection* episodes (trigger
+`field_report` naming the equipment, `label.observable = false`; reward: diagnosis not scored, a work order with
+problem `inspection` or the right class on the right equipment = +1.5). Work-order problem `inspection` on the right
+equipment also repairs the fault in observable episodes but scores 0.5 instead of 1. Fault episodes whose outcome
+gap is not informative are kept with probability `KEEP_UNINFORMATIVE` = 0.5.
+
+**Outcome informativeness** (`gap_analysis.py`; informative = no-action vs repair discomfort gap >= 1 K*h-equivalent,
+or >= 3 % building energy, or >= 5 % HVAC energy). Sampler v1: 28 % of fault episodes informative at their horizon
+(160 probed; 24 h horizon alone only raises it to 34 %). Longer horizons help little; what helps is *conditions*:
+sampler v2 (`SAMPLER_VERSION = 2`) uses fewer subtle severities (0.2/0.35/0.45), the comfort-relevant sign for
+control-loop sensor errors (75 %), favours loop sensors (ZN-T, SA-T, CHW/HW-ST, DA-F), stronger fouling ratios in
+peak summer / deep winter, cold-morning heating faults (Chicago buildings only), and 8 h horizons decided in the
+morning for daytime faults -> 41 % informative (192 probed), 44 % in the first 260 pool faults. The pool keeps
+uninformative fault episodes with probability 0.6, so ~62 % of pool fault episodes are informative. Still weak
+(<= 1/6 informative): economizer faults, filter fouling/bypass, fan degradation, PID mistuning, sensor noise/spikes,
+historian outage - their value is in diagnosis/work order, not outcome.
+
+**Pool** (`results/pool_v2.jsonl`, cache `results/pool_v2_probe_cache.jsonl`, log `results/pool_v2.log`): built with
+`tasks.py --pool --seed 11 --n-train 3000 --n-test 600 --parallel 15` (30 processes, ~740 probes/h; resumable - rerun
+the same command to continue). Measured so far: 81 % of fault specs observable in their point tier, 61 % of events.
+After the first 600 generated specs: 421 kept (317 train / 104 test; 18 held-out-combo specs in test), 40 types,
+3 inspection episodes; 64 % of the kept fault episodes have an informative outcome gap.

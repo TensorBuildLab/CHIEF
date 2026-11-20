@@ -79,6 +79,8 @@ def wo_matches(wo: dict, label: dict, spec: dict) -> bool:
         return False
     if equip_score(wo.get("equipment"), label, spec["building"]) < 1.0:
         return False
+    if wo.get("problem") == "inspection":       # a technician sent to inspect the right equipment finds the fault
+        return True
     return CLASS_FAMILY.get(wo.get("problem")) == label.get("family") or wo.get("problem") == label.get("class")
 
 
@@ -110,6 +112,8 @@ def compute_reward(spec, lab, rec, m_a, m_0, m_o, weights=None) -> dict:
         r["diag_equipment"] = equip_score(d and d["equipment"], label, spec["building"])
         if label.get("equipment") in (None, "building") and r["diag_class"] == 0:
             r["diag_equipment"] = 0.0          # "building" is trivially right for building-level events
+    if not label.get("observable", True):
+        r["diag_class"] = r["diag_equipment"] = 0.0       # not scored: cannot be diagnosed from BAS data
     # ---- evidence
     cited = list(dict.fromkeys(d["evidence"])) if d else []
     if affected:
@@ -143,8 +147,12 @@ def compute_reward(spec, lab, rec, m_a, m_0, m_o, weights=None) -> dict:
     # energy outcome for energy-wasting faults (repair saves > 2 %): share of the repair saving achieved
     e0, eo = tot(m_0), tot(m_o)
     r["oracle_energy_gap_frac"] = (e0 - eo) / max(e0, 1e-6)
+    hv = "hvac_kwh" in m_0 and "hvac_kwh" in m_a and "hvac_kwh" in m_o
+    r["oracle_hvac_gap_frac"] = (m_0["hvac_kwh"] - m_o["hvac_kwh"]) / max(m_0["hvac_kwh"], 1e-6) if hv else 0.0
     if r["oracle_energy_gap_frac"] > 0.02:
         r["energy_outcome"] = max(-1.0, min(1.5, (e0 - e_a) / (e0 - eo)))
+    elif r["oracle_hvac_gap_frac"] > 0.05:
+        r["energy_outcome"] = max(-1.0, min(1.5, (m_0["hvac_kwh"] - m_a["hvac_kwh"]) / (m_0["hvac_kwh"] - m_o["hvac_kwh"])))
     else:
         r["energy_outcome"] = 0.0
     # ---- demand response
@@ -175,9 +183,13 @@ def compute_reward(spec, lab, rec, m_a, m_0, m_o, weights=None) -> dict:
     wos = rec["work_orders"]
     ok = [wo_matches(x, label, spec) for x in wos]
     n_ok, n_bad = sum(ok), len(ok) - sum(ok)
+    exact = any(o and x.get("problem") != "inspection" for o, x in zip(ok, wos))
     pol = label.get("wo_policy", "not_needed")
-    if pol == "required":
-        r["work_order"] = (1.0 if n_ok else -1.0) - 0.5 * n_bad
+    observable = label.get("observable", True)
+    if not observable:          # nothing visible in BAS data: the right move is to dispatch an inspection
+        r["work_order"] = (1.5 if n_ok else -1.0) - 0.5 * n_bad
+    elif pol == "required":
+        r["work_order"] = ((1.0 if exact else 0.5) if n_ok else -1.0) - 0.5 * n_bad
     elif pol == "optional":
         r["work_order"] = (0.5 if n_ok else 0.0) - 0.5 * n_bad
     else:

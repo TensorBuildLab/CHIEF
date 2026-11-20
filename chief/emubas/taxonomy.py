@@ -45,7 +45,7 @@ CLASS_FAMILY = {
     "no_fault": "none",
 }
 FAULT_CLASSES = list(CLASS_FAMILY)            # vocabulary for submit_diagnosis
-WORK_ORDER_PROBLEMS = [c for c in FAULT_CLASSES if c != "no_fault"] + ["other"]
+WORK_ORDER_PROBLEMS = [c for c in FAULT_CLASSES if c != "no_fault"] + ["inspection", "other"]
 
 # work-order policy: required (a technician / controls contractor / IT must fix it), optional, not_needed
 WO_POLICY = {t: "required" for t, c in TYPE_TO_CLASS.items() if t and CLASS_FAMILY[c] != "event"}

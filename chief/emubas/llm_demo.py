@@ -73,12 +73,13 @@ def main():
     ap.add_argument("--max-turns", type=int, default=30)
     ap.add_argument("--max-tool-chars", type=int, default=6000)
     ap.add_argument("--out", default="llm_demo_result.json")
+    ap.add_argument("--allow-wait", action="store_true", help="offer the wait(minutes) tool (multi-step operation)")
     args = ap.parse_args()
     specs = [json.loads(x) for x in Path(args.episodes).read_text().splitlines() if x.strip()]
     spec = next(s for s in specs if s["id"] == args.id) if args.id else specs[args.index]
     print("episode", spec["id"], spec["building"], spec["t_decision"], "(label hidden from the model)")
     t0 = time.time()
-    ep = Episode(spec, fork_concurrency=max(3, args.rollouts + 2))
+    ep = Episode(spec, fork_concurrency=max(3, args.rollouts + 2), allow_wait=args.allow_wait)
     try:
         print(ep.initial_message(), f"\n[prefix simulated in {time.time() - t0:.0f} s]")
         with ThreadPoolExecutor(args.rollouts) as ex:

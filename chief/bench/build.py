@@ -444,9 +444,80 @@ async def distract(a):
     print(dict(st), dict(fill))
 
 
+LONGER = """You write wrong options (distractors) for a multiple-choice exam for building operators.
+Source passage:
+<source>
+{passage}
+</source>
+QUESTION: {question}
+CORRECT ANSWER ({n} words, {c} characters): {correct}
+
+Write 6 wrong options that are each a little LONGER than the correct answer: {lo}-{hi} words, i.e. 10-40 % more
+characters. Each must be clearly wrong according to the source and sound engineering practice (a specific wrong
+mechanism, component, direction, value or step), yet plausible to a novice, same grammatical form and level of
+detail. Add length through specific (wrong) technical content, not filler or hedging. No absolute words (only,
+always, never, all, entirely, solely, completely). Do not paraphrase the correct answer.
+Return only JSON: {{"wrong": ["...", "...", "...", "...", "...", "..."]}}"""
+
+
+async def distract2(a):
+    """Second pass for items whose key is still the longest: get longer distractors, assign the missing ranks."""
+    from openai import AsyncOpenAI
+    client = AsyncOpenAI(base_url=a.url, api_key="local", timeout=1800)
+    sem = asyncio.Semaphore(a.concurrency)
+    rows = [json.loads(l) for l in open(f"{B}/knowledge_mcq_bal.jsonl")]
+    rng = random.Random(31)
+    L = "ABCD"
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r["key_len_rank"]].append(r)
+    rng.shuffle(by[3])
+    target = len(rows) // 4
+    keep3, redo = by[3][:target], by[3][target:]
+    deficit = [q for q in (0, 1, 2) for _ in range(max(0, target - len(by[q])))]
+    rng.shuffle(deficit)
+    need = {r["source"]["pid"] for r in redo}
+    passages = {}
+    for l in open(f"{ROOT}/gen/passages.jsonl"):
+        p = json.loads(l)
+        if p["pid"] in need:
+            passages[p["pid"]] = p["text"]
+    st = collections.Counter(); fixed = []
+
+    async def one(r, q):
+        k = L.index(r["answer"]); correct = r["options"][k]
+        cur = [o for i, o in enumerate(r["options"]) if i != k]          # current (all shorter) distractors
+        n, c = len(correct.split()), len(correct)
+        v = await call(client, sem, LONGER.format(passage=passages[r["source"]["pid"]], question=r["question"],
+                                                  correct=correct, n=n, c=c, lo=n + 1, hi=round(1.4 * n) + 2),
+                       False, 2500)
+        cands = [w.strip() for w in (v or {}).get("wrong", []) if isinstance(w, str) and w.strip()]
+        longer = sorted([w for w in cands if c < len(w) <= 1.6 * c and not TELL.search(w)], key=len)
+        if len(longer) < 3 - q:
+            st["no_fit"] += 1; return
+        opts = [correct] + rng.sample(cur, q) + longer[:3 - q]
+        order = list(range(4)); rng.shuffle(order)
+        shuffled = [opts[j] for j in order]; key = order.index(0)
+        chk = await call(client, sem, CHECK.format(passage=passages[r["source"]["pid"]], question=r["question"],
+                                                   options="\n".join(f"{L[i]}. {o}" for i, o in enumerate(shuffled))),
+                         True, 6000)
+        if not chk or chk.get("answer") != L[key] or chk.get("ambiguous"):
+            st["verify_failed"] += 1; return
+        st["kept"] += 1
+        fixed.append(dict(r, options=shuffled, answer=L[key], key_len_rank=q))
+
+    await asyncio.gather(*(one(r, q) for r, q in zip(redo, deficit)))
+    final = by[0] + by[1] + by[2] + keep3 + fixed
+    final.sort(key=lambda r: r["id"])
+    with open(f"{B}/knowledge_mcq_bal2.jsonl", "w") as f:
+        for r in final:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(dict(st), collections.Counter(r["key_len_rank"] for r in final), len(final))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["overlap", "convert", "verify", "finalize", "generality", "rebalance", "distract"])
+    ap.add_argument("cmd", choices=["overlap", "convert", "verify", "finalize", "generality", "rebalance", "distract", "distract2"])
     ap.add_argument("--concurrency", type=int, default=24)
     ap.add_argument("--url", default="http://127.0.0.1:8011/v1")
     a = ap.parse_args()
@@ -454,6 +525,8 @@ def main():
         overlap(a)
     elif a.cmd == "finalize":
         finalize(a)
+    elif a.cmd == "distract2":
+        asyncio.run(distract2(a))
     elif a.cmd == "distract":
         asyncio.run(distract(a))
     elif a.cmd == "rebalance":

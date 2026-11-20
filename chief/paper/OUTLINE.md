@@ -53,6 +53,10 @@ data descriptor (Scientific Data) for the corpus alone.
   (chance ~16 %); +hidden fault-free-reference deviations 57.7 % -> labels are recoverable from the prompt.
   Teacher (thinking) on completed samples ~41 % (probe running).
 - Held-out: 712 documents, 7,215 candidate items; 126/2,124 passages excluded (>=30 % 13-gram overlap)
+- Knowledge benchmark v1: 1,404 MCQ (831 fact, 573 why; all 14 competencies) + 363 open rubric items. Pipeline:
+  convert -> passage-verified -> generality screen -> length-balanced distractors (overgenerate, select in code so
+  key length rank is uniform) -> re-verified. Surface-cue baselines: longest 26.4 %, shortest 23.3 %,
+  question-overlap 20.2 %, most-similar-option 31.3 % (chance 25 %). Before balancing: longest = key in 94 %.
 - EmuBAS: same-seed runs bit-identical; fork branch 1.4-2.7 s; replay 60-110 s
 
 ## Open items needing the PI

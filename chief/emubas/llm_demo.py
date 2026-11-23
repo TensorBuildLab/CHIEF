@@ -24,8 +24,12 @@ sys.path.insert(0, str(HERE))
 from env import Episode, evaluate_group  # noqa: E402
 
 
-def chat(base_url, model, messages, tools, temperature, api_key, timeout=1800):
-    body = {"model": model, "messages": messages, "tools": tools, "tool_choice": "auto", "temperature": temperature}
+def chat(base_url, model, messages, tools, temperature, api_key, timeout=3600, chat_kwargs=None):
+    messages = [{k: v for k, v in m.items() if not k.startswith("_")} for m in messages]   # private fields stay local
+    body = {"model": model, "messages": messages, "tools": tools, "tool_choice": "auto", "temperature": temperature,
+            "max_tokens": 8000}
+    if chat_kwargs:
+        body["chat_template_kwargs"] = chat_kwargs
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"})
     for attempt in range(3):
@@ -68,14 +72,76 @@ def trim_history(msgs, budget_chars=60000, keep_last=6, short=300):
             msgs[i]["content"] = c[:short] + " ...(older result truncated; call the tool again if needed)"
 
 
+def anthropic_client(args):
+    import anthropic
+    sys.path.insert(0, str(HERE.parent.parent))
+    from chief.eval.run import anthropic_key
+    return anthropic.Anthropic(api_key=anthropic_key(), max_retries=4, timeout=1800)
+
+
+def run_rollout_anthropic(ep, args, k):
+    """Same episode protocol with Claude tool use. The full history is kept (no trimming), so the cached prefix
+    and the model's thinking blocks stay valid; assistant content is passed back unchanged."""
+    client = args._anthropic
+    r = ep.new_rollout()
+    tools = [{"name": t["function"]["name"], "description": t["function"].get("description", ""),
+              "input_schema": t["function"].get("parameters") or {"type": "object", "properties": {}}}
+             for t in r.tools]
+    msgs = [{"role": "user", "content": ep.initial_message()}]
+    log = [{"role": "system", "content": ep.system_prompt()}, {"role": "user", "content": ep.initial_message()}]
+    usage = dict(input=0, output=0, cache_read=0)
+    for turn in range(args.max_turns):
+        kw = dict(model=args.model, max_tokens=16000, system=ep.system_prompt(), tools=tools, messages=msgs,
+                  cache_control={"type": "ephemeral"})
+        if args.effort:
+            kw["output_config"] = {"effort": args.effort}
+        resp = client.messages.create(**kw)
+        usage["input"] += resp.usage.input_tokens; usage["output"] += resp.usage.output_tokens
+        usage["cache_read"] += getattr(resp.usage, "cache_read_input_tokens", 0) or 0
+        msgs.append({"role": "assistant", "content": resp.content})
+        text = "".join(getattr(c, "text", "") for c in resp.content if c.type == "text")
+        calls = [c for c in resp.content if c.type == "tool_use"]
+        log.append({"role": "assistant", "content": text,
+                    "tool_calls": [{"id": c.id, "function": {"name": c.name, "arguments": json.dumps(c.input)}}
+                                   for c in calls]})
+        if resp.stop_reason == "refusal":
+            log.append({"role": "note", "content": "refusal"}); break
+        if not calls:
+            if r.finished:
+                break
+            msgs.append({"role": "user", "content": "Please continue using the tools; call finish when you are done."})
+            continue
+        results = []
+        for c in calls:
+            out = compact(r.call(c.name, c.input or {}))
+            if len(out) > args.max_tool_chars:
+                out = out[:args.max_tool_chars] + " ...(truncated)"
+            results.append({"type": "tool_result", "tool_use_id": c.id, "content": out})
+            log.append({"role": "tool", "tool_call_id": c.id, "content": out})
+            print(f"[rollout {k} turn {turn}] {c.name}({json.dumps(c.input)[:120]}) -> {out[:160]}")
+        msgs.append({"role": "user", "content": results})
+        if r.finished:
+            break
+    if not r.finished:
+        r.call("finish", {})
+    log.append({"role": "usage", "content": usage})
+    return r, log
+
+
 def run_rollout(ep, args, k):
+    if args.backend == "anthropic":
+        return run_rollout_anthropic(ep, args, k)
     r = ep.new_rollout()
     msgs = [{"role": "system", "content": ep.system_prompt()}, {"role": "user", "content": ep.initial_message()}]
     for turn in range(args.max_turns):
         trim_history(msgs)
-        resp = chat(args.base_url, args.model, msgs, r.tools, args.temperature, args.api_key)
+        resp = chat(args.base_url, args.model, msgs, r.tools, args.temperature, args.api_key,
+                    chat_kwargs=json.loads(args.chat_kwargs) if args.chat_kwargs else None)
         m = resp["choices"][0]["message"]
         msg = {"role": "assistant", "content": m.get("content") or ""}
+        rc = m.get("reasoning_content") or m.get("reasoning")
+        if rc:
+            msg["_reasoning"] = rc
         if m.get("tool_calls"):
             msg["tool_calls"] = m["tool_calls"]
         msgs.append(msg)
@@ -112,7 +178,11 @@ def main():
     ap.add_argument("--max-tool-chars", type=int, default=6000)
     ap.add_argument("--out", default="llm_demo_result.json")
     ap.add_argument("--allow-wait", action="store_true", help="offer the wait(minutes) tool (multi-step operation)")
+    ap.add_argument("--backend", choices=["openai", "anthropic"], default="openai")
+    ap.add_argument("--effort", default=None, help="Claude output_config.effort")
+    ap.add_argument("--chat-kwargs", default=None, help="JSON chat_template_kwargs for the OpenAI backend")
     args = ap.parse_args()
+    args._anthropic = anthropic_client(args) if args.backend == "anthropic" else None
     specs = [json.loads(x) for x in Path(args.episodes).read_text().splitlines() if x.strip()]
     spec = next(s for s in specs if s["id"] == args.id) if args.id else specs[args.index]
     print("episode", spec["id"], spec["building"], spec["t_decision"], "(label hidden from the model)")

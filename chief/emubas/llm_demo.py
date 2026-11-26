@@ -135,8 +135,16 @@ def run_rollout(ep, args, k):
     msgs = [{"role": "system", "content": ep.system_prompt()}, {"role": "user", "content": ep.initial_message()}]
     for turn in range(args.max_turns):
         trim_history(msgs)
-        resp = chat(args.base_url, args.model, msgs, r.tools, args.temperature, args.api_key,
-                    chat_kwargs=json.loads(args.chat_kwargs) if args.chat_kwargs else None)
+        try:
+            resp = chat(args.base_url, args.model, msgs, r.tools, args.temperature, args.api_key,
+                        chat_kwargs=json.loads(args.chat_kwargs) if args.chat_kwargs else None)
+        except RuntimeError as e:
+            # context window exhausted: the episode ends with the actions taken so far (scored as is)
+            if "maximum context length" not in str(e):
+                raise
+            msgs.append({"role": "context_exhausted", "content": str(e)[:200]})
+            print(f"[rollout {k} turn {turn}] context exhausted; finishing")
+            break
         m = resp["choices"][0]["message"]
         msg = {"role": "assistant", "content": m.get("content") or ""}
         rc = m.get("reasoning_content") or m.get("reasoning")

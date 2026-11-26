@@ -86,7 +86,16 @@ class Renderer:
         return ids, mask
 
 
-def sft_rows(r: Renderer, l5_dir=None, seed=0):
+def extra_rows(r: Renderer, paths):
+    """Rows {messages (system+user), answer, reasoning} from RFT rounds; thinking turns."""
+    for p in paths or []:
+        for row in map(json.loads, open(p)):
+            out = r.single(row["messages"], row["answer"], row.get("reasoning") or "")
+            if out:
+                yield dict(input_ids=out[0], assistant_masks=out[1], layer=f"rft_{row.get('task', 'x')}")
+
+
+def sft_rows(r: Renderer, l5_dir=None, seed=0, base=True):
     rng = random.Random(seed)
     traced = {}
     for f in ("traces_calc", "traces_fdd"):
@@ -104,7 +113,7 @@ def sft_rows(r: Renderer, l5_dir=None, seed=0):
         stats[kind + "_dropped"] = stats.get(kind + "_dropped", 0) + (out is None)
         return out
 
-    for row in map(json.loads, open(f"{D}/train/sft.jsonl")):
+    for row in (map(json.loads, open(f"{D}/train/sft.jsonl")) if base else []):
         msgs = [m for m in row["messages"] if m["role"] != "assistant"]
         ans = [m for m in row["messages"] if m["role"] == "assistant"][-1]["content"]
         lay = row["layer"]
@@ -129,11 +138,11 @@ def sft_rows(r: Renderer, l5_dir=None, seed=0):
                 out = add("L4", r.single(msgs, ans.rstrip() + "\n\n" + l4_final_line(t)))
         if out:
             yield dict(input_ids=out[0], assistant_masks=out[1], layer=lay)
-    if l5_dir:
+    for l5 in (l5_dir or []):
         sys.path.insert(0, f"{ROOT}/chief/emubas")
         from env import openai_tools
         tools = openai_tools(True)
-        for p in sorted(Path(l5_dir).glob("*.json")):
+        for p in sorted(Path(l5).glob("*.json")):
             d = json.loads(p.read_text())
             best = max(d["rollouts"], key=lambda x: x["reward"]["total"])
             # keep only clearly good behaviour: reference points on the 60-episode baseline set are oracle 3.56,
@@ -173,12 +182,17 @@ def cpt_rows(r: Renderer, block=4096):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("what", choices=["cpt", "sft"]); ap.add_argument("--model", required=True)
-    ap.add_argument("--out", required=True); ap.add_argument("--l5", default=None)
+    ap.add_argument("--out", required=True); ap.add_argument("--l5", nargs="*", default=None)
+    ap.add_argument("--extra", nargs="*", default=None, help="RFT jsonl files")
+    ap.add_argument("--no-base", action="store_true", help="only L5 / extra rows (not the base SFT mix)")
     ap.add_argument("--num-proc", type=int, default=1)
     a = ap.parse_args()
     from datasets import Dataset
     r = Renderer(a.model)
-    gen = (lambda: cpt_rows(r)) if a.what == "cpt" else (lambda: sft_rows(r, a.l5))
+    def gen_sft():
+        yield from sft_rows(r, a.l5, base=not a.no_base)
+        yield from extra_rows(r, a.extra)
+    gen = (lambda: cpt_rows(r)) if a.what == "cpt" else gen_sft
     ds = Dataset.from_generator(gen)
     ds.save_to_disk(a.out)
     n = sum(len(x) for x in ds["input_ids"])

@@ -50,8 +50,11 @@ def run(a, extra):
         cmd = [PY, "-u", str(HERE / "llm_demo.py"), "--episodes", str(POOL), "--id", e["id"], "--rollouts", str(a.rollouts),
                "--allow-wait", "--out", str(out / f"{e['id']}.json")] + extra
         with open(log, "w") as f:
-            p = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=env, timeout=4 * 3600)
-        stats["ok" if p.returncode == 0 else "failed"] += 1
+            try:
+                p = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=env, timeout=4 * 3600)
+                stats["ok" if p.returncode == 0 else "failed"] += 1
+            except subprocess.TimeoutExpired:
+                stats["timeout"] += 1
         if sum(stats.values()) % 10 == 0:
             print(dict(stats), flush=True)
 

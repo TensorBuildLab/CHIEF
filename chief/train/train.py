@@ -1,6 +1,6 @@
 """Full-parameter training (CPT or SFT) on pre-tokenised data from chief.train.prep, FSDP over the local GPUs.
 
-    accelerate launch --num_processes 3 -m chief.train.train --stage sft \
+    torchrun --nproc_per_node 3 -m chief.train.train --stage sft \
         --model /srv/data1/liangzhang/models/Qwen3.5-4B --data data/chief/train/tok/qwen35/sft \
         --out ckpt/qwen35-4b-sft --lr 1e-5 --epochs 1
 
@@ -50,10 +50,10 @@ def main():
     cfg = SFTConfig(
         output_dir=a.out, learning_rate=a.lr, num_train_epochs=a.epochs, max_steps=a.max_steps,
         per_device_train_batch_size=a.bs, gradient_accumulation_steps=a.ga, lr_scheduler_type="cosine",
-        warmup_ratio=0.03, weight_decay=0.0, bf16=True, logging_steps=10, save_steps=a.save_steps,
+        warmup_steps=0.03, weight_decay=0.0, bf16=True, logging_steps=10, save_steps=a.save_steps,
         save_total_limit=2, report_to=[], gradient_checkpointing=True, max_length=a.max_len,
         dataset_kwargs={"skip_prepare_dataset": False}, completion_only_loss=False,
-        assistant_only_loss=False, packing=False, group_by_length=True, dataloader_num_workers=2,
+        assistant_only_loss=False, packing=False, train_sampling_strategy="group_by_length", dataloader_num_workers=2,
         fsdp="full_shard auto_wrap", fsdp_config={"transformer_layer_cls_to_wrap": [layer_cls], "version": 2,
                                                   "state_dict_type": "FULL_STATE_DICT", "cpu_ram_efficient_loading": True,
                                                   "activation_checkpointing": False},

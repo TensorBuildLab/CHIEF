@@ -70,6 +70,18 @@ class Renderer:
             return None
         return f, [0] * len(p) + [1] * (len(f) - len(p))
 
+    def turn(self, context, target, tools):
+        """One assistant turn after a multi-turn context (tools rendered); mask = 1 on the target turn only."""
+        prompt = self._t(context, True, True, tools)
+        full = self._t(context + [target], False, True, tools)
+        if not full.startswith(prompt):
+            return None
+        # tokenise the prompt and the continuation separately (as in generation, where the model continues from the
+        # prompt's tokens); joint tokenisation can merge the newline after <think> with the reasoning's first token
+        p = self.tok(prompt, add_special_tokens=False)["input_ids"]
+        c = self.tok(full[len(prompt):], add_special_tokens=False)["input_ids"]
+        return p + c, [0] * len(p) + [1] * len(c)
+
     def multi(self, msgs, tools):
         """Multi-turn conversation: mask = 1 on every assistant turn. Built from prefix renders."""
         ids, mask, prev = [], [], ""
@@ -95,7 +107,7 @@ def extra_rows(r: Renderer, paths):
                 yield dict(input_ids=out[0], assistant_masks=out[1], layer=f"rft_{row.get('task', 'x')}")
 
 
-def sft_rows(r: Renderer, l5_dir=None, seed=0, base=True):
+def sft_rows(r: Renderer, l5_dir=None, seed=0, base=True, l5_turns=6, l5_max_len=16384):
     rng = random.Random(seed)
     traced = {}
     for f in ("traces_calc", "traces_fdd"):
@@ -144,6 +156,8 @@ def sft_rows(r: Renderer, l5_dir=None, seed=0, base=True):
         tools = openai_tools(True)
         for p in sorted(Path(l5).glob("*.json")):
             d = json.loads(p.read_text())
+            if "rollouts" not in d:            # summary.json
+                continue
             best = max(d["rollouts"], key=lambda x: x["reward"]["total"])
             # keep only clearly good behaviour: reference points on the 60-episode baseline set are oracle 3.56,
             # rule-based 0.45, do-nothing -1.05 (total reward); 1.0 is above every non-oracle baseline
@@ -164,9 +178,36 @@ def sft_rows(r: Renderer, l5_dir=None, seed=0, base=True):
                     if m.get("_reasoning"):
                         mm["reasoning_content"] = m["_reasoning"]
                     msgs.append(mm)
-            out = add("L5", r.multi(msgs, tools))
-            if out and len(out[0]) <= 32768:
+            # one sample per chosen assistant turn: the context is the transcript up to that turn with earlier
+            # assistant reasoning removed (llm_demo never sends reasoning back, so this is what the model saw);
+            # the target is that turn with its reasoning. The last turns (diagnosis, work order, finish) are always
+            # candidates; up to `l5_turns` turns per trajectory, each sample <= l5_max_len tokens.
+            hist = [{k: v for k, v in m.items() if k != "reasoning_content"} for m in msgs]
+            turns = [i for i, m in enumerate(msgs) if m["role"] == "assistant"]
+            pick = set(turns[-2:]) | set(rng.sample(turns[:-2], min(len(turns[:-2]), l5_turns - 2)))
+            n_ok = 0
+            for i in sorted(pick):
+                out = r.turn(hist[:i], msgs[i], tools)
+                for keep, short in ((6, 300), (4, 200), (2, 150)):
+                    # too long: cut older tool results harder (the rule llm_demo applies at inference, stricter)
+                    if out is None or len(out[0]) <= l5_max_len:
+                        break
+                    ctx = [dict(m) for m in hist[:i]]
+                    tix = [j for j, m in enumerate(ctx) if m["role"] == "tool"]
+                    for j in tix[:-keep]:
+                        if len(ctx[j]["content"]) > short:
+                            ctx[j]["content"] = ctx[j]["content"][:short] + \
+                                " ...(older result truncated; call the tool again if needed)"
+                    out = r.turn(ctx, msgs[i], tools)
+                    stats["L5_turn_retrimmed"] = stats.get("L5_turn_retrimmed", 0) + 1
+                if out is None:
+                    stats["L5_turn_render_fail"] = stats.get("L5_turn_render_fail", 0) + 1; continue
+                if len(out[0]) > l5_max_len:
+                    stats["L5_turn_too_long"] = stats.get("L5_turn_too_long", 0) + 1; continue
+                n_ok += 1
                 yield dict(input_ids=out[0], assistant_masks=out[1], layer="L5")
+            stats["L5_turns"] = stats.get("L5_turns", 0) + n_ok
+            stats["L5_traj_used"] = stats.get("L5_traj_used", 0) + (n_ok > 0)
     print(json.dumps(stats), flush=True)
 
 

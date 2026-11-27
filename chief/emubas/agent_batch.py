@@ -66,6 +66,8 @@ def run(a, extra):
 def load(name):
     res = []
     for p in sorted((OUT / name).glob("*.json")):
+        if p.name == "summary.json":
+            continue
         d = json.loads(p.read_text())
         res.append(d)
     return res

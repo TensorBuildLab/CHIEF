@@ -1,0 +1,62 @@
+{
+ "US federal manuals, criteria and guidance": {
+  "docs": 1230,
+  "chars": 134684378,
+  "words": 20600150,
+  "open_chars": 88339591,
+  "grade_G1": 1230,
+  "b_chars": 46344787
+ },
+ "NIST research reports (US)": {
+  "docs": 733,
+  "chars": 111792285,
+  "words": 18727967,
+  "open_chars": 83730550,
+  "grade_G1": 733,
+  "b_chars": 28061735
+ },
+ "US federal guide specifications": {
+  "docs": 388,
+  "chars": 30700844,
+  "words": 4325735,
+  "open_chars": 30700844,
+  "grade_G1": 388
+ },
+ "Software and schema documentation": {
+  "docs": 2318,
+  "chars": 25446858,
+  "words": 3546687,
+  "open_chars": 24755806,
+  "grade_G3": 2318,
+  "b_chars": 691052
+ },
+ "Open textbooks": {
+  "docs": 587,
+  "chars": 19318675,
+  "words": 3277517,
+  "open_chars": 19318675,
+  "grade_G2": 587
+ },
+ "UK, Australian and IEA public bodies": {
+  "docs": 146,
+  "chars": 16009511,
+  "words": 2503648,
+  "open_chars": 16009511,
+  "grade_G1": 146
+ },
+ "US federal regulations": {
+  "docs": 94,
+  "chars": 8559066,
+  "words": 1347204,
+  "open_chars": 8409296,
+  "grade_G1": 94,
+  "b_chars": 149770
+ },
+ "College course materials (SkillsCommons)": {
+  "docs": 172,
+  "chars": 3964987,
+  "words": 628997,
+  "open_chars": 3964987,
+  "grade_G2": 172
+ }
+}

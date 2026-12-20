@@ -1,0 +1,535 @@
+{
+ "note": "tokens are estimated as characters / 4 wherever they are quoted; characters and words are exact",
+ "total": {
+  "docs": 5668,
+  "chars": 350476604,
+  "words": 54957905
+ },
+ "input": {
+  "docs": 5916,
+  "chars": 358934900
+ },
+ "dropped": {
+  "short": 153,
+  "held_first_publisher_signal": 42,
+  "exact_dup": 5,
+  "near_dup": 48
+ },
+ "by_group": {
+  "open_b": {
+   "in_docs": 239,
+   "in_chars": 26888267,
+   "docs": 239,
+   "chars": 26888267,
+   "words": 4376739
+  },
+  "open_b_libretexts": {
+   "in_docs": 5,
+   "in_chars": 998591,
+   "docs": 5,
+   "chars": 998591,
+   "words": 159988
+  },
+  "open_b_skillscommons": {
+   "in_docs": 172,
+   "in_chars": 3964987,
+   "docs": 172,
+   "chars": 3964987,
+   "words": 628997
+  },
+  "federal_a": {
+   "in_docs": 2270,
+   "in_chars": 262736927,
+   "docs": 2247,
+   "chars": 258841762,
+   "words": 40799937,
+   "drop_exact_dup": 5,
+   "drop_chars": 3895165,
+   "drop_near_dup": 18
+  },
+  "federal": {
+   "in_docs": 201,
+   "in_chars": 30047568,
+   "docs": 176,
+   "chars": 25660883,
+   "words": 4011726,
+   "drop_near_dup": 25,
+   "drop_chars": 4386685
+  },
+  "oer": {
+   "in_docs": 545,
+   "in_chars": 8662254,
+   "docs": 503,
+   "chars": 8567775,
+   "words": 1418448,
+   "drop_held_first_publisher_signal": 42,
+   "drop_chars": 94479
+  },
+  "onet": {
+   "in_docs": 8,
+   "in_chars": 107481,
+   "docs": 8,
+   "chars": 107481,
+   "words": 15383
+  },
+  "swdocs": {
+   "in_docs": 2476,
+   "in_chars": 25528825,
+   "docs": 2318,
+   "chars": 25446858,
+   "words": 3546687,
+   "drop_short": 153,
+   "drop_chars": 81967,
+   "drop_near_dup": 5
+  }
+ },
+ "by_grade": {
+  "G1": {
+   "docs": 2591,
+   "chars": 301746084,
+   "words": 47504704
+  },
+  "G3": {
+   "docs": 2318,
+   "chars": 25446858,
+   "words": 3546687
+  },
+  "G2": {
+   "docs": 759,
+   "chars": 23283662,
+   "words": 3906514
+  }
+ },
+ "by_tier": {
+  "A": {
+   "docs": 4997,
+   "chars": 274408265,
+   "words": 43179486
+  },
+  "B": {
+   "docs": 650,
+   "chars": 75247344,
+   "words": 11639855
+  },
+  "A-SA": {
+   "docs": 21,
+   "chars": 820995,
+   "words": 138564
+  }
+ },
+ "by_kind": {
+  "manual, criteria or guidance": {
+   "docs": 1348,
+   "chars": 147403188,
+   "words": 22618243
+  },
+  "government research report": {
+   "docs": 733,
+   "chars": 111792285,
+   "words": 18727967
+  },
+  "guide specification": {
+   "docs": 388,
+   "chars": 30700844,
+   "words": 4325735
+  },
+  "software or schema documentation": {
+   "docs": 2318,
+   "chars": 25446858,
+   "words": 3546687
+  },
+  "open textbook": {
+   "docs": 587,
+   "chars": 19318675,
+   "words": 3277517
+  },
+  "regulation": {
+   "docs": 94,
+   "chars": 8559066,
+   "words": 1347204
+  },
+  "course material": {
+   "docs": 172,
+   "chars": 3964987,
+   "words": 628997
+  },
+  "agency report": {
+   "docs": 20,
+   "chars": 3183220,
+   "words": 470172
+  },
+  "occupational database": {
+   "docs": 8,
+   "chars": 107481,
+   "words": 15383
+  }
+ },
+ "by_grade_tier": {
+  "G1 A": {
+   "docs": 2100,
+   "chars": 227189792,
+   "words": 35952948
+  },
+  "G1 B": {
+   "docs": 491,
+   "chars": 74556292,
+   "words": 11551756
+  },
+  "G3 A": {
+   "docs": 2141,
+   "chars": 24650955,
+   "words": 3444905
+  },
+  "G2 A": {
+   "docs": 756,
+   "chars": 22567518,
+   "words": 3781633
+  },
+  "G2 A-SA": {
+   "docs": 3,
+   "chars": 716144,
+   "words": 124881
+  },
+  "G3 B": {
+   "docs": 159,
+   "chars": 691052,
+   "words": 88099
+  },
+  "G3 A-SA": {
+   "docs": 18,
+   "chars": 104851,
+   "words": 13683
+  }
+ },
+ "by_licence_basis": {
+  "publisher policy": {
+   "docs": 753,
+   "chars": 89245227,
+   "words": 14936476
+  },
+  "statement in document": {
+   "docs": 463,
+   "chars": 63493294,
+   "words": 10046137
+  },
+  "collector record (v1)": {
+   "docs": 3005,
+   "chars": 59782997,
+   "words": 8992244
+  },
+  "statute only": {
+   "docs": 807,
+   "chars": 53569264,
+   "words": 7855309
+  },
+  "contractor": {
+   "docs": 120,
+   "chars": 27140266,
+   "words": 4210097
+  },
+  "outside affiliation": {
+   "docs": 109,
+   "chars": 17665263,
+   "words": 2839235
+  },
+  "series caution": {
+   "docs": 125,
+   "chars": 12553928,
+   "words": 1864882
+  },
+  "law": {
+   "docs": 75,
+   "chars": 11358384,
+   "words": 1767796
+  },
+  "publisher licence page": {
+   "docs": 99,
+   "chars": 7737009,
+   "words": 1225030
+  },
+  "copyright notice": {
+   "docs": 22,
+   "chars": 5550513,
+   "words": 838456
+  },
+  "repository item record": {
+   "docs": 85,
+   "chars": 1381868,
+   "words": 222255
+  },
+  "licence tag on each page": {
+   "docs": 5,
+   "chars": 998591,
+   "words": 159988
+  }
+ },
+ "by_publisher_top": {
+  "National Institute of Standards and Technology": {
+   "docs": 742,
+   "chars": 114190344,
+   "words": 19090906
+  },
+  "Department of Defense": {
+   "docs": 743,
+   "chars": 59196906,
+   "words": 8674933
+  },
+  "U.S. DOE / NREL, LBNL, UIUC, ORNL et al. (EnergyPlus)": {
+   "docs": 522,
+   "chars": 15243553,
+   "words": 2227753
+  },
+  "Navy | NAVFAC": {
+   "docs": 71,
+   "chars": 13265276,
+   "words": 2140327
+  },
+  "Tony R. Kuphaldt (ibiblio)": {
+   "docs": 109,
+   "chars": 10696908,
+   "words": 1848381
+  },
+  "UK Health and Safety Executive": {
+   "docs": 76,
+   "chars": 9832187,
+   "words": 1569904
+  },
+  "U.S. Department of Veterans Affairs": {
+   "docs": 133,
+   "chars": 9527703,
+   "words": 1435841
+  },
+  "Office of the Federal Register / GPO (eCFR)": {
+   "docs": 56,
+   "chars": 8409296,
+   "words": 1324382
+  },
+  "Department of Homeland Security": {
+   "docs": 27,
+   "chars": 8343207,
+   "words": 1258374
+  },
+  "U.S. Department of Defense": {
+   "docs": 27,
+   "chars": 7618194,
+   "words": 1185189
+  },
+  "U.S. DOE Federal Energy Management Program": {
+   "docs": 103,
+   "chars": 7035728,
+   "words": 1036329
+  },
+  "National Aeronautics and Space Administration": {
+   "docs": 69,
+   "chars": 6529898,
+   "words": 939282
+  },
+  "U.S. Department of the Army": {
+   "docs": 20,
+   "chars": 5680415,
+   "words": 872293
+  },
+  "Federal Emergency Management Agency": {
+   "docs": 27,
+   "chars": 4938798,
+   "words": 729714
+  },
+  "Environmental Protection Agency": {
+   "docs": 12,
+   "chars": 4909466,
+   "words": 788059
+  },
+  "General Services Administration": {
+   "docs": 23,
+   "chars": 4877889,
+   "words": 735785
+  },
+  "LBNL / Modelica Association / IBPSA (Modelica Buildings Library)": {
+   "docs": 1083,
+   "chars": 4731740,
+   "words": 611540
+  },
+  "Tony R. Kuphaldt (Bellingham Technical College; ibiblio)": {
+   "docs": 295,
+   "chars": 4480424,
+   "words": 720273
+  },
+  "National Institutes of Health": {
+   "docs": 2,
+   "chars": 3733121,
+   "words": 556352
+  },
+  "Air Force | AFCEC": {
+   "docs": 32,
+   "chars": 3239863,
+   "words": 480305
+  },
+  "International Energy Agency": {
+   "docs": 20,
+   "chars": 3183220,
+   "words": 470172
+  },
+  "Department of Energy": {
+   "docs": 13,
+   "chars": 2848950,
+   "words": 413023
+  },
+  "Federal and Executive Government": {
+   "docs": 23,
+   "chars": 2827655,
+   "words": 422168
+  },
+  "Army | USACE": {
+   "docs": 10,
+   "chars": 2717497,
+   "words": 438834
+  },
+  "U.S. Navy, Naval Facilities Engineering Command": {
+   "docs": 9,
+   "chars": 2367328,
+   "words": 380778
+  },
+  "OpenStax, Rice University": {
+   "docs": 140,
+   "chars": 2243374,
+   "words": 393679
+  },
+  "U.S. Department of Energy": {
+   "docs": 15,
+   "chars": 2201756,
+   "words": 408757
+  },
+  "NSW Government (Australia)": {
+   "docs": 20,
+   "chars": 1495795,
+   "words": 231099
+  },
+  "U.S. Access Board": {
+   "docs": 3,
+   "chars": 1441057,
+   "words": 225260
+  },
+  "U.S. Environmental Protection Agency": {
+   "docs": 77,
+   "chars": 1347136,
+   "words": 200818
+  },
+  "Battelle Memorial Institute / PNNL (VOLTTRON)": {
+   "docs": 162,
+   "chars": 1181013,
+   "words": 161112
+  },
+  "Project Haystack": {
+   "docs": 181,
+   "chars": 1168587,
+   "words": 155999
+  },
+  "Defense Health Agency": {
+   "docs": 47,
+   "chars": 1138908,
+   "words": 166877
+  },
+  "U.S. Occupational Safety and Health Administration": {
+   "docs": 14,
+   "chars": 1126447,
+   "words": 174010
+  },
+  "U.S. DOE Advanced Manufacturing Office": {
+   "docs": 4,
+   "chars": 1056232,
+   "words": 155262
+  },
+  "Centers for Disease Control and Prevention": {
+   "docs": 2,
+   "chars": 953626,
+   "words": 136223
+  },
+  "U.S. General Services Administration": {
+   "docs": 2,
+   "chars": 902172,
+   "words": 132850
+  },
+  "Air National Guard": {
+   "docs": 14,
+   "chars": 869447,
+   "words": 132303
+  },
+  "U.S. Environmental Protection Agency (ENERGY STAR)": {
+   "docs": 4,
+   "chars": 839561,
+   "words": 125753
+  },
+  "Ben Bartling (open-fdd)": {
+   "docs": 48,
+   "chars": 742890,
+   "words": 108073
+  }
+ },
+ "by_decade": {
+  "2020s": {
+   "docs": 944,
+   "chars": 82199439,
+   "words": 12320682
+  },
+  "unknown": {
+   "docs": 2858,
+   "chars": 71450639,
+   "words": 10801588
+  },
+  "2010s": {
+   "docs": 979,
+   "chars": 58724640,
+   "words": 8936017
+  },
+  "2000s": {
+   "docs": 307,
+   "chars": 48641453,
+   "words": 7561835
+  },
+  "1980s": {
+   "docs": 249,
+   "chars": 37305729,
+   "words": 6486970
+  },
+  "1990s": {
+   "docs": 207,
+   "chars": 34315158,
+   "words": 5760565
+  },
+  "1970s": {
+   "docs": 124,
+   "chars": 17839546,
+   "words": 3090248
+  }
+ },
+ "year_2023_or_later": {
+  "earlier or unknown": {
+   "docs": 4966,
+   "chars": 288845984,
+   "words": 45651888
+  },
+  "2023+": {
+   "docs": 702,
+   "chars": 61630620,
+   "words": 9306017
+  }
+ },
+ "doc_chars_quantiles": {
+  "0.05": 785,
+  "0.25": 2881,
+  "0.5": 12586,
+  "0.75": 70754,
+  "0.95": 271554
+ },
+ "relevance_quantiles": {
+  "0.05": 0.407,
+  "0.25": 1.688,
+  "0.5": 3.419,
+  "0.75": 6.213,
+  "0.95": 16.833
+ },
+ "relevance_below_1_per_100_words": {
+  "docs": 776,
+  "chars": 41130799
+ }
+}

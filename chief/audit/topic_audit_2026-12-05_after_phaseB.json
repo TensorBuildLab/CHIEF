@@ -1,0 +1,1334 @@
+[
+ {
+  "comp": "T1",
+  "topic": "chillers",
+  "auth_tok": 1020135.0,
+  "auth_docs": 223,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "cooling towers",
+  "auth_tok": 509961.0,
+  "auth_docs": 156,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "boilers",
+  "auth_tok": 2992995.5,
+  "auth_docs": 380,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "steam systems and traps",
+  "auth_tok": 538781.25,
+  "auth_docs": 103,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "air handling units",
+  "auth_tok": 1425624.25,
+  "auth_docs": 233,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "VAV systems",
+  "auth_tok": 838371.75,
+  "auth_docs": 154,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "fan coils and unit ventilators",
+  "auth_tok": 177758.0,
+  "auth_docs": 70,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "heat pumps",
+  "auth_tok": 1735965.75,
+  "auth_docs": 273,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "VRF systems",
+  "auth_tok": 61248.5,
+  "auth_docs": 21,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "rooftop and packaged units",
+  "auth_tok": 143704.75,
+  "auth_docs": 67,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "refrigeration and refrigerants",
+  "auth_tok": 2129597.0,
+  "auth_docs": 285,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "pumps",
+  "auth_tok": 276737.0,
+  "auth_docs": 87,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "fans, belts and drives",
+  "auth_tok": 287899.0,
+  "auth_docs": 106,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "hydronic systems and balancing",
+  "auth_tok": 399656.25,
+  "auth_docs": 113,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "heat exchangers",
+  "auth_tok": 1183692.0,
+  "auth_docs": 277,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "thermal storage",
+  "auth_tok": 313302.0,
+  "auth_docs": 76,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "domestic hot water",
+  "auth_tok": 1024929.75,
+  "auth_docs": 232,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "plumbing and backflow",
+  "auth_tok": 692889.0,
+  "auth_docs": 169,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "water treatment",
+  "auth_tok": 1013887.0,
+  "auth_docs": 196,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "compressed air",
+  "auth_tok": 782299.75,
+  "auth_docs": 216,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "switchgear and breakers",
+  "auth_tok": 1675532.0,
+  "auth_docs": 294,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "transformers",
+  "auth_tok": 1986154.0,
+  "auth_docs": 358,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "variable speed drives",
+  "auth_tok": 516301.0,
+  "auth_docs": 147,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "electric motors",
+  "auth_tok": 353944.75,
+  "auth_docs": 137,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "emergency power and UPS",
+  "auth_tok": 1066535.0,
+  "auth_docs": 238,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "lighting systems and controls",
+  "auth_tok": 1414844.25,
+  "auth_docs": 256,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "fire protection systems",
+  "auth_tok": 1769957.25,
+  "auth_docs": 297,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "smoke control and dampers",
+  "auth_tok": 603360.0,
+  "auth_docs": 112,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "elevators and escalators",
+  "auth_tok": 1836062.0,
+  "auth_docs": 266,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "envelope and roofing",
+  "auth_tok": 2861922.75,
+  "auth_docs": 438,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "lab and kitchen exhaust",
+  "auth_tok": 143477.25,
+  "auth_docs": 38,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "data centre cooling",
+  "auth_tok": 370757.5,
+  "auth_docs": 86,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "healthcare and cleanroom spaces",
+  "auth_tok": 223176.0,
+  "auth_docs": 44,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "district energy and central plants",
+  "auth_tok": 323957.75,
+  "auth_docs": 87,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "solar PV and batteries",
+  "auth_tok": 538910.5,
+  "auth_docs": 130,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "EV charging",
+  "auth_tok": 41917.0,
+  "auth_docs": 17,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "combined heat and power",
+  "auth_tok": 98741.75,
+  "auth_docs": 51,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T1",
+  "topic": "combustion and burners",
+  "auth_tok": 1625132.5,
+  "auth_docs": 215,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "BAS in general",
+  "auth_tok": 1246237.75,
+  "auth_docs": 211,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "BACnet",
+  "auth_tok": 414802.75,
+  "auth_docs": 70,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "Modbus, LonWorks, KNX",
+  "auth_tok": 278566.25,
+  "auth_docs": 76,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "PID control and loop tuning",
+  "auth_tok": 199850.75,
+  "auth_docs": 69,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "sequences of operation",
+  "auth_tok": 343245.5,
+  "auth_docs": 92,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "economizers",
+  "auth_tok": 602506.5,
+  "auth_docs": 132,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "setpoint resets",
+  "auth_tok": 40121.5,
+  "auth_docs": 18,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "sensors and calibration",
+  "auth_tok": 229350.75,
+  "auth_docs": 85,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "actuators, valves, dampers",
+  "auth_tok": 1307332.75,
+  "auth_docs": 322,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "demand controlled ventilation",
+  "auth_tok": 99292.75,
+  "auth_docs": 23,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "scheduling and optimal start",
+  "auth_tok": 99559.25,
+  "auth_docs": 35,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "alarm management",
+  "auth_tok": 85970.0,
+  "auth_docs": 23,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "trend logging",
+  "auth_tok": 203424.75,
+  "auth_docs": 57,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "point naming and semantic models",
+  "auth_tok": 24086.75,
+  "auth_docs": 10,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "pneumatic controls",
+  "auth_tok": 119001.25,
+  "auth_docs": 45,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T2",
+  "topic": "control system cybersecurity",
+  "auth_tok": 713392.25,
+  "auth_docs": 151,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "operator rounds and logs",
+  "auth_tok": 45986.5,
+  "auth_docs": 16,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "start-up and shutdown procedures",
+  "auth_tok": 25679.0,
+  "auth_docs": 18,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "standard operating procedures",
+  "auth_tok": 242300.75,
+  "auth_docs": 44,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "water chemistry testing",
+  "auth_tok": 101893.25,
+  "auth_docs": 39,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "filters and filter changes",
+  "auth_tok": 209901.25,
+  "auth_docs": 60,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "custodial and housekeeping",
+  "auth_tok": 205799.25,
+  "auth_docs": 89,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "grounds, snow, pests",
+  "auth_tok": 797724.0,
+  "auth_docs": 187,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T3",
+  "topic": "waste and recycling",
+  "auth_tok": 1137662.25,
+  "auth_docs": 222,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "preventive maintenance",
+  "auth_tok": 392921.0,
+  "auth_docs": 99,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "predictive and condition-based maintenance",
+  "auth_tok": 502484.25,
+  "auth_docs": 109,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "reliability-centred maintenance",
+  "auth_tok": 313487.0,
+  "auth_docs": 36,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "CMMS and work orders",
+  "auth_tok": 235763.5,
+  "auth_docs": 50,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "spare parts and inventory",
+  "auth_tok": 289251.5,
+  "auth_docs": 159,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "lubrication, bearings, alignment",
+  "auth_tok": 2167423.25,
+  "auth_docs": 446,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "maintenance metrics and backlog",
+  "auth_tok": 135934.5,
+  "auth_docs": 33,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "service contracts and contractors",
+  "auth_tok": 347804.5,
+  "auth_docs": 135,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T4",
+  "topic": "asset and condition assessment",
+  "auth_tok": 231543.5,
+  "auth_docs": 60,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "fault detection and diagnostics",
+  "auth_tok": 336308.5,
+  "auth_docs": 52,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "troubleshooting guidance",
+  "auth_tok": 304449.0,
+  "auth_docs": 121,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "root cause analysis",
+  "auth_tok": 60779.0,
+  "auth_docs": 29,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "common HVAC faults",
+  "auth_tok": 66838.0,
+  "auth_docs": 40,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "refrigerant charge and leaks",
+  "auth_tok": 700573.75,
+  "auth_docs": 121,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "low delta-T",
+  "auth_tok": 0.0,
+  "auth_docs": 0,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T5",
+  "topic": "electrical testing",
+  "auth_tok": 783790.5,
+  "auth_docs": 197,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "thermal comfort",
+  "auth_tok": 229942.5,
+  "auth_docs": 83,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "ventilation and outdoor air",
+  "auth_tok": 2670573.5,
+  "auth_docs": 396,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "indoor air contaminants",
+  "auth_tok": 2004156.5,
+  "auth_docs": 362,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "humidity and mould",
+  "auth_tok": 511150.75,
+  "auth_docs": 205,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "Legionella and water hygiene",
+  "auth_tok": 279556.75,
+  "auth_docs": 78,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "air cleaning and UVGI",
+  "auth_tok": 411004.25,
+  "auth_docs": 82,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "noise and acoustics",
+  "auth_tok": 1129064.5,
+  "auth_docs": 276,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "lighting quality",
+  "auth_tok": 1242489.25,
+  "auth_docs": 208,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T6",
+  "topic": "occupant comfort complaints",
+  "auth_tok": 76203.25,
+  "auth_docs": 37,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "benchmarking",
+  "auth_tok": 584604.0,
+  "auth_docs": 145,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "energy audits",
+  "auth_tok": 124989.25,
+  "auth_docs": 44,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "measurement and verification",
+  "auth_tok": 649691.75,
+  "auth_docs": 88,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "utility bills, rates, demand charges",
+  "auth_tok": 517399.0,
+  "auth_docs": 165,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "demand response and load shedding",
+  "auth_tok": 290149.5,
+  "auth_docs": 74,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "metering and submetering",
+  "auth_tok": 243347.25,
+  "auth_docs": 82,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "energy information systems",
+  "auth_tok": 87630.5,
+  "auth_docs": 15,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "chiller plant optimisation",
+  "auth_tok": 81186.0,
+  "auth_docs": 44,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "boiler and combustion efficiency",
+  "auth_tok": 311576.25,
+  "auth_docs": 68,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "retrofits and efficiency measures",
+  "auth_tok": 2576594.5,
+  "auth_docs": 378,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "water efficiency",
+  "auth_tok": 664291.75,
+  "auth_docs": 171,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T7",
+  "topic": "energy management programmes",
+  "auth_tok": 437044.0,
+  "auth_docs": 155,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "lockout/tagout",
+  "auth_tok": 242419.75,
+  "auth_docs": 83,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "confined spaces",
+  "auth_tok": 171561.5,
+  "auth_docs": 50,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "arc flash and electrical safety",
+  "auth_tok": 453018.25,
+  "auth_docs": 104,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "PPE and hazard communication",
+  "auth_tok": 805253.75,
+  "auth_docs": 172,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "asbestos and lead",
+  "auth_tok": 1170304.0,
+  "auth_docs": 159,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "refrigerant regulations",
+  "auth_tok": 147456.5,
+  "auth_docs": 75,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "pressure vessels and relief valves",
+  "auth_tok": 880000.25,
+  "auth_docs": 213,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "fall protection and ladders",
+  "auth_tok": 212990.5,
+  "auth_docs": 61,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "hot work and fire safety",
+  "auth_tok": 208619.5,
+  "auth_docs": 96,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T8",
+  "topic": "codes, inspections, permits",
+  "auth_tok": 3737151.5,
+  "auth_docs": 834,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "emergency plans and procedures",
+  "auth_tok": 202771.0,
+  "auth_docs": 79,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "power outages",
+  "auth_tok": 239377.5,
+  "auth_docs": 123,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "floods and water damage",
+  "auth_tok": 2171531.0,
+  "auth_docs": 296,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "evacuation",
+  "auth_tok": 1286695.5,
+  "auth_docs": 236,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "freeze and extreme weather",
+  "auth_tok": 1291283.75,
+  "auth_docs": 157,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "continuity and resilience",
+  "auth_tok": 1375830.5,
+  "auth_docs": 182,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "gas and chemical releases",
+  "auth_tok": 20126.0,
+  "auth_docs": 15,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T9",
+  "topic": "pandemic operation",
+  "auth_tok": 73633.0,
+  "auth_docs": 31,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T10",
+  "topic": "commissioning process",
+  "auth_tok": 1921064.0,
+  "auth_docs": 312,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T10",
+  "topic": "existing-building commissioning",
+  "auth_tok": 345024.75,
+  "auth_docs": 53,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T10",
+  "topic": "functional and acceptance testing",
+  "auth_tok": 786339.25,
+  "auth_docs": 186,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T10",
+  "topic": "testing, adjusting, balancing",
+  "auth_tok": 699308.5,
+  "auth_docs": 150,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T10",
+  "topic": "O&M manuals and turnover",
+  "auth_tok": 495796.25,
+  "auth_docs": 197,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T10",
+  "topic": "operator training",
+  "auth_tok": 34346.25,
+  "auth_docs": 22,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "capital planning and renewal",
+  "auth_tok": 66146.75,
+  "auth_docs": 25,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "life-cycle cost",
+  "auth_tok": 3572209.5,
+  "auth_docs": 443,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "operating budgets",
+  "auth_tok": 178155.25,
+  "auth_docs": 57,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "procurement and performance contracts",
+  "auth_tok": 1586886.0,
+  "auth_docs": 345,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "staffing and workload",
+  "auth_tok": 66887.5,
+  "auth_docs": 32,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "space management",
+  "auth_tok": 56434.25,
+  "auth_docs": 35,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T11",
+  "topic": "equipment service life and replacement",
+  "auth_tok": 479431.0,
+  "auth_docs": 189,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T12",
+  "topic": "tenant and occupant relations",
+  "auth_tok": 36901.25,
+  "auth_docs": 10,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T12",
+  "topic": "service requests and help desk",
+  "auth_tok": 133437.5,
+  "auth_docs": 40,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T12",
+  "topic": "supervision and team management",
+  "auth_tok": 1604963.25,
+  "auth_docs": 406,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T12",
+  "topic": "training and certification of staff",
+  "auth_tok": 2250798.0,
+  "auth_docs": 684,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T12",
+  "topic": "leases and tenant charges",
+  "auth_tok": 407598.0,
+  "auth_docs": 123,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T12",
+  "topic": "reporting and record keeping",
+  "auth_tok": 140119.75,
+  "auth_docs": 68,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T13",
+  "topic": "decarbonisation and electrification",
+  "auth_tok": 532073.25,
+  "auth_docs": 94,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T13",
+  "topic": "greenhouse gas accounting",
+  "auth_tok": 1003256.75,
+  "auth_docs": 111,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T13",
+  "topic": "green building certification",
+  "auth_tok": 704524.0,
+  "auth_docs": 134,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T13",
+  "topic": "low-GWP refrigerant transition",
+  "auth_tok": 237535.25,
+  "auth_docs": 64,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T13",
+  "topic": "renewable energy procurement",
+  "auth_tok": 37905.5,
+  "auth_docs": 16,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T13",
+  "topic": "building performance standards",
+  "auth_tok": 49909.75,
+  "auth_docs": 9,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T14",
+  "topic": "analytics and dashboards",
+  "auth_tok": 138977.75,
+  "auth_docs": 47,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T14",
+  "topic": "digital twins and BIM",
+  "auth_tok": 242755.0,
+  "auth_docs": 77,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T14",
+  "topic": "IoT and wireless sensing",
+  "auth_tok": 103953.75,
+  "auth_docs": 21,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T14",
+  "topic": "data quality",
+  "auth_tok": 76847.75,
+  "auth_docs": 35,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T14",
+  "topic": "advanced control and machine learning",
+  "auth_tok": 65765.0,
+  "auth_docs": 16,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ },
+ {
+  "comp": "T14",
+  "topic": "regression and degree days",
+  "auth_tok": 459544.0,
+  "auth_docs": 166,
+  "sw_tok": 0.0,
+  "paper_tok": 0.0,
+  "comm_tok": 0.0
+ }
+]

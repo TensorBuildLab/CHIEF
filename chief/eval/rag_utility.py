@@ -4,6 +4,7 @@
     python -m chief.eval.rag_utility retrieve           # top passages per question and condition
     python -m chief.eval.rag_utility run --name qwen3.5-4b --url http://127.0.0.1:8100/v1 --model qwen3.5-4b
     python -m chief.eval.rag_utility score              # accuracy, intervals and paired tests -> paper/rag_utility.json
+    python -m chief.eval.rag_utility analyse            # sources of retrieved passages, changed answers
 
 Questions: the multiple-choice questions of the NRC generic fundamentals examination banks that are complete, need
 no drawing and are on topics shared with building plant (data/chief/qa/nrc_gfe.jsonl). They are written by NRC
@@ -12,7 +13,15 @@ Conditions: none (closed book); K (CHIEF-K, all tiers); K_open (tiers A and A-SA
 papers, Wikipedia articles and Stack Exchange threads of corpus version 1, after its cleaning step).
 Retrieval: BM25 (k1 1.2, b 0.75) over passages of about 1,200 characters; query = question and options; top 5.
 A passage that repeats 10 consecutive words of the question is not used, and such cases are counted.
-The model, the prompt and the sampling settings are the same in every condition.
+The model, the prompt and the sampling settings are the same in every condition: the model's separate reasoning mode
+is off, temperature 0, at most 4,096 output tokens (the prompt still asks for the reasoning before the answer). When
+an output has no answer line, usually because it was cut off, the model is asked once, with its own output in the
+conversation, to state the final answer, and its reply is constrained to continue the line "Answer:"; the number of
+such follow-ups is reported per condition.
+Two pilots were stopped because of cut-off answers and their output is not used: reasoning mode on with 8,000
+tokens (163 of the first 974 closed-book answers of one model cut off, no other condition run), and reasoning mode
+off with 2,048 tokens and no follow-up (one model, closed book and retrieval from K complete: 191 of 1,279 answers
+cut off in each, accuracy 67.7% and 68.3% with cut-off answers counted as wrong).
 """
 from __future__ import annotations
 
@@ -38,6 +47,16 @@ SYSTEM_REF = SYSTEM + (" Reference passages are given before the question. They 
                        "or may not be relevant; use them when they help.")
 FMT = "\n\nThink it through, then finish with a final line exactly of the form 'Answer: <letter>'."
 LET = re.compile(r"Answer:\s*\**\s*\(?([A-D])\b")
+FINAL = "Stop here. State your final answer now as a single line of the form 'Answer: <letter>' and nothing else."
+
+
+def letter(r):
+    """Final letter of a result row: from the answer line, else from the follow-up reply, else None."""
+    m = LET.findall(r["text"])
+    if m:
+        return m[-1]
+    m = LET.findall(r.get("forced") or "") or re.findall(r"\b([A-D])\b", r.get("forced") or "")
+    return m[-1] if m else None
 
 
 def questions():
@@ -178,14 +197,25 @@ async def _run(a):
             async with sem:
                 try:
                     r = await cli.chat.completions.create(model=a.model, messages=msgs, temperature=a.temperature,
-                                                          top_p=0.95, max_tokens=a.max_tokens, seed=a.seed)
+                                                          max_tokens=a.max_tokens, seed=a.seed,
+                                                          extra_body=dict(chat_template_kwargs=dict(enable_thinking=a.thinking)))
                     ch = r.choices[0]
                     text, fin, usage = ch.message.content or "", ch.finish_reason, (r.usage.completion_tokens if r.usage else 0)
+                    forced = ""
+                    if not LET.search(text):               # no answer line (usually cut off): ask for the final answer
+                        r2 = await cli.chat.completions.create(   # the reply continues an answer line already begun
+                            model=a.model, temperature=0.0, max_tokens=4, seed=a.seed,
+                            messages=msgs + [dict(role="assistant", content=text), dict(role="user", content=FINAL),
+                                             dict(role="assistant", content="Answer:")],
+                            extra_body=dict(add_generation_prompt=False, continue_final_message=True,
+                                            chat_template_kwargs=dict(enable_thinking=False)))
+                        forced = "Answer:" + (r2.choices[0].message.content or "")
                     err = None
                 except Exception as e:
                     text, fin, usage, err = "", "error", 0, repr(e)[:200]
             if err is None:
-                f.write(json.dumps(dict(id=i, cond=cond, n_ctx=len(c), text=text, finish=fin, out_tokens=usage), ensure_ascii=False) + "\n")
+                f.write(json.dumps(dict(id=i, cond=cond, n_ctx=len(c), text=text, finish=fin, out_tokens=usage, forced=forced),
+                                   ensure_ascii=False) + "\n")
                 f.flush()
             return err
         errs = [e for e in await asyncio.gather(*(one(i) for i in todo)) if e]
@@ -216,6 +246,7 @@ def _mcnemar(b, c):
 def score():
     qs = {q["id"]: q for q in questions()}
     out = dict(n_questions=len(qs), retrieval=json.load(open(f"{W}/retrieve_stats.json")), models={})
+    allok = {}
     for name in sorted(os.listdir(OUT)):
         ok, res = {}, {}
         for cond in CONDS:
@@ -231,13 +262,13 @@ def score():
                 continue
             c = {}
             for i, r in rows.items():
-                m = LET.findall(r["text"])
-                c[i] = bool(m) and m[-1] == qs[i]["answer"]
+                c[i] = letter(r) == qs[i]["answer"]
             ok[cond] = c
             k = sum(c.values())
             lo, hi = _wilson(k, len(c))
             res[cond] = dict(correct=k, n=len(c), acc=k / len(c), ci95=[lo, hi],
-                             no_answer=sum(1 for r in rows.values() if not LET.search(r["text"])),
+                             follow_up=sum(1 for r in rows.values() if not LET.search(r["text"])),
+                             no_answer=sum(1 for r in rows.values() if letter(r) is None),
                              truncated=sum(1 for r in rows.values() if r["finish"] == "length"),
                              mean_out_tokens=sum(r["out_tokens"] for r in rows.values()) / len(rows))
         pairs = {}
@@ -251,17 +282,90 @@ def score():
             ids = [i for i in qs if qs[i]["topic"] == t]
             topics[t] = dict(n=len(ids), **{c: sum(ok[c][i] for i in ids) / len(ids) for c in ok})
         out["models"][name] = dict(conditions=res, paired=pairs, topics=topics)
+        allok[name] = ok
         print(name, {c: round(v["acc"], 4) for c, v in res.items()}, {k: (v["diff_points"], v["p_mcnemar"]) for k, v in pairs.items()})
+    # Exploratory, not planned before the runs: the three models pooled. For each question the difference in the
+    # number of models answering correctly (-3..3) between two conditions; two-sided sign-flip permutation test.
+    import numpy as np
+    rng = np.random.default_rng(7)
+    full = [m for m in allok if all(c in allok[m] for c in CONDS)]
+    out["pooled"] = dict(models=full, note="exploratory; sign-flip permutation test on per-question differences, 100,000 draws")
+    ids = sorted(qs)
+    for x, y in (("K", "none"), ("K_open", "none"), ("v1_general", "none"), ("K", "v1_general")):
+        d = np.array([sum(allok[m][x][i] - allok[m][y][i] for m in full) for i in ids], dtype=float)
+        obs = d.mean()
+        sims = (rng.choice([-1.0, 1.0], size=(100000, len(d))) * d).mean(axis=1) if len(full) else np.zeros(1)
+        out["pooled"][f"{x} vs {y}"] = dict(diff_points=100 * obs / max(1, len(full)), p_permutation=float((np.abs(sims) >= abs(obs) - 1e-12).mean()),
+                                            acc_first=float(np.mean([allok[m][x][i] for m in full for i in ids])),
+                                            acc_second=float(np.mean([allok[m][y][i] for m in full for i in ids])))
+    # Holm correction over the per-model paired tests
+    tests = sorted((v["p_mcnemar"], m, k) for m, r in out["models"].items() for k, v in r["paired"].items())
+    holm, worst = {}, 0.0
+    for j, (pv, m, k) in enumerate(tests):
+        worst = max(worst, min(1.0, pv * (len(tests) - j)))
+        holm[f"{m}: {k}"] = worst
+        out["models"][m]["paired"][k]["p_holm"] = worst
+    print("pooled", {k: (round(v["diff_points"], 2), v["p_permutation"]) for k, v in out["pooled"].items() if isinstance(v, dict)})
+    print("Holm < 0.05:", [k for k, v in holm.items() if v < 0.05])
     json.dump(out, open(f"{ROOT}/chief/paper/rag_utility.json", "w"), indent=1)
+
+
+def analyse():
+    """Where the retrieved passages come from, and which questions change between conditions."""
+    qs = {q["id"]: q for q in questions()}
+    man = {}
+    for l in open(f"{D}/v2/manifest.jsonl"):
+        r = json.loads(l)
+        man[r["id"]] = r
+    ctx = {json.loads(l)["id"]: json.loads(l)["ctx"] for l in open(f"{W}/retrieved.jsonl")}
+    kind, tier, title, grp = (collections.Counter() for _ in range(4))
+    for i in qs:
+        for p in ctx[i].get("K", []):
+            m = man.get(p["doc"], {})
+            kind[m.get("kind", "?")] += 1
+            tier[m.get("tier", "?")] += 1
+            title[re.sub(r":? ?DOE-HDBK-\d+/\d-\d+.*", "", p["title"])[:70]] += 1
+        for p in ctx[i].get("v1_general", []):
+            grp[p["doc"].split("/")[0]] += 1
+    out = dict(K_passages_by_kind=dict(kind.most_common()), K_passages_by_tier=dict(tier.most_common()),
+               K_passages_top_titles=dict(title.most_common(15)), v1_general_passages_by_group=dict(grp.most_common()),
+               models={})
+    for name in sorted(os.listdir(OUT)):
+        ok = {}
+        for cond in CONDS:
+            p = f"{OUT}/{name}/{cond}.jsonl"
+            if os.path.exists(p):
+                ok[cond] = {}
+                for l in open(p):
+                    r = json.loads(l)
+                    ok[cond][r["id"]] = letter(r) == qs[r["id"]]["answer"]
+        if not {"none", "K"} <= set(ok) or len(ok["K"]) < len(qs):
+            continue
+        helped = [i for i in qs if ok["K"][i] and not ok["none"][i]]
+        hurt = [i for i in qs if ok["none"][i] and not ok["K"][i]]
+        calc = lambda i: bool(re.search(r"\d", " ".join(qs[i]["options"].values())) and re.search(r"approximate|calculat|how many|what is the", qs[i]["question"], re.I))
+        num = [i for i in qs if calc(i)]
+        out["models"][name] = dict(
+            helped=len(helped), hurt=len(hurt),
+            numeric_questions=dict(n=len(num), **{c: sum(ok[c][i] for i in num) / max(1, len(num)) for c in ok}),
+            other_questions=dict(n=len(qs) - len(num), **{c: sum(ok[c][i] for i in qs if i not in set(num)) / max(1, len(qs) - len(num)) for c in ok}),
+            helped_by_topic=dict(collections.Counter(qs[i]["topic"] for i in helped).most_common()),
+            hurt_by_topic=dict(collections.Counter(qs[i]["topic"] for i in hurt).most_common()),
+            examples_helped=helped[:8], examples_hurt=hurt[:8])
+    json.dump(out, open(f"{ROOT}/chief/paper/rag_utility_analysis.json", "w"), indent=1)
+    print(json.dumps({k: v for k, v in out.items() if k != "models"}, indent=1)[:1500])
+    for n, v in out["models"].items():
+        print(n, "helped", v["helped"], "hurt", v["hurt"], "numeric", v["numeric_questions"], "other", v["other_questions"])
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["index", "retrieve", "run", "score"])
+    ap.add_argument("cmd", choices=["index", "retrieve", "run", "score", "analyse"])
     ap.add_argument("corpus", nargs="?", default="K")
     ap.add_argument("--name"); ap.add_argument("--url", default="http://127.0.0.1:8100/v1"); ap.add_argument("--model")
     ap.add_argument("--conds", default=",".join(CONDS)); ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--max-tokens", type=int, default=8000); ap.add_argument("--temperature", type=float, default=0.6)
+    ap.add_argument("--max-tokens", type=int, default=4096); ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--thinking", action="store_true", help="leave the model's separate reasoning mode on")
     ap.add_argument("--seed", type=int, default=7); ap.add_argument("--concurrency", type=int, default=128)
     a = ap.parse_args()
     if a.cmd == "index":
@@ -270,5 +374,7 @@ if __name__ == "__main__":
         retrieve()
     elif a.cmd == "run":
         asyncio.run(_run(a))
+    elif a.cmd == "analyse":
+        analyse()
     else:
         score()

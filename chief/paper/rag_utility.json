@@ -1,0 +1,652 @@
+{
+ "n_questions": 1279,
+ "retrieval": {
+  "K": {
+   "passages": 337549,
+   "leak_skipped": {
+    "K": 1,
+    "K_open": 1
+   }
+  },
+  "v1_general": {
+   "passages": 820447,
+   "leak_skipped": {
+    "v1_general": 1
+   }
+  }
+ },
+ "models": {
+  "qwen3.5-2b": {
+   "conditions": {
+    "none": {
+     "correct": 668,
+     "n": 1279,
+     "acc": 0.5222830336200156,
+     "ci95": [
+      0.4948819303241465,
+      0.5495506792825267
+     ],
+     "follow_up": 154,
+     "no_answer": 0,
+     "truncated": 160,
+     "mean_out_tokens": 1100.9179046129789
+    },
+    "K": {
+     "correct": 721,
+     "n": 1279,
+     "acc": 0.563721657544957,
+     "ci95": [
+      0.5363917968029195,
+      0.5906698762828301
+     ],
+     "follow_up": 237,
+     "no_answer": 0,
+     "truncated": 244,
+     "mean_out_tokens": 1425.6114151681002
+    },
+    "K_open": {
+     "correct": 692,
+     "n": 1279,
+     "acc": 0.5410476935105551,
+     "ci95": [
+      0.513655375948358,
+      0.5681941680639347
+     ],
+     "follow_up": 215,
+     "no_answer": 0,
+     "truncated": 223,
+     "mean_out_tokens": 1425.9687255668491
+    },
+    "v1_general": {
+     "correct": 650,
+     "n": 1279,
+     "acc": 0.508209538702111,
+     "ci95": [
+      0.4808271534202038,
+      0.5355427553822548
+     ],
+     "follow_up": 229,
+     "no_answer": 0,
+     "truncated": 242,
+     "mean_out_tokens": 1474.4863174354964
+    }
+   },
+   "paired": {
+    "K vs none": {
+     "only_first": 221,
+     "only_second": 168,
+     "diff_points": 4.143862392494136,
+     "p_mcnemar": 0.008293372746617634,
+     "p_holm": 0.11610721845264688
+    },
+    "K_open vs none": {
+     "only_first": 208,
+     "only_second": 184,
+     "diff_points": 1.8764659890539483,
+     "p_mcnemar": 0.24533254057490053,
+     "p_holm": 1.0
+    },
+    "v1_general vs none": {
+     "only_first": 197,
+     "only_second": 215,
+     "diff_points": -1.4073494917904612,
+     "p_mcnemar": 0.4023235273502847,
+     "p_holm": 1.0
+    },
+    "K vs v1_general": {
+     "only_first": 243,
+     "only_second": 172,
+     "diff_points": 5.551211884284597,
+     "p_mcnemar": 0.0005738141912767097,
+     "p_holm": 0.008607212869150645
+    },
+    "K vs K_open": {
+     "only_first": 154,
+     "only_second": 125,
+     "diff_points": 2.2673964034401877,
+     "p_mcnemar": 0.09349873408990227,
+     "p_holm": 0.9349873408990227
+    }
+   },
+   "topics": {
+    "Basic Energy Concepts": {
+     "n": 4,
+     "none": 0.5,
+     "K": 0.5,
+     "K_open": 0.5,
+     "v1_general": 0.75
+    },
+    "Breakers, Relays, and Disconnects": {
+     "n": 87,
+     "none": 0.3563218390804598,
+     "K": 0.5172413793103449,
+     "K_open": 0.5287356321839081,
+     "v1_general": 0.42528735632183906
+    },
+    "Controllers and Positioners": {
+     "n": 59,
+     "none": 0.7288135593220338,
+     "K": 0.711864406779661,
+     "K_open": 0.7288135593220338,
+     "v1_general": 0.711864406779661
+    },
+    "Demineralizers and Ion Exchangers": {
+     "n": 79,
+     "none": 0.569620253164557,
+     "K": 0.7088607594936709,
+     "K_open": 0.6329113924050633,
+     "v1_general": 0.5949367088607594
+    },
+    "Fluid Statics and Dynamics": {
+     "n": 106,
+     "none": 0.5849056603773585,
+     "K": 0.5471698113207547,
+     "K_open": 0.5283018867924528,
+     "v1_general": 0.46226415094339623
+    },
+    "Heat Exchangers and Condensers": {
+     "n": 66,
+     "none": 0.4696969696969697,
+     "K": 0.4090909090909091,
+     "K_open": 0.4696969696969697,
+     "v1_general": 0.5303030303030303
+    },
+    "Heat Transfer and Heat Exchangers": {
+     "n": 82,
+     "none": 0.4146341463414634,
+     "K": 0.47560975609756095,
+     "K_open": 0.3902439024390244,
+     "v1_general": 0.4268292682926829
+    },
+    "Motors and Generators": {
+     "n": 134,
+     "none": 0.5373134328358209,
+     "K": 0.6044776119402985,
+     "K_open": 0.5223880597014925,
+     "v1_general": 0.4253731343283582
+    },
+    "Pumps": {
+     "n": 170,
+     "none": 0.5470588235294118,
+     "K": 0.5941176470588235,
+     "K_open": 0.5764705882352941,
+     "v1_general": 0.5411764705882353
+    },
+    "Sensors and Detectors": {
+     "n": 175,
+     "none": 0.5714285714285714,
+     "K": 0.6285714285714286,
+     "K_open": 0.56,
+     "v1_general": 0.5714285714285714
+    },
+    "Steam": {
+     "n": 123,
+     "none": 0.4796747967479675,
+     "K": 0.4796747967479675,
+     "K_open": 0.45528455284552843,
+     "v1_general": 0.4715447154471545
+    },
+    "Thermodynamic Cycles": {
+     "n": 34,
+     "none": 0.5,
+     "K": 0.5294117647058824,
+     "K_open": 0.5588235294117647,
+     "v1_general": 0.35294117647058826
+    },
+    "Thermodynamic Processes": {
+     "n": 51,
+     "none": 0.3137254901960784,
+     "K": 0.4117647058823529,
+     "K_open": 0.45098039215686275,
+     "v1_general": 0.49019607843137253
+    },
+    "Thermodynamic Units and Properties": {
+     "n": 15,
+     "none": 0.6666666666666666,
+     "K": 0.6666666666666666,
+     "K_open": 0.8,
+     "v1_general": 0.7333333333333333
+    },
+    "Valves": {
+     "n": 94,
+     "none": 0.5638297872340425,
+     "K": 0.5531914893617021,
+     "K_open": 0.5957446808510638,
+     "v1_general": 0.5
+    }
+   }
+  },
+  "qwen3.5-4b": {
+   "conditions": {
+    "none": {
+     "correct": 997,
+     "n": 1279,
+     "acc": 0.7795152462861611,
+     "ci95": [
+      0.7559760828587584,
+      0.8013803358916158
+     ],
+     "follow_up": 67,
+     "no_answer": 0,
+     "truncated": 69,
+     "mean_out_tokens": 1053.7224394057857
+    },
+    "K": {
+     "correct": 977,
+     "n": 1279,
+     "acc": 0.7638780297107115,
+     "ci95": [
+      0.7398336600648074,
+      0.7863419800142171
+     ],
+     "follow_up": 104,
+     "no_answer": 0,
+     "truncated": 104,
+     "mean_out_tokens": 1197.354182955434
+    },
+    "K_open": {
+     "correct": 988,
+     "n": 1279,
+     "acc": 0.7724784988272088,
+     "ci95": [
+      0.7487064136297527,
+      0.7946186547185142
+     ],
+     "follow_up": 80,
+     "no_answer": 0,
+     "truncated": 82,
+     "mean_out_tokens": 1143.35027365129
+    },
+    "v1_general": {
+     "correct": 964,
+     "n": 1279,
+     "acc": 0.7537138389366693,
+     "ci95": [
+      0.729364597132132,
+      0.7765435368105155
+     ],
+     "follow_up": 78,
+     "no_answer": 0,
+     "truncated": 81,
+     "mean_out_tokens": 1128.0437842064111
+    }
+   },
+   "paired": {
+    "K vs none": {
+     "only_first": 117,
+     "only_second": 137,
+     "diff_points": -1.563721657544957,
+     "p_mcnemar": 0.23313218968411795,
+     "p_holm": 1.0
+    },
+    "K_open vs none": {
+     "only_first": 128,
+     "only_second": 137,
+     "diff_points": -0.7036747458952306,
+     "p_mcnemar": 0.6232015327058879,
+     "p_holm": 1.0
+    },
+    "v1_general vs none": {
+     "only_first": 109,
+     "only_second": 142,
+     "diff_points": -2.580140734949179,
+     "p_mcnemar": 0.043187000628923215,
+     "p_holm": 0.5182440075470786
+    },
+    "K vs v1_general": {
+     "only_first": 129,
+     "only_second": 116,
+     "diff_points": 1.016419077404222,
+     "p_mcnemar": 0.4433533677261167,
+     "p_holm": 1.0
+    },
+    "K vs K_open": {
+     "only_first": 79,
+     "only_second": 90,
+     "diff_points": -0.8600469116497264,
+     "p_mcnemar": 0.44185016848818276,
+     "p_holm": 1.0
+    }
+   },
+   "topics": {
+    "Basic Energy Concepts": {
+     "n": 4,
+     "none": 0.75,
+     "K": 0.75,
+     "K_open": 0.75,
+     "v1_general": 0.75
+    },
+    "Breakers, Relays, and Disconnects": {
+     "n": 87,
+     "none": 0.7011494252873564,
+     "K": 0.7011494252873564,
+     "K_open": 0.7701149425287356,
+     "v1_general": 0.6781609195402298
+    },
+    "Controllers and Positioners": {
+     "n": 59,
+     "none": 0.9661016949152542,
+     "K": 0.8813559322033898,
+     "K_open": 0.9322033898305084,
+     "v1_general": 0.9322033898305084
+    },
+    "Demineralizers and Ion Exchangers": {
+     "n": 79,
+     "none": 0.810126582278481,
+     "K": 0.8481012658227848,
+     "K_open": 0.8481012658227848,
+     "v1_general": 0.8354430379746836
+    },
+    "Fluid Statics and Dynamics": {
+     "n": 106,
+     "none": 0.839622641509434,
+     "K": 0.7452830188679245,
+     "K_open": 0.7830188679245284,
+     "v1_general": 0.7924528301886793
+    },
+    "Heat Exchangers and Condensers": {
+     "n": 66,
+     "none": 0.8636363636363636,
+     "K": 0.8484848484848485,
+     "K_open": 0.8484848484848485,
+     "v1_general": 0.8333333333333334
+    },
+    "Heat Transfer and Heat Exchangers": {
+     "n": 82,
+     "none": 0.6951219512195121,
+     "K": 0.6219512195121951,
+     "K_open": 0.6097560975609756,
+     "v1_general": 0.6463414634146342
+    },
+    "Motors and Generators": {
+     "n": 134,
+     "none": 0.746268656716418,
+     "K": 0.7611940298507462,
+     "K_open": 0.753731343283582,
+     "v1_general": 0.7238805970149254
+    },
+    "Pumps": {
+     "n": 170,
+     "none": 0.8176470588235294,
+     "K": 0.7823529411764706,
+     "K_open": 0.7588235294117647,
+     "v1_general": 0.7588235294117647
+    },
+    "Sensors and Detectors": {
+     "n": 175,
+     "none": 0.84,
+     "K": 0.8228571428571428,
+     "K_open": 0.8114285714285714,
+     "v1_general": 0.8171428571428572
+    },
+    "Steam": {
+     "n": 123,
+     "none": 0.6910569105691057,
+     "K": 0.6991869918699187,
+     "K_open": 0.7073170731707317,
+     "v1_general": 0.6991869918699187
+    },
+    "Thermodynamic Cycles": {
+     "n": 34,
+     "none": 0.7941176470588235,
+     "K": 0.8529411764705882,
+     "K_open": 0.8823529411764706,
+     "v1_general": 0.6764705882352942
+    },
+    "Thermodynamic Processes": {
+     "n": 51,
+     "none": 0.6274509803921569,
+     "K": 0.6274509803921569,
+     "K_open": 0.6078431372549019,
+     "v1_general": 0.5294117647058824
+    },
+    "Thermodynamic Units and Properties": {
+     "n": 15,
+     "none": 1.0,
+     "K": 1.0,
+     "K_open": 1.0,
+     "v1_general": 0.9333333333333333
+    },
+    "Valves": {
+     "n": 94,
+     "none": 0.6808510638297872,
+     "K": 0.7127659574468085,
+     "K_open": 0.7659574468085106,
+     "v1_general": 0.7446808510638298
+    }
+   }
+  },
+  "qwen3.5-9b": {
+   "conditions": {
+    "none": {
+     "correct": 1045,
+     "n": 1279,
+     "acc": 0.8170445660672401,
+     "ci95": [
+      0.7949163165762557,
+      0.8372739709853576
+     ],
+     "follow_up": 70,
+     "no_answer": 0,
+     "truncated": 72,
+     "mean_out_tokens": 1083.1321344800626
+    },
+    "K": {
+     "correct": 1073,
+     "n": 1279,
+     "acc": 0.8389366692728695,
+     "ci95": [
+      0.8177805221142759,
+      0.8580628555872268
+     ],
+     "follow_up": 66,
+     "no_answer": 0,
+     "truncated": 70,
+     "mean_out_tokens": 1126.3010164190773
+    },
+    "K_open": {
+     "correct": 1065,
+     "n": 1279,
+     "acc": 0.8326817826426895,
+     "ci95": [
+      0.8112353756432076,
+      0.8521356905897551
+     ],
+     "follow_up": 78,
+     "no_answer": 0,
+     "truncated": 81,
+     "mean_out_tokens": 1153.8881939014855
+    },
+    "v1_general": {
+     "correct": 1039,
+     "n": 1279,
+     "acc": 0.8123534010946052,
+     "ci95": [
+      0.7900320938774094,
+      0.8328039600827991
+     ],
+     "follow_up": 61,
+     "no_answer": 0,
+     "truncated": 67,
+     "mean_out_tokens": 1126.4300234558248
+    }
+   },
+   "paired": {
+    "K vs none": {
+     "only_first": 115,
+     "only_second": 87,
+     "diff_points": 2.18921032056294,
+     "p_mcnemar": 0.057201576183297284,
+     "p_holm": 0.6292173380162701
+    },
+    "K_open vs none": {
+     "only_first": 117,
+     "only_second": 97,
+     "diff_points": 1.563721657544957,
+     "p_mcnemar": 0.19388944511670828,
+     "p_holm": 1.0
+    },
+    "v1_general vs none": {
+     "only_first": 98,
+     "only_second": 104,
+     "diff_points": -0.4691164972634871,
+     "p_mcnemar": 0.7250853387900511,
+     "p_holm": 1.0
+    },
+    "K vs v1_general": {
+     "only_first": 116,
+     "only_second": 82,
+     "diff_points": 2.6583268178264268,
+     "p_mcnemar": 0.018789022465367167,
+     "p_holm": 0.24425729204977317
+    },
+    "K vs K_open": {
+     "only_first": 68,
+     "only_second": 60,
+     "diff_points": 0.6254886630179828,
+     "p_mcnemar": 0.536268714071106,
+     "p_holm": 1.0
+    }
+   },
+   "topics": {
+    "Basic Energy Concepts": {
+     "n": 4,
+     "none": 0.75,
+     "K": 1.0,
+     "K_open": 0.75,
+     "v1_general": 0.75
+    },
+    "Breakers, Relays, and Disconnects": {
+     "n": 87,
+     "none": 0.7241379310344828,
+     "K": 0.7931034482758621,
+     "K_open": 0.8735632183908046,
+     "v1_general": 0.7471264367816092
+    },
+    "Controllers and Positioners": {
+     "n": 59,
+     "none": 0.9830508474576272,
+     "K": 0.9830508474576272,
+     "K_open": 0.9830508474576272,
+     "v1_general": 0.9830508474576272
+    },
+    "Demineralizers and Ion Exchangers": {
+     "n": 79,
+     "none": 0.9240506329113924,
+     "K": 0.8734177215189873,
+     "K_open": 0.8987341772151899,
+     "v1_general": 0.8860759493670886
+    },
+    "Fluid Statics and Dynamics": {
+     "n": 106,
+     "none": 0.8018867924528302,
+     "K": 0.8301886792452831,
+     "K_open": 0.8584905660377359,
+     "v1_general": 0.7924528301886793
+    },
+    "Heat Exchangers and Condensers": {
+     "n": 66,
+     "none": 0.8787878787878788,
+     "K": 0.8787878787878788,
+     "K_open": 0.8939393939393939,
+     "v1_general": 0.9393939393939394
+    },
+    "Heat Transfer and Heat Exchangers": {
+     "n": 82,
+     "none": 0.7439024390243902,
+     "K": 0.7682926829268293,
+     "K_open": 0.6829268292682927,
+     "v1_general": 0.7804878048780488
+    },
+    "Motors and Generators": {
+     "n": 134,
+     "none": 0.835820895522388,
+     "K": 0.8283582089552238,
+     "K_open": 0.8134328358208955,
+     "v1_general": 0.7910447761194029
+    },
+    "Pumps": {
+     "n": 170,
+     "none": 0.8705882352941177,
+     "K": 0.8823529411764706,
+     "K_open": 0.8588235294117647,
+     "v1_general": 0.8529411764705882
+    },
+    "Sensors and Detectors": {
+     "n": 175,
+     "none": 0.8457142857142858,
+     "K": 0.8857142857142857,
+     "K_open": 0.8571428571428571,
+     "v1_general": 0.8457142857142858
+    },
+    "Steam": {
+     "n": 123,
+     "none": 0.7479674796747967,
+     "K": 0.7804878048780488,
+     "K_open": 0.7642276422764228,
+     "v1_general": 0.7479674796747967
+    },
+    "Thermodynamic Cycles": {
+     "n": 34,
+     "none": 0.7941176470588235,
+     "K": 0.9117647058823529,
+     "K_open": 0.8235294117647058,
+     "v1_general": 0.7352941176470589
+    },
+    "Thermodynamic Processes": {
+     "n": 51,
+     "none": 0.6274509803921569,
+     "K": 0.6862745098039216,
+     "K_open": 0.7450980392156863,
+     "v1_general": 0.6666666666666666
+    },
+    "Thermodynamic Units and Properties": {
+     "n": 15,
+     "none": 1.0,
+     "K": 1.0,
+     "K_open": 1.0,
+     "v1_general": 1.0
+    },
+    "Valves": {
+     "n": 94,
+     "none": 0.7446808510638298,
+     "K": 0.7553191489361702,
+     "K_open": 0.7553191489361702,
+     "v1_general": 0.723404255319149
+    }
+   }
+  }
+ },
+ "pooled": {
+  "models": [
+   "qwen3.5-2b",
+   "qwen3.5-4b",
+   "qwen3.5-9b"
+  ],
+  "note": "exploratory; sign-flip permutation test on per-question differences, 100,000 draws",
+  "K vs none": {
+   "diff_points": 1.5897836851707063,
+   "p_permutation": 0.05061,
+   "acc_first": 0.7221787855095126,
+   "acc_second": 0.7062809486578056
+  },
+  "K_open vs none": {
+   "diff_points": 0.9121709669012249,
+   "p_permutation": 0.28594,
+   "acc_first": 0.7154026583268178,
+   "acc_second": 0.7062809486578056
+  },
+  "v1_general vs none": {
+   "diff_points": -1.4855355746677092,
+   "p_permutation": 0.06588,
+   "acc_first": 0.6914255929111285,
+   "acc_second": 0.7062809486578056
+  },
+  "K vs v1_general": {
+   "diff_points": 3.0753192598384156,
+   "p_permutation": 0.00026,
+   "acc_first": 0.7221787855095126,
+   "acc_second": 0.6914255929111285
+  }
+ }
+}

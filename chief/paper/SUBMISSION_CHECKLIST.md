@@ -1,43 +1,50 @@
-# Before this manuscript can be submitted
+# Before submission to Advanced Engineering Informatics
 
-`manuscript.md` is complete as a description of what was done. It is not ready to submit. The items below are
-marked **[OPEN]** in the text; the first three decide whether the paper stands.
+Status on 2026-12-24. The files in `submission/` pass every countable rule of the Guide for Authors
+(`submission/CHECK_REPORT.txt`; rules and sources in `AEI_REQUIREMENTS.md`). The items below remain, in order of
+weight. All are marked **[OPEN]** in the text.
 
-## Needed for the paper to stand
-1. **Human review (Technical Validation).** A stratified random sample of records read by two people, at least
-   one a practitioner: on topic, cleanly extracted, free of third-party material. Suggested: 30 records per
-   source family (8 families, 240 records), with agreement reported. Same reviewers check the 148-topic
-   checklist. A sampling script can be written from `data/chief/v2/manifest.jsonl`.
-2. **Licence review checked** by university counsel or the library (`collect/LICENCE_REVIEW_federal_a.md`),
-   and the same rule run on the 3,005 version 1 records that were never reviewed.
-3. **Data deposit.** Where the open tiers go (Zenodo or Hugging Face), the DOI, and the register for tier B.
-   A data journal will not review without it.
+## Decides whether the paper stands
+1. **Review and rewrite by the authors.** The manuscript was drafted by an AI assistant from the project records.
+   The journal's policy allows AI tools only "with human oversight and control" and requires authors to review,
+   verify and adapt the text so that it is their own contribution. Read every section against the records, change
+   what you would say differently, and only then confirm the declaration at the end of the manuscript.
+2. **Human review of the knowledge base** (Section 5.5). Two reviewers, 240 documents, about 8 hours each.
+   Workbooks: `data/chief/review/review_reviewer_A.xlsx`, `_B.xlsx`, `topics_checklist.xlsx`; protocol:
+   `chief/review/REVIEW_PROTOCOL.md`; then `python chief/review/analyse_review.py` writes
+   `chief/paper/review_results.json` and the open paragraph of Section 5.5 is replaced by the results.
+3. **Data deposit** (required by the journal, research data Option C). Upload `data/chief/release/chief-k-v2.0/`
+   to a repository that gives a DOI (Zenodo suggested, mirror on Hugging Face) and archive a release of the code.
+   Enter the DOI in the data availability section, the cover letter and the datasheet.
+4. **Licence review checked** by university counsel or the library (`collect/LICENCE_REVIEW_federal_a.md`) before
+   the deposit, since the deposit redistributes text.
 
-## Decisions for the PI
-4. Books held because the first publisher signals no AI training: three BC trade books (LibreTexts copies) and,
-   for consistency, two version 1 books (Basic HVAC; Sim Labs for Thermodynamics, origin to be confirmed).
-5. Research papers and community text of version 1: this draft leaves them out of CHIEF-K entirely.
-6. Risk sources: Navy training courses, Reclamation FIST manuals, EPA WaterSense.
-7. Permission letters for the national-laboratory guides (the 26 thin topics depend on them).
-8. Target journal. The draft follows the Scientific Data descriptor structure; the abstract is over that
-   journal's 170-word limit and would need trimming.
+## Known weak points a reviewer will raise
+5. **The measured benefit is small.** Retrieval from the knowledge base helped one of three models (+4.1 points);
+   only one of fifteen comparisons survives a multiple-comparison correction. The paper says so. The journal asks
+   for "noteworthy" evidence when an established method is applied to a new field, so a desk rejection is possible.
+6. **The test questions are from nuclear plant operator licensing**, not building operation, and 39% of retrieved
+   passages come from one handbook series written for that audience.
+7. **The experiment protocol was changed twice** after pilots with cut-off answers. This is reported in Section 5.2.
+8. A stronger paper would add: a dense or hybrid retriever, a filter on the `kind` field at retrieval time,
+   a second model family, and a benchmark of human-written building-operation questions.
 
 ## To fill in
-9. Authors, affiliations, funding, contributions, competing interests.
-10. Citation for the building-operations job-task analysis. Could not be opened by the reference check; lead:
-    Job Task Analysis: Building Operations Professional, NREL/SR-7A40-62330, 2015, hosted by NIBS as AT03c.
-    Read the PDF before citing.
-11. O*NET release number used for the eight occupations (reference 21).
-12. Reference 24 (Broder 1997): conference year confirmed, print year not.
+9. Authors, affiliations with postal address, corresponding author e-mail (title page and manuscript).
+10. CRediT roles; funding statement in the journal's form; acknowledgements.
+11. Declaration of competing interests: made with Elsevier's declarations tool, uploaded as .docx.
+12. O*NET release number (reference 22).
+13. Reference 28 (Robertson and Zaragoza): the Crossref record gives volume 4, issues 1-2, pages 1-174; the
+    manuscript uses the commonly cited volume 3, pages 333-389. Check on the publisher's page.
+14. Journal-name abbreviations against the List of Title Word Abbreviations (done from memory of the list).
+15. Cover letter: date, signature, suggested reviewers if asked.
 
-## Would strengthen it
-13. A small utility experiment: a retrieval or fine-tuning test showing the corpus helps on human-written
-    questions (the 1,279 complete NRC building-plant questions and 1,160 Kuphaldt questions are candidates).
-14. Extract figures for the questions that need them; split the 96 solved problems in Cleynen.
-15. Measure the off-topic share (part of item 1) and decide on a relevance threshold.
-16. Exact token counts with a named tokenizer in place of characters / 4.
+## Decisions
+16. Books held because the first publisher signals no AI training (three BC trade books, two version 1 books).
+17. Companion article in Data in Brief, which the guide encourages: `manuscript_data_descriptor.md` is a starting
+    point.
+18. Preprint on SSRN at submission (offered by the journal) or arXiv.
 
-## Correction to the earlier outline
-`OUTLINE.md` says a review found "63/66 prior studies research-only data". The review (reference 8) classes 63
-of 66 studies as research-only in deployment readiness. It says nothing about their data. The manuscript uses
-the correct statement.
+## Upload list (`chief/paper/submission/`)
+manuscript.docx; title_page.docx; highlights.docx; Figure_1.pdf to Figure_4.pdf; graphical_abstract.tiff (or .pdf);
+supplementary_material.docx; cover_letter.docx; the declarations-tool .docx (item 11).

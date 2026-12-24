@@ -1,0 +1,5 @@
+- Every listing, screening and licence decision is recorded for each source document
+- 5,668 human-written documents on building operation; 79% can be redistributed
+- A written authorship rule decides the reuse status of 2,055 government documents
+- 122 of 148 operations topics are covered; the 26 gaps are traced to named sources
+- Retrieval raised a 2B model from 52.2% to 56.4%; no reliable change in larger models

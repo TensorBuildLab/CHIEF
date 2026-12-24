@@ -11,7 +11,7 @@ assist building operators. Version 2 of the corpus follows three rules:
 
 The code here finds, collects, screens and audits the sources. The text itself is not in this repository.
 
-## Status (2026-12-20)
+## Status (2026-12-24)
 
 | Component | State |
 |---|---|
@@ -21,10 +21,10 @@ The code here finds, collects, screens and audits the sources. The text itself i
 | B, benchmark | not rebuilt; the version 1 benchmark was converted by a model and is excluded |
 | R, research-only register | partial |
 
-Open before a public release or a journal submission: review of a sample by practitioners, a check of the
-licence review by counsel or the university library, permissions for the national-laboratory guides, and a
-decision on where the data is deposited. See `chief/paper/manuscript.md`, sections Technical validation and
-Limitations.
+A manuscript for Advanced Engineering Informatics and its submission files are in `chief/paper/` and
+`chief/paper/submission/`. Open before submission: review and rewriting of the AI-drafted text by the authors, a
+review of a sample of records by practitioners, a check of the licence review by counsel or the library, and the
+data deposit. See `chief/paper/SUBMISSION_CHECKLIST.md`.
 
 ## Where things are
 
@@ -35,7 +35,9 @@ Limitations.
 | `chief/collect/LICENCE_REVIEW_federal_a.md`, `licence_rules.py` | licence decision rule for US federal documents and its result |
 | `chief/process/build_v2.py` | assembles component K: authority grade, exact and near-duplicate removal |
 | `chief/audit/` | 148-topic coverage audit and its results by date |
-| `chief/paper/` | manuscript, figures and the statistics file the manuscript quotes |
+| `chief/paper/` | manuscript, submission files, journal requirements, figures and the statistics the manuscript quotes |
+| `chief/eval/rag_utility.py` | retrieval experiment on human-written examination questions |
+| `chief/review/` | protocol, sampling and analysis for the human review |
 | `chief/sources/` | source inventories with licence notes |
 | `chief/CORPUS_CARD.md` | data card of version 1 (kept for the record) |
 | `chief/gen/`, `bench/`, `emubas/`, `train/`, `eval/` | version 1 model study (generated question sets, benchmark, emulator, training); not part of corpus version 2 |

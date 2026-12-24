@@ -1,0 +1,78 @@
+PASS  abstract 249 words (limit 250)
+PASS  abstract has no reference numbers
+PASS  7 keywords (1 to 7): Knowledge acquisition; Building operations; Provenance; Open licensing; Retrieval-augmented generation; Large language models; Facility management
+PASS  no keyword contains 'and' or 'of'
+PASS  all sections numbered
+PASS  section present: Acknowledgements
+PASS  section present: CRediT authorship contribution statement
+PASS  section present: Data availability
+PASS  section present: Declaration of competing interest
+PASS  section present: Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
+PASS  section present: Funding
+PASS  generative AI declaration is the last section before the references
+PASS  Fig. 1 cited in the text
+PASS  separate file Figure_1.pdf
+PASS  Fig. 2 cited in the text
+PASS  separate file Figure_2.pdf
+PASS  Fig. 3 cited in the text
+PASS  separate file Figure_3.pdf
+PASS  Fig. 4 cited in the text
+PASS  separate file Figure_4.pdf
+PASS  Table 1 cited in the text
+PASS  Table 2 cited in the text
+PASS  Table 3 cited in the text
+PASS  Table 4 cited in the text
+PASS  Table 5 cited in the text
+PASS  Table 6 cited in the text
+PASS  figures [1, 2, 3, 4] and tables [1, 2, 3, 4, 5, 6] numbered consecutively
+PASS  34 references listed, numbered consecutively
+PASS  references numbered in order of first citation
+PASS  every reference cited and every citation listed (cited only: []; listed only: [])
+PASS  British spelling: no 'organization', 'color', 'analyze', 'modeling', 'center', 'program' in running text
+PASS  5 highlights (3 to 5)
+PASS  highlight 82 characters (limit 85): Every listing, screening and licence decision is recorded for each source document
+PASS  highlight 77 characters (limit 85): 5,668 human-written documents on building operation; 79% can be redistributed
+PASS  highlight 80 characters (limit 85): A written authorship rule decides the reuse status of 2,055 government documents
+PASS  highlight 81 characters (limit 85): 122 of 148 operations topics are covered; the 26 gaps are traced to named sources
+PASS  highlight 84 characters (limit 85): Retrieval raised a 2B model from 52.2% to 56.4%; no reliable change in larger models
+PASS  graphical abstract 1536 x 705 pixels (at least 1328 wide, landscape)
+
+Items only the authors can complete:
+OPEN  manuscript: [OPEN: author names]
+OPEN  manuscript: [OPEN: department and postal address]
+OPEN  manuscript: [OPEN: e-mail address]
+OPEN  manuscript: [OPEN: results of the human review. Protocol: a stratified random sample of 240 documents, 30
+from each of the eight source families of Table 4, one excerpt of about 1,500 characters per document, read
+independently by two reviewers, at least one a practitioner. Each record is scored for relevance to operator work
+(yes, partly, no), extraction quality (clean, minor faults, unusable), visible third-party material and any sign
+of model-written text. Reported: shares with 95% intervals per family, corpus figures weighted by family size,
+and agreement between reviewers (percentage and Cohen's kappa). A practitioner also reviews the 148-topic
+checklist. The sample, workbooks and analysis script are prepared; the review has not been done.]
+OPEN  manuscript: [OPEN: one line per author with CRediT roles. Roles that apply to this work: Conceptualization; Methodology;
+Software; Validation; Formal analysis; Investigation; Data curation; Writing – original draft; Writing – review
+and editing; Visualization; Supervision; Project administration; Funding acquisition.]
+OPEN  manuscript: [OPEN: the statement produced by Elsevier's declarations tool. If nothing applies: "The authors declare that they
+have no known competing financial interests or personal relationships that could have appeared to influence the
+work reported in this paper."]
+OPEN  manuscript: [OPEN: "This work was supported by ... [grant numbers ...]
+OPEN  manuscript: [OPEN: repository and DOI.]
+OPEN  manuscript: [OPEN: DOI]
+OPEN  manuscript: [OPEN: repository
+address and archived release]
+OPEN  manuscript: [OPEN: acknowledgements, or delete this section.]
+OPEN  manuscript: [OPEN: to be confirmed by
+the authors after their own review and editing of the full text:]
+OPEN  manuscript: [OPEN: release number used]
+OPEN  title_page: [OPEN: author given names and family names, in the order entered in the submission system]
+OPEN  title_page: [OPEN: department, full postal address]
+OPEN  title_page: [OPEN: postcode]
+OPEN  title_page: [OPEN: e-mail address of the corresponding author]
+OPEN  cover_letter: [OPEN: date]
+OPEN  cover_letter: [OPEN: DOI]
+OPEN  cover_letter: [OPEN: confirm after the authors' own review]
+OPEN  cover_letter: [OPEN: competing interests, or "The authors have no competing
+interests to declare."]
+OPEN  cover_letter: [OPEN: suggested reviewers, if the submission system asks for them.]
+OPEN  cover_letter: [OPEN: corresponding author, affiliation, e-mail]
+OPEN  declaration of competing interests: make it with Elsevier's declarations tool and upload the .docx
+OPEN  research data: deposit data/chief/release/chief-k-v2.0 and enter the link at submission

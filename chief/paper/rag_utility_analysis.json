@@ -1,0 +1,249 @@
+{
+ "K_passages_by_kind": {
+  "manual, criteria or guidance": 4068,
+  "open textbook": 1161,
+  "government research report": 454,
+  "guide specification": 421,
+  "course material": 146,
+  "software or schema documentation": 109,
+  "regulation": 36
+ },
+ "K_passages_by_tier": {
+  "A": 5675,
+  "B": 581,
+  "A-SA": 139
+ },
+ "K_passages_top_titles": {
+  "DOE Fundamentals Handbook": 2514,
+  "Engineering Thermodynamics (2025 international edition)": 138,
+  "NAVFAC MO-209 Maintenance of Steam, Hot Water and Compressed Air Distr": 133,
+  "UFC 3-410-06N Operation and Maintenance: Central Heating Plants": 97,
+  "Improving Pumping System Performance: A Sourcebook for Industry": 95,
+  "MO-230 Petroleum Fuel Facilities": 75,
+  "UFM 3-230-02 O&M: Water Supply Systems,": 74,
+  "TM 5-694 Commissioning of Electrical Systems for C4ISR Facilities": 74,
+  "Matter and Energy": 73,
+  "TM 5-650 Repairs and Utilities: Central Boiler Plants": 72,
+  "Lessons In Industrial Instrumentation, ch. 25 Electric power measureme": 67,
+  "NAVFAC MO-201 Electric Power Distribution Systems": 65,
+  "TM 5-692-2 Maintenance of Mechanical and Electrical Equipment at C4ISR": 63,
+  "Performance of a residential heat pump operating in the cooling mode w": 62,
+  "Water 140: Water Distribution Operator I (Alvord)": 55
+ },
+ "v1_general_passages_by_group": {
+  "wiki": 2700,
+  "stackexchange": 2118,
+  "papers": 1577
+ },
+ "models": {
+  "qwen3.5-2b": {
+   "helped": 221,
+   "hurt": 168,
+   "numeric_questions": {
+    "n": 234,
+    "none": 0.5598290598290598,
+    "K": 0.5299145299145299,
+    "K_open": 0.4829059829059829,
+    "v1_general": 0.5128205128205128
+   },
+   "other_questions": {
+    "n": 1045,
+    "none": 0.5138755980861244,
+    "K": 0.5712918660287082,
+    "K_open": 0.554066985645933,
+    "v1_general": 0.507177033492823
+   },
+   "helped_by_topic": {
+    "Sensors and Detectors": 32,
+    "Pumps": 30,
+    "Motors and Generators": 25,
+    "Breakers, Relays, and Disconnects": 22,
+    "Demineralizers and Ion Exchangers": 19,
+    "Steam": 18,
+    "Heat Transfer and Heat Exchangers": 15,
+    "Valves": 13,
+    "Thermodynamic Processes": 13,
+    "Fluid Statics and Dynamics": 13,
+    "Heat Exchangers and Condensers": 7,
+    "Controllers and Positioners": 6,
+    "Thermodynamic Cycles": 5,
+    "Thermodynamic Units and Properties": 2,
+    "Basic Energy Concepts": 1
+   },
+   "hurt_by_topic": {
+    "Sensors and Detectors": 22,
+    "Pumps": 22,
+    "Steam": 18,
+    "Fluid Statics and Dynamics": 17,
+    "Motors and Generators": 16,
+    "Valves": 14,
+    "Heat Exchangers and Condensers": 11,
+    "Heat Transfer and Heat Exchangers": 10,
+    "Demineralizers and Ion Exchangers": 8,
+    "Breakers, Relays, and Disconnects": 8,
+    "Thermodynamic Processes": 8,
+    "Controllers and Positioners": 7,
+    "Thermodynamic Cycles": 4,
+    "Thermodynamic Units and Properties": 2,
+    "Basic Energy Concepts": 1
+   },
+   "examples_helped": [
+    "nrc_gfe/B1101",
+    "nrc_gfe/B3401",
+    "nrc_gfe/B4701",
+    "nrc_gfe/B301",
+    "nrc_gfe/B1801",
+    "nrc_gfe/B2701",
+    "nrc_gfe/B2601",
+    "nrc_gfe/B7641"
+   ],
+   "examples_hurt": [
+    "nrc_gfe/B7671",
+    "nrc_gfe/B2303",
+    "nrc_gfe/B3002",
+    "nrc_gfe/B4103",
+    "nrc_gfe/B6001",
+    "nrc_gfe/B6601",
+    "nrc_gfe/B7661",
+    "nrc_gfe/B7621"
+   ]
+  },
+  "qwen3.5-4b": {
+   "helped": 117,
+   "hurt": 137,
+   "numeric_questions": {
+    "n": 234,
+    "none": 0.7606837606837606,
+    "K": 0.7307692307692307,
+    "K_open": 0.7435897435897436,
+    "v1_general": 0.7478632478632479
+   },
+   "other_questions": {
+    "n": 1045,
+    "none": 0.783732057416268,
+    "K": 0.7712918660287081,
+    "K_open": 0.7789473684210526,
+    "v1_general": 0.755023923444976
+   },
+   "helped_by_topic": {
+    "Pumps": 15,
+    "Steam": 15,
+    "Valves": 14,
+    "Motors and Generators": 14,
+    "Demineralizers and Ion Exchangers": 12,
+    "Breakers, Relays, and Disconnects": 10,
+    "Sensors and Detectors": 9,
+    "Thermodynamic Processes": 7,
+    "Heat Transfer and Heat Exchangers": 7,
+    "Fluid Statics and Dynamics": 6,
+    "Heat Exchangers and Condensers": 3,
+    "Thermodynamic Cycles": 3,
+    "Controllers and Positioners": 2
+   },
+   "hurt_by_topic": {
+    "Pumps": 21,
+    "Fluid Statics and Dynamics": 16,
+    "Steam": 14,
+    "Heat Transfer and Heat Exchangers": 13,
+    "Sensors and Detectors": 12,
+    "Motors and Generators": 12,
+    "Valves": 11,
+    "Breakers, Relays, and Disconnects": 10,
+    "Demineralizers and Ion Exchangers": 9,
+    "Controllers and Positioners": 7,
+    "Thermodynamic Processes": 7,
+    "Heat Exchangers and Condensers": 4,
+    "Thermodynamic Cycles": 1
+   },
+   "examples_helped": [
+    "nrc_gfe/B1101",
+    "nrc_gfe/B7811",
+    "nrc_gfe/B6001",
+    "nrc_gfe/B7302",
+    "nrc_gfe/B402",
+    "nrc_gfe/B7651",
+    "nrc_gfe/B1003",
+    "nrc_gfe/B2603"
+   ],
+   "examples_hurt": [
+    "nrc_gfe/B2701",
+    "nrc_gfe/B6701",
+    "nrc_gfe/B7711",
+    "nrc_gfe/B7731",
+    "nrc_gfe/B202",
+    "nrc_gfe/B2601",
+    "nrc_gfe/B6601",
+    "nrc_gfe/B203"
+   ]
+  },
+  "qwen3.5-9b": {
+   "helped": 115,
+   "hurt": 87,
+   "numeric_questions": {
+    "n": 234,
+    "none": 0.7478632478632479,
+    "K": 0.8162393162393162,
+    "K_open": 0.7777777777777778,
+    "v1_general": 0.8205128205128205
+   },
+   "other_questions": {
+    "n": 1045,
+    "none": 0.8325358851674641,
+    "K": 0.8440191387559809,
+    "K_open": 0.8449760765550239,
+    "v1_general": 0.8105263157894737
+   },
+   "helped_by_topic": {
+    "Steam": 16,
+    "Sensors and Detectors": 14,
+    "Breakers, Relays, and Disconnects": 14,
+    "Pumps": 12,
+    "Heat Transfer and Heat Exchangers": 12,
+    "Motors and Generators": 9,
+    "Thermodynamic Processes": 9,
+    "Fluid Statics and Dynamics": 9,
+    "Valves": 8,
+    "Thermodynamic Cycles": 5,
+    "Heat Exchangers and Condensers": 4,
+    "Controllers and Positioners": 1,
+    "Demineralizers and Ion Exchangers": 1,
+    "Basic Energy Concepts": 1
+   },
+   "hurt_by_topic": {
+    "Steam": 12,
+    "Pumps": 10,
+    "Motors and Generators": 10,
+    "Heat Transfer and Heat Exchangers": 10,
+    "Breakers, Relays, and Disconnects": 8,
+    "Valves": 7,
+    "Sensors and Detectors": 7,
+    "Thermodynamic Processes": 6,
+    "Fluid Statics and Dynamics": 6,
+    "Demineralizers and Ion Exchangers": 5,
+    "Heat Exchangers and Condensers": 4,
+    "Controllers and Positioners": 1,
+    "Thermodynamic Cycles": 1
+   },
+   "examples_helped": [
+    "nrc_gfe/B1101",
+    "nrc_gfe/B201",
+    "nrc_gfe/B6402",
+    "nrc_gfe/B7751",
+    "nrc_gfe/B6001",
+    "nrc_gfe/B6601",
+    "nrc_gfe/B7641",
+    "nrc_gfe/B206"
+   ],
+   "examples_hurt": [
+    "nrc_gfe/B6201",
+    "nrc_gfe/B6701",
+    "nrc_gfe/B7711",
+    "nrc_gfe/B7811",
+    "nrc_gfe/B7302",
+    "nrc_gfe/B1003",
+    "nrc_gfe/B2305",
+    "nrc_gfe/B906"
+   ]
+  }
+ }
+}

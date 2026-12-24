@@ -1,6 +1,7 @@
 # CHIEF: an open corpus of human-written building-operations knowledge
 
-TensorBuild Lab, University of Arizona. Working repository; **not yet a public release**.
+TensorBuild Lab, University of Arizona. Working repository, public since 2026-12-24. The paper is a draft that has
+not been submitted or peer reviewed, and the corpus text has not been deposited yet.
 
 CHIEF (after the building's chief engineer) is a text corpus for training and evaluating language models that
 assist building operators. Version 2 of the corpus follows three rules:
@@ -56,6 +57,10 @@ python chief/audit/topic_audit.py <passages.jsonl> <out.json>
 
 Collectors identify themselves, obey robots.txt and crawl delays, and do not work around refusals. Sites
 that exclude AI crawlers are not collected. Some hosts refuse the crawler; the reports list them.
+
+## Licence
+No licence has been chosen for this repository yet. Until one is added, the code and documents may be read but
+not reused without the authors' permission. The corpus text will carry the licences of its sources, record by record.
 
 ## Use of AI tools
 The collectors, screening rules and reports were written with an AI coding assistant under the PI's direction.

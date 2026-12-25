@@ -59,8 +59,9 @@ Collectors identify themselves, obey robots.txt and crawl delays, and do not wor
 that exclude AI crawlers are not collected. Some hosts refuse the crawler; the reports list them.
 
 ## Licence
-No licence has been chosen for this repository yet. Until one is added, the code and documents may be read but
-not reused without the authors' permission. The corpus text will carry the licences of its sources, record by record.
+The code, scripts and documents in this repository are released under the MIT License (see `LICENSE`).
+The licence does not cover the corpus text. Each corpus record carries the licence of its source, with the
+evidence for it, and the research-only tier may not be redistributed.
 
 ## Use of AI tools
 The collectors, screening rules and reports were written with an AI coding assistant under the PI's direction.
